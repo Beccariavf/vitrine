@@ -174,8 +174,9 @@ describe("requêtes CELLAR des actes de l'Union", () => {
       consolidations,
       /FILTER\(STRSTARTS\(STR\(\?celex\), CONCAT\("0", SUBSTR\(STR\(\?baseId\), 2\)\)\)\)/,
     );
-    // Plus de balayage global : aucun `?celex` lu hors de la relation.
-    assert.doesNotMatch(consolidations, /\?work cdm:resource_legal_id_celex \?celex/);
+    // Plus de balayage global : `?celex` n'est lu qu'une fois, sur la consolidation.
+    assert.equal([...consolidations.matchAll(/resource_legal_id_celex \?celex/g)].length, 1);
+    assert.match(consolidations, /cdm:resource_legal_id_celex \?celex/);
     assert.doesNotMatch(consolidations, /VALUES \?base \{/);
 
     const nouveaux = requeteNouveauxActes(DATE_MIN);
