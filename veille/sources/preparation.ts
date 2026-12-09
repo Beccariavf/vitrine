@@ -41,6 +41,9 @@ import { actesSuivis, dateFr } from "./eurlex.ts";
 /** Identifiant de la source de veille. */
 export const SOURCE_ID = "preparation";
 
+/** Hôte canonique des entrées, lu par le test du contrat des entrées. */
+export const HOTE_ENTREES = "eur-lex.europa.eu";
+
 const ICI = dirname(fileURLToPath(import.meta.url));
 
 /** Dossier du corpus de préparation, relatif à la racine du dépôt. */

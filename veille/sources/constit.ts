@@ -35,6 +35,9 @@ import { toSummary } from "../summary.ts";
 /** Identifiant stable de la source, écrit dans chaque entrée. */
 export const SOURCE_ID = "constit";
 
+/** Hôte canonique des entrées, lu par le test du contrat des entrées. */
+export const HOTE_ENTREES = "www.conseil-constitutionnel.fr";
+
 /** Matière unique : le corpus ne retient que les décisions sur les données personnelles. */
 export const THEME = "donnees-personnelles";
 

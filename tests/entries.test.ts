@@ -5,6 +5,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { after, before, describe, it } from "node:test";
 import { getEntries, getVisibleEntries, isRedundantSummary } from "../src/lib/entries.ts";
+import { HOTES_PAR_SOURCE } from "../veille/hotes.ts";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 
@@ -54,29 +55,12 @@ describe("les entrées committées", () => {
   });
 
   it("respecte les neuf champs du contrat", () => {
-    const hosts: Record<string, string> = {
-      cnil: "www.cnil.fr",
-      cnil_doctrine: "www.cnil.fr",
-      cjeu: "eur-lex.europa.eu",
-      anssi: "www.cert.cyber.gouv.fr",
-      cepd: "www.edpb.europa.eu",
-      arcep: "www.arcep.fr",
-      commission: "digital-strategy.ec.europa.eu",
-      "commission-dma": "digital-markets-act.ec.europa.eu",
-      arcom: "www.arcom.fr",
-      cetat: "www.legifrance.gouv.fr",
-      judilibre: "www.courdecassation.fr",
-      eurlex: "eur-lex.europa.eu",
-      legi: "www.legifrance.gouv.fr",
-      preparation: "eur-lex.europa.eu",
-      doctrine_ue: "digital-strategy.ec.europa.eu",
-    };
     for (const item of entries) {
       assert.equal(typeof item.id, "string");
       assert.equal(typeof item.title, "string");
       assert.equal(typeof item.officialTitle, "string");
-      const host = hosts[item.source];
-      assert.ok(host, `source inconnue : ${item.source}`);
+      const host = HOTES_PAR_SOURCE[item.source];
+      assert.ok(host, `source sans hôte déclaré : ${item.source}`);
       assert.ok(item.url.startsWith(`https://${host}/`), `${item.source} doit pointer vers ${host}`);
       assert.equal(typeof item.source, "string");
       assert.ok(Array.isArray(item.references));

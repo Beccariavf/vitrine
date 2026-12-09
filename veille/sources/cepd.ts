@@ -24,6 +24,9 @@ export const SOURCE_ID = "cepd";
 /** Flux d'actualités du Comité européen de la protection des données. */
 export const FEED_URL = "https://www.edpb.europa.eu/feed/news_fr";
 
+/** Hôte canonique des entrées, lu par le test du contrat des entrées. */
+export const HOTE_ENTREES = "www.edpb.europa.eu";
+
 const parser = new XMLParser({
   ignoreAttributes: false,
   trimValues: true,

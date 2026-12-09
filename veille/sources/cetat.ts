@@ -9,6 +9,9 @@ import { PisteSession, readPisteConfig } from "../piste.ts";
 /** Identifiant stable de la source, écrit dans chaque entrée. */
 export const SOURCE_ID = "cetat";
 
+/** Hôte canonique des entrées, lu par le test du contrat des entrées. */
+export const HOTE_ENTREES = "www.legifrance.gouv.fr";
+
 /** Les décisions administratives sont publiées avec du retard ; 90 jours restent utiles. */
 export const WINDOW_DAYS = 90;
 

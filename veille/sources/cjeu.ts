@@ -10,6 +10,9 @@ export const SOURCE_ID = "cjeu";
 /** Flux public de jurisprudence CJUE : pas de compte, pas de PISTE. */
 export const FEED_URL = "https://eur-lex.europa.eu/FR/display-feed.rss?rssId=163";
 
+/** Hôte canonique des entrées, lu par le test du contrat des entrées. */
+export const HOTE_ENTREES = "eur-lex.europa.eu";
+
 const parser = new XMLParser({
   ignoreAttributes: false,
   trimValues: true,

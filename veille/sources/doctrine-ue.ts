@@ -59,6 +59,9 @@ import type { Entry } from "../types.ts";
 /** Identifiant stable de la source, écrit dans chaque entrée. */
 export const SOURCE_ID = "doctrine_ue";
 
+/** Hôte canonique des entrées, lu par le test du contrat des entrées. */
+export const HOTE_ENTREES = "digital-strategy.ec.europa.eu";
+
 /** Matières de la doctrine de la Commission : IA et données non personnelles. */
 export const THEMES = ["ia", "donnees-non-personnelles"] as const;
 
