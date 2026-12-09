@@ -1030,7 +1030,7 @@ describe("la synchronisation CEPD", () => {
     }
   });
 
-  it("le corpus commité porte les comptes de son manifeste", () => {
+  it("le corpus commité porte les comptes et les invariants de son manifeste", () => {
     const racine = fileURLToPath(new URL("..", import.meta.url));
     const manifeste = JSON.parse(
       readFileSync(join(racine, "data", "corpus", "cepd", "manifest.json"), "utf8"),
@@ -1040,13 +1040,17 @@ describe("la synchronisation CEPD", () => {
       .filter((ligne) => ligne !== "")
       .map((ligne) => JSON.parse(ligne) as Unite);
 
+    // Invariants : le manifeste décrit exactement les unités committées.
     assert.equal(unites.length, manifeste.fragments);
     assert.equal(new Set(unites.map((unite) => unite.document)).size, manifeste.documents);
+    assert.equal(Object.keys(manifeste.documents_types).length, manifeste.documents);
+    assert.equal(Object.keys(manifeste.documents_langues).length, manifeste.documents);
+    assert.equal(Object.keys(manifeste.documents_versions).length, manifeste.documents);
+
+    // Choix de collecte : égalité, ce ne sont pas des comptes de données.
     assert.equal(manifeste.via, "sitemap");
     assert.equal(manifeste.couverture.via, "sitemap");
     assert.equal(manifeste.sitemap_pages.length, 5);
-    assert.equal(manifeste.documents, 332);
-    assert.equal(manifeste.fragments, 20542);
     assert.deepEqual(manifeste.types_retenus, [
       "lignes_directrices",
       "avis_art64",
@@ -1055,34 +1059,84 @@ describe("la synchronisation CEPD", () => {
       "recommandation",
       "g29_repris",
     ]);
-    assert.deepEqual(
-      Object.fromEntries(
-        Object.entries(manifeste.comptes_par_type).map(([type, compte]) => [
-          type,
-          [compte.documents, compte.fragments],
-        ]),
-      ),
-      {
-        lignes_directrices: [43, 6914],
-        avis_art64: [265, 7803],
-        avis_legislatif: [2, 222],
-        decision_art65: [12, 4571],
-        recommandation: [9, 841],
-        g29_repris: [1, 191],
-      },
+
+    // Planchers : une resynchronisation fait croître le corpus CEPD.
+    assert.ok(
+      manifeste.documents >= 332,
+      `documents CEPD : ${manifeste.documents}, moins que les 332 du 09/12`,
     );
-    assert.equal(manifeste.documents_sans_texte_ecartes, 10);
-    assert.equal(manifeste.versions_ecartees, 3);
-    assert.equal(manifeste.couverture.documents_ecartes.length, 22);
+    assert.ok(
+      manifeste.fragments >= 20542,
+      `fragments CEPD : ${manifeste.fragments}, moins que les 20 542 du 09/12`,
+    );
+
+    // Répartition par type : planchers et somme cohérente avec les totaux.
+    const planchersParType: Readonly<Record<string, readonly [number, number]>> = {
+      lignes_directrices: [43, 6914],
+      avis_art64: [265, 7803],
+      avis_legislatif: [2, 222],
+      decision_art65: [12, 4571],
+      recommandation: [9, 841],
+      g29_repris: [1, 191],
+    };
+    for (const [type, compte] of Object.entries(manifeste.comptes_par_type)) {
+      const [documentsMin, fragmentsMin] = planchersParType[type] ?? [0, 0];
+      assert.ok(
+        compte.documents >= documentsMin,
+        `${type} : ${compte.documents} documents, moins que les ${documentsMin} du 09/12`,
+      );
+      assert.ok(
+        compte.fragments >= fragmentsMin,
+        `${type} : ${compte.fragments} fragments, moins que les ${fragmentsMin} du 09/12`,
+      );
+    }
     assert.equal(
+      Object.values(manifeste.comptes_par_type).reduce((total, compte) => total + compte.documents, 0),
+      manifeste.documents,
+      "la somme des documents par type doit valoir le total",
+    );
+    assert.equal(
+      Object.values(manifeste.comptes_par_type).reduce((total, compte) => total + compte.fragments, 0),
+      manifeste.fragments,
+      "la somme des fragments par type doit valoir le total",
+    );
+
+    assert.ok(
+      manifeste.documents_sans_texte_ecartes >= 10,
+      `documents sans texte écartés : ${manifeste.documents_sans_texte_ecartes}, moins que 10`,
+    );
+    assert.ok(
+      manifeste.versions_ecartees >= 3,
+      `versions écartées : ${manifeste.versions_ecartees}, moins que 3`,
+    );
+    assert.ok(
+      manifeste.couverture.documents_ecartes.length >= 22,
+      `documents écartés : ${manifeste.couverture.documents_ecartes.length}, moins que 22`,
+    );
+    assert.ok(
       manifeste.couverture.documents_ecartes.filter(
         (document) => document.source === "endossement",
-      ).length,
-      9,
+      ).length >= 9,
+      "les écartés de la liste d'endossement ne peuvent pas diminuer",
     );
-    assert.deepEqual(manifeste.langues_pdf, { fr: 156, en: 176, autre: 0 });
+
+    // Langues : planchers et somme égale au nombre de PDF lus (un par document).
+    assert.ok(manifeste.langues_pdf.fr >= 156, `PDF français : ${manifeste.langues_pdf.fr}, moins que 156`);
+    assert.ok(manifeste.langues_pdf.en >= 176, `PDF anglais : ${manifeste.langues_pdf.en}, moins que 176`);
+    assert.ok(manifeste.langues_pdf.autre >= 0, "un PDF d'autre langue reste possible");
+    assert.equal(
+      manifeste.langues_pdf.fr + manifeste.langues_pdf.en + manifeste.langues_pdf.autre,
+      manifeste.documents,
+      "chaque document lu a une langue de PDF",
+    );
+
+    // La borne basse ne bouge pas ; la borne haute avance avec les publications.
     assert.equal(manifeste.couverture.periode.date_min, "2018-04-11");
-    assert.equal(manifeste.couverture.periode.date_max, "2026-11-10");
+    assert.ok(
+      (manifeste.couverture.periode.date_max ?? "") >= "2026-11-10",
+      `date_max CEPD : ${manifeste.couverture.periode.date_max ?? "null"}, antérieure au 10/11/2026`,
+    );
+
     assert.match(manifeste.licence, /Régime ouvert/);
     assert.deepEqual(manifeste.g29?.comptes, {
       listes: 16,
@@ -1106,15 +1160,15 @@ describe("la synchronisation CEPD", () => {
       manifeste.documents_types["guidelines-052020-on-consent-under-regulation-2016679"],
       "lignes_directrices",
     );
-    assert.equal(
-      unites.filter((unite) => unite.statut === "projet").length,
-      1268,
+    assert.ok(
+      unites.filter((unite) => unite.statut === "projet").length >= 1268,
+      "les unités de projet ne peuvent pas diminuer",
     );
-    assert.equal(
+    assert.ok(
       new Set(
         unites.filter((unite) => unite.statut === "projet").map((unite) => unite.document),
-      ).size,
-      7,
+      ).size >= 7,
+      "les documents de projet ne peuvent pas diminuer",
     );
     assert.ok(
       manifeste.couverture.documents_ecartes.every(
