@@ -243,4 +243,36 @@ describe("la réparation des entrées Commission", () => {
       rmSync(root, { recursive: true, force: true });
     }
   });
+
+  it("laisse une entrée déjà localisée quand la page échoue", async () => {
+    const root = tempRoot();
+    try {
+      const fromFeed = parseFeed(FEED)[0];
+      assert.ok(fromFeed);
+      const localized = {
+        ...fromFeed,
+        title: FRENCH_TITLE,
+        summary: "Résumé déjà lu sur la page.",
+        url: FRENCH_URL,
+      };
+      writeEntries(root, [localized]);
+
+      mkdirSync(join(root, "data", "raw", "aa"), { recursive: true });
+      copyFileSync(
+        fileURLToPath(new URL("./fixtures/commission/rss.xml", import.meta.url)),
+        join(root, "data", "raw", "aa", "flux.xml"),
+      );
+
+      const fetchImpl: FetchLike = async () => {
+        throw new Error("HTTP 404");
+      };
+      const result = await backfillPages(root, "commission", fetchImpl);
+
+      assert.equal(result.rewritten, 0);
+      assert.deepEqual(readEntryById(root, localized.id), localized);
+      assert.ok(result.warnings.some((warning) => warning.includes("page indisponible")));
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
 });

@@ -47,7 +47,7 @@ export function backfill(rootDir: string = process.cwd()): number {
 /** Entrées de flux conservées sous `data/raw/`, indexées par identifiant. */
 function entriesDuFlux(rootDir: string, source: Source): Map<string, Entry> {
   const index = new Map<string, Entry>();
-  for (const path of listFiles(join(rootDir, "data", "raw"), ".xml")) {
+  for (const path of listFiles(join(rootDir, "data", "raw"), ".xml").sort()) {
     try {
       for (const entry of source.parse(readFileSync(path, "utf8"))) {
         if (!index.has(entry.id)) index.set(entry.id, entry);
@@ -131,11 +131,14 @@ export async function backfillPages(
     }
 
     if (!localized) {
-      const feedEntry = flux.get(entry.id);
-      if (feedEntry === undefined) {
-        warnings.push(`${sourceId} entry ${entry.id}: page et flux indisponibles, entrée inchangée`);
-      } else {
+      // Une entrée servie en `/en/` n'a jamais reçu de valeurs de page : le flux
+      // la répare. Une entrée déjà localisée garde ses valeurs quand la page
+      // manque, pour ne pas remplacer un enrichissement par le flux.
+      const feedEntry = url !== entry.url ? flux.get(entry.id) : undefined;
+      if (feedEntry !== undefined) {
         next = { ...next, title: feedEntry.title, summary: feedEntry.summary };
+      } else if (html === null) {
+        warnings.push(`${sourceId} entry ${entry.id}: page indisponible, entrée inchangée`);
       }
     }
 
