@@ -82,7 +82,7 @@ function toEntry(result: CetatResult): Entry | null {
     id,
     title: label,
     officialTitle: label,
-    url: `https://www.legifrance.gouv.fr/ceta/id/${id}`,
+    url: `https://${HOTE_ENTREES}/ceta/id/${id}`,
     publishedAt: parseCetatDate(label),
     summary,
     references: [],

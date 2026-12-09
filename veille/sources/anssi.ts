@@ -36,8 +36,8 @@ function textOf(value: unknown): string | null {
 }
 
 const TRUSTED_HOSTS = new Set([
-  "www.cert.cyber.gouv.fr",
-  "cert.cyber.gouv.fr",
+  HOTE_ENTREES,
+  HOTE_ENTREES.replace(/^www\./, ""),
   "www.cert.ssi.gouv.fr",
   "cert.ssi.gouv.fr",
 ]);

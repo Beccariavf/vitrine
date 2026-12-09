@@ -51,7 +51,7 @@ export function toIsoUtc(test: string | null): string | null {
   return new Date(ms).toISOString();
 }
 
-const TRUSTED_HOSTS = new Set(["www.cnil.fr", "cnil.fr"]);
+const TRUSTED_HOSTS = new Set([HOTE_ENTREES, HOTE_ENTREES.replace(/^www\./, "")]);
 
 /** Un lien qui sort du domaine officiel n'est pas une actualité CNIL. */
 function assertTrustedLink(link: string, index: number): void {

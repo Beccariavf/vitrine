@@ -32,7 +32,7 @@ function textOf(value: unknown): string | null {
   return null;
 }
 
-const TRUSTED_HOSTS = new Set(["digital-markets-act.ec.europa.eu"]);
+const TRUSTED_HOSTS = new Set([HOTE_ENTREES]);
 
 function assertTrustedLink(link: string, index: number): void {
   let parsed: URL;

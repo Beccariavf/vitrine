@@ -183,7 +183,7 @@ export function parseFeed(xml: string): Entry[] {
     const official = decodeHtmlEntities(rawTitle.slice(celexMatch[0].length)).trim();
 
     const base = celex.replace(/_(SUM|RES|INF)$/, "");
-    const url = `https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:${base}`;
+    const url = `https://${HOTE_ENTREES}/legal-content/FR/TXT/?uri=CELEX:${base}`;
     const { title, summary } = parseCaseTitle(official);
     const publishedAt = parseDecisionDate(official) ?? parsePublicationDate(textOf(item["pubDate"]));
 

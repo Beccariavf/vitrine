@@ -80,7 +80,7 @@ function toEntry(result: JudilibreResult): Entry | null {
     id,
     title,
     officialTitle: title,
-    url: `https://www.courdecassation.fr/decision/${id}`,
+    url: `https://${HOTE_ENTREES}/decision/${id}`,
     publishedAt: `${decisionDate}T12:00:00.000Z`,
     summary,
     references: [],

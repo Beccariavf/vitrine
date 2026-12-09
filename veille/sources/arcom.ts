@@ -32,7 +32,7 @@ function textOf(value: unknown): string | null {
   return null;
 }
 
-const TRUSTED_HOSTS = new Set(["www.arcom.fr", "arcom.fr"]);
+const TRUSTED_HOSTS = new Set([HOTE_ENTREES, HOTE_ENTREES.replace(/^www\./, "")]);
 
 function assertTrustedLink(link: string, index: number): void {
   let parsed: URL;

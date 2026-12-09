@@ -440,12 +440,12 @@ function titreDeChangement(changement: Changement): string {
 
 function urlDeChangement(changement: Changement): string {
   if (changement.genre === "adoption" && changement.acte !== undefined) {
-    return `https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:${changement.acte}`;
+    return `https://${HOTE_ENTREES}/legal-content/FR/TXT/?uri=CELEX:${changement.acte}`;
   }
   if (changement.genre === "arret") {
-    return `https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:${changement.decision}`;
+    return `https://${HOTE_ENTREES}/legal-content/FR/TXT/?uri=CELEX:${changement.decision}`;
   }
-  return `https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:${changement.suivi.document}`;
+  return `https://${HOTE_ENTREES}/legal-content/FR/TXT/?uri=CELEX:${changement.suivi.document}`;
 }
 
 function entreeDeChangement(changement: Changement, datePasse: string): Entry {
