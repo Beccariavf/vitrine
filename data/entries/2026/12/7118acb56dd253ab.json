@@ -1,0 +1,14 @@
+{
+  "id": "7118acb56dd253ab",
+  "title": "La CNIL, Inria, le PEReN et l’ANSSI publient PANAME, la librairie en source ouverte pour évaluer la confidentialité des modèles d’IA",
+  "officialTitle": "La CNIL, Inria, le PEReN et l’ANSSI publient PANAME, la librairie en source ouverte pour évaluer la confidentialité des modèles d’IA",
+  "url": "https://www.cnil.fr/fr/paname",
+  "publishedAt": "2026-12-08T12:00:00.000Z",
+  "summary": "À l’occasion de la journée Evaluation et sécurité de l’IA de l’INESIA du 7 décembre 2026, la CNIL, Inria, le PEReN et l’ANSSI annoncent la publication de la première version de PANAME, un outil…",
+  "references": [],
+  "themes": [
+    "donnees-personnelles",
+    "ia"
+  ],
+  "source": "cnil"
+}

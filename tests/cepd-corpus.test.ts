@@ -1045,8 +1045,8 @@ describe("la synchronisation CEPD", () => {
     assert.equal(manifeste.via, "sitemap");
     assert.equal(manifeste.couverture.via, "sitemap");
     assert.equal(manifeste.sitemap_pages.length, 5);
-    assert.equal(manifeste.documents, 330);
-    assert.equal(manifeste.fragments, 20509);
+    assert.equal(manifeste.documents, 332);
+    assert.equal(manifeste.fragments, 20542);
     assert.deepEqual(manifeste.types_retenus, [
       "lignes_directrices",
       "avis_art64",
@@ -1064,7 +1064,7 @@ describe("la synchronisation CEPD", () => {
       ),
       {
         lignes_directrices: [43, 6914],
-        avis_art64: [263, 7770],
+        avis_art64: [265, 7803],
         avis_legislatif: [2, 222],
         decision_art65: [12, 4571],
         recommandation: [9, 841],
@@ -1080,7 +1080,7 @@ describe("la synchronisation CEPD", () => {
       ).length,
       9,
     );
-    assert.deepEqual(manifeste.langues_pdf, { fr: 156, en: 174, autre: 0 });
+    assert.deepEqual(manifeste.langues_pdf, { fr: 156, en: 176, autre: 0 });
     assert.equal(manifeste.couverture.periode.date_min, "2018-04-11");
     assert.equal(manifeste.couverture.periode.date_max, "2026-11-10");
     assert.match(manifeste.licence, /Régime ouvert/);

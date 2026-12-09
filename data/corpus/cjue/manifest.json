@@ -3,12 +3,12 @@
   "nom": "CJUE",
   "titre": "Décisions de la Cour de justice de l'Union européenne sur les données personnelles",
   "source": "CELLAR / EUR-Lex — SPARQL, rendu XHTML puis HTML patrimonial, français puis anglais",
-  "date_extraction": "2026-11-26",
+  "date_extraction": "2026-12-09",
   "licence": "Réutilisation autorisée par la décision 2011/833/UE (CC BY 4.0)",
   "langue": "fra",
-  "documents": 304,
-  "fragments": 28401,
-  "documents_lus": 540,
+  "documents": 307,
+  "fragments": 29088,
+  "documents_lus": 543,
   "exclusions": {
     "date_invalide": 0,
     "avis_avocat_general": 145,
@@ -78,12 +78,15 @@
       "62010CJ0461",
       "62020CJ0037",
       "62020CJ0339",
-      "62025CJ0528"
+      "62025CJ0528",
+      "62024TJ0008",
+      "62024TJ0454",
+      "62025CO0245"
     ],
-    "complementaires_ajoutes": 5,
+    "complementaires_ajoutes": 8,
     "langue": "fra",
     "langues": {
-      "fra": 303,
+      "fra": 306,
       "eng": 1
     },
     "documents_langues": {
@@ -97,7 +100,7 @@
     },
     "periode": {
       "date_min": "1999-10-14",
-      "date_max": "2026-11-19"
+      "date_max": "2026-12-09"
     },
     "exclusions": {
       "date_invalide": 0,
