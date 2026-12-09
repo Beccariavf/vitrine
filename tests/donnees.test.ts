@@ -159,7 +159,7 @@ describe("corpus donnees", () => {
   it("suit les sept CELEX dans la requête de consolidations de la veille", () => {
     const requete = requeteConsolidations(actesSuivis());
     for (const celex of CELEX) {
-      assert.match(requete, new RegExp(`"0${celex.slice(1)}"`), celex);
+      assert.match(requete, new RegExp(`"${celex}"\\^\\^xsd:string`), celex);
     }
   });
 
