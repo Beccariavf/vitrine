@@ -17,6 +17,7 @@ cp .env.example .env                    # renseigner les accès PISTE
 git config core.hooksPath .githooks     # active le garde-fou secrets
 npm run veille                          # lit les sources et écrit data/
 npm run backfill       # recalcule themes sur les entrées existantes
+npm run backfill -- --pages commission  # répare les entrées d'une source depuis leur page
 npm run dev            # http://localhost:4321 + API de recherche sur 127.0.0.1:8790
 npm test               # suite hors ligne
 npm run build          # génère dist/

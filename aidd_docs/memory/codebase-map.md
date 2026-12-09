@@ -33,7 +33,7 @@ flowchart TD
 
 - `veille/main.ts` : une passe complète sur les douze adaptateurs, lancée par `npm run veille`.
 - `veille/themes.json` : le catalogue des cinq matières et de leur état, écrit par l’outil local.
-- `veille/backfill.ts` : recalcule `themes` sur les entrées existantes, lancé par `npm run backfill`.
+- `veille/backfill.ts` : recalcule `themes` sur les entrées existantes (`npm run backfill`), ou relit la page enrichissante d'une source pour réparer ses entrées dégradées (`npm run backfill -- --pages <source>`).
 - `src/pages/index.astro`, `src/pages/connecteur.astro` (route `/connecteur`) et `src/pages/veille/index.astro` : les trois pages, générées par `npm run build`.
 - `mcp/corpus/build.ts` : `npm run corpus:build` (tous les descripteurs) et `--document <corpus>` (un seul), la capture CELLAR vers `data/corpus/<corpus>/`.
 - `mcp/index/build.ts` : `npm run corpus:index`, l'index `sqlite-vec` + FTS5 incrémental depuis Ollama.
