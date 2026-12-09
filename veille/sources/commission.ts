@@ -31,6 +31,29 @@ function textOf(value: unknown): string | null {
 
 const TRUSTED_HOSTS = new Set(["digital-strategy.ec.europa.eu"]);
 
+/** Le premier `<span>` d'une description porte le titre français, l'auteur et la date suivent. */
+const TITLE_SPAN = /<span\b[^>]*>([\s\S]*?)<\/span>/i;
+
+/** Le chapeau français de l'item, quand le flux en publie un. */
+const HEADER_DESCRIPTION =
+  /<p\b[^>]*\bclass=["'][^"']*\becl-page-header-standardised__description\b[^"']*["'][^>]*>([\s\S]*?)<\/p>/i;
+
+/** Titre français de la description du flux, ou `null` quand elle n'en porte pas. */
+function frenchTitle(description: string | null): string | null {
+  if (description === null) return null;
+  const span = TITLE_SPAN.exec(description)?.[1];
+  if (span === undefined) return null;
+  const title = toPlainText(span);
+  return title === "" ? null : title;
+}
+
+/** Chapeau français de la description du flux, jamais l'auteur ni la date. */
+function frenchSummary(description: string | null): string | null {
+  if (description === null) return null;
+  const paragraph = HEADER_DESCRIPTION.exec(description)?.[1];
+  return paragraph === undefined ? null : toSummary(paragraph);
+}
+
 /** Un événement ou une consultation n'est pas une publication de veille. */
 function isPublication(link: string): boolean {
   return !link.includes("/events/") && !link.includes("/consultations/");
@@ -92,13 +115,17 @@ export function parseFeed(xml: string): Entry[] {
     if (seen.has(url)) return;
     seen.add(url);
 
+    // Le flux `/fr/` porte déjà le titre et le chapeau français : la page `/fr/`
+    // ne fait que confirmer l'URL localisée et peut les préciser.
+    const description = textOf(item["description"]);
+
     entries.push({
       id: hashId(url),
-      title,
+      title: frenchTitle(description) ?? title,
       officialTitle: title,
       url,
       publishedAt: toIsoUtc(textOf(item["pubDate"])),
-      summary: toSummary(textOf(item["description"])),
+      summary: frenchSummary(description),
       references: [],
       themes: [],
       source: SOURCE_ID,
@@ -136,7 +163,9 @@ function pageTitle(html: string): string | null {
 
 /**
  * Version française officielle de la page Commission.
- * Le flux reste anglais ; la page `/fr/` fournit le titre, le résumé et l'URL.
+ * Le flux `/fr/` fournit déjà titre et résumé français ; la page `/fr/` apporte
+ * l'URL localisée et peut préciser titre et résumé. Une page non française
+ * laisse les valeurs françaises du flux intactes.
  */
 export const PAGE = {
   required: false,
