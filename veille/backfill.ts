@@ -66,9 +66,10 @@ function attendre(ms: number): Promise<void> {
 
 /**
  * Relit la page enrichissante des entrées déjà écrites d'une source et réécrit
- * chacune par `writeEntries`. La page fait foi ; quand elle ne répond pas ou
- * n'est pas française, le snapshot du flux conservé dans `data/raw/` fournit le
- * titre et le résumé français, et l'URL localisée n'est pas inventée.
+ * chacune par `writeEntries`. La page fait foi. Quand elle ne répond pas ou
+ * n'est pas française, une entrée jamais localisée est réparée par le snapshot
+ * du flux conservé dans `data/raw/` ; une entrée déjà localisée garde ses
+ * valeurs, et aucun titre ou résumé n'est inventé.
  */
 export async function backfillPages(
   rootDir: string,
@@ -134,11 +135,14 @@ export async function backfillPages(
       // Une entrée servie en `/en/` n'a jamais reçu de valeurs de page : le flux
       // la répare. Une entrée déjà localisée garde ses valeurs quand la page
       // manque, pour ne pas remplacer un enrichissement par le flux.
-      const feedEntry = url !== entry.url ? flux.get(entry.id) : undefined;
+      const jamaisLocalisee = url !== entry.url;
+      const feedEntry = jamaisLocalisee ? flux.get(entry.id) : undefined;
       if (feedEntry !== undefined) {
         next = { ...next, title: feedEntry.title, summary: feedEntry.summary };
       } else if (html === null) {
         warnings.push(`${sourceId} entry ${entry.id}: page indisponible, entrée inchangée`);
+      } else if (jamaisLocalisee) {
+        warnings.push(`${sourceId} entry ${entry.id}: page non localisée et flux indisponible, entrée inchangée`);
       }
     }
 
