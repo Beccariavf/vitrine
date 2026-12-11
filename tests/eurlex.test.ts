@@ -166,10 +166,18 @@ describe("requêtes CELLAR des actes de l'Union", () => {
     const actes = actesSuivis();
     const consolidations = requeteConsolidations(actes);
     for (const acteSuivi of actes) {
-      assert.match(consolidations, new RegExp(`0${acteSuivi.document.slice(1)}`));
+      assert.match(consolidations, new RegExp(`"${acteSuivi.document}"\\^\\^xsd:string`));
     }
-    assert.match(consolidations, /VALUES \?base/);
-    assert.match(consolidations, /STRSTARTS/);
+    assert.match(consolidations, /VALUES \?baseId/);
+    assert.match(consolidations, /cdm:act_consolidated_consolidates_resource_legal/);
+    assert.match(
+      consolidations,
+      /FILTER\(STRSTARTS\(STR\(\?celex\), CONCAT\("0", SUBSTR\(STR\(\?baseId\), 2\)\)\)\)/,
+    );
+    // Plus de balayage global : `?celex` n'est lu qu'une fois, sur la consolidation.
+    assert.equal([...consolidations.matchAll(/resource_legal_id_celex \?celex/g)].length, 1);
+    assert.match(consolidations, /cdm:resource_legal_id_celex \?celex/);
+    assert.doesNotMatch(consolidations, /VALUES \?base \{/);
 
     const nouveaux = requeteNouveauxActes(DATE_MIN);
     for (const base of BASES_ADEQUATION) assert.match(nouveaux, new RegExp(base));
