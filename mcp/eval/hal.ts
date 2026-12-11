@@ -4,7 +4,7 @@
  * Le jeu `questions-hal.csv` associe à chaque question de juriste un document
  * `hal` pertinent et la norme applicable, prise dans un corpus officiel. Chaque
  * question est envoyée à `search` sans filtre de collection, comme le connecteur
- * le fait : on relève le rang du premier passage `hal` du document visé, son
+ * le fait : on relève le rang du passage `hal` désigné comme pertinent, son
  * marquage de doctrine, et le rang de la norme. Le rang de la norme sans HAL est
  * celui qu'elle occupe une fois les passages `hal` retirés du même classement :
  * la recherche dense ordonne les autres unités indépendamment de la présence de
@@ -43,7 +43,10 @@ export type Matiere = (typeof MATIERES)[number];
 export type QuestionHal = {
   question: string;
   matiere: Matiere;
-  /** Document HAL pertinent, identifiant de dépôt. */
+  /**
+   * Passage HAL pertinent : un fragment précis (`hal-<id>#f12`) ou une notice
+   * entière, qui n'a qu'une unité (identifiant de dépôt seul).
+   */
   doctrine: string;
   /** Article ou document du corpus officiel qui porte la norme applicable. */
   norme: string;
@@ -52,9 +55,9 @@ export type QuestionHal = {
 /** Ce qu'une question rend : les trois critères, plus la norme hors HAL. */
 export type MesureHal = {
   question: QuestionHal;
-  /** Rang du premier passage HAL du document visé ; 0 s'il est absent. */
+  /** Rang du passage HAL désigné ; 0 s'il est absent. */
   rangDoctrine: number;
-  /** Référence du premier passage HAL retenu, vide si aucun. */
+  /** Référence du passage HAL retenu, vide si aucun. */
   refDoctrine: string;
   /** Vrai si ce passage porte la mention « doctrine — opinion d'auteur ». */
   marquage: boolean;
@@ -98,20 +101,25 @@ export function lireQuestionsHal(csv: string): QuestionHal[] {
 }
 
 /**
- * Échoue avant toute mesure si un document HAL ou une norme manque au corpus.
+ * Échoue avant toute mesure si un passage HAL ou une norme manque au corpus.
  * Une référence sans `#` vise un document entier : `documents` porte alors les
- * identifiants de document des corpus.
+ * identifiants de document des corpus. Un passage désigné avec `#` doit exister
+ * tel quel ; une notice sans `#` doit être un document du corpus `hal`.
  */
 export function validerJeuHal(
   questions: QuestionHal[],
   refs: Set<string>,
   documents: Set<string>,
+  refsHal: Set<string>,
   documentsHal: Set<string>,
 ): void {
   for (const question of questions) {
-    if (!documentsHal.has(question.doctrine)) {
+    const passe = question.doctrine.includes("#")
+      ? refsHal.has(question.doctrine)
+      : documentsHal.has(question.doctrine);
+    if (!passe) {
       throw new Error(
-        `Document HAL absent du corpus hal : ${question.doctrine} (${question.question})`,
+        `Passage HAL absent du corpus hal : ${question.doctrine} (${question.question})`,
       );
     }
     if (refs.has(question.norme)) continue;
@@ -184,11 +192,12 @@ export function formaterRapport(mesures: MesureHal[], date: string): string {
     "",
     "Recherche réelle de chaque question par `search` sans filtre de collection, " +
       "mode dense du serveur, dix passages demandés, seuils de confiance désactivés " +
-      "(`mcp/eval/hal.ts`, comme `mcp/eval/run.ts`). Le rang de la norme sans HAL est " +
-      "celui qu'elle occupe une fois les passages HAL retirés du même classement.",
+      "(`mcp/eval/hal.ts`, comme `mcp/eval/run.ts`). Le passage HAL désigné par question " +
+      "est un fragment précis ou une notice. Le rang de la norme sans HAL est celui " +
+      "qu'elle occupe une fois les passages HAL retirés du même classement.",
     "",
-    "| # | Matière | Question | Doctrine HAL | Rang HAL | Marquage | Norme | Rang norme | Rang norme sans HAL |",
-    "| - | ------- | -------- | ------------ | -------- | -------- | ----- | ---------- | ------------------- |",
+    "| # | Matière | Question | Passage HAL | Rang HAL | Marquage | Norme | Rang norme | Rang norme sans HAL |",
+    "| - | ------- | -------- | ----------- | -------- | -------- | ----- | ---------- | ------------------- |",
   ];
   mesures.forEach((mesure, index) => {
     lignes.push(
@@ -202,6 +211,7 @@ export function formaterRapport(mesures: MesureHal[], date: string): string {
   });
   const total = mesures.length;
   const hal = mesures.filter((mesure) => dansLaFenetre(mesure.rangDoctrine, PROFONDEUR)).length;
+  const hal5 = mesures.filter((mesure) => dansLaFenetre(mesure.rangDoctrine, 5)).length;
   const marques = mesures.filter((mesure) => mesure.marquage).length;
   const normes = mesures.filter((mesure) => dansLaFenetre(mesure.rangNorme, 5)).length;
   const normesSansHal = mesures.filter((mesure) =>
@@ -209,10 +219,11 @@ export function formaterRapport(mesures: MesureHal[], date: string): string {
   ).length;
   lignes.push(
     "",
-    `Totaux : (a) doctrine HAL dans les ${PROFONDEUR} premiers ${hal}/${total} · ` +
+    `Totaux : (a) passage HAL dans les ${PROFONDEUR} premiers ${hal}/${total} · ` +
       `(b) marquage « doctrine — opinion d'auteur, pas une source officielle » ${marques}/${total} · ` +
       `(c) norme dans les 5 premiers ${normes}/${total} · ` +
       `norme dans les 5 premiers sans HAL ${normesSansHal}/${total}.`,
+    `Profondeur par défaut du connecteur (5 passages) : passage HAL dans les 5 premiers ${hal5}/${total}.`,
     "",
   );
   return lignes.join("\n");
@@ -226,9 +237,8 @@ async function main(argv: string[]): Promise<void> {
     questions,
     new Set(unites.map((unite) => unite.ref)),
     new Set(unites.map((unite) => unite.document)),
-    new Set(
-      unites.filter((unite) => unite.corpus === "hal").map((unite) => unite.document),
-    ),
+    new Set(unites.filter((unite) => unite.corpus === "hal").map((unite) => unite.ref)),
+    new Set(unites.filter((unite) => unite.corpus === "hal").map((unite) => unite.document)),
   );
   const embedder = creerEmbedder(lireFournisseur(undefined), {});
   const index = openIndex(cheminIndex(rootDir));

@@ -58,11 +58,13 @@ import { referenceExacte } from "../mcp/tools.ts";
 import type { Passage } from "../mcp/tools.ts";
 import {
   dansLaFenetre,
+  formaterRapport,
   lireQuestionsHal,
   MATIERES,
   mesurerQuestion,
   validerJeuHal,
 } from "../mcp/eval/hal.ts";
+import type { MesureHal } from "../mcp/eval/hal.ts";
 
 const QUESTIONS = readFileSync(new URL("../mcp/eval/questions.csv", import.meta.url), "utf8");
 const QUESTIONS_V2 = readFileSync(new URL("../mcp/eval/questions-v2.csv", import.meta.url), "utf8");
@@ -1938,21 +1940,53 @@ describe("jeu HAL", () => {
     }
   });
 
-  it("référence un document HAL présent et une norme présente dans son corpus", () => {
+  it("référence un passage HAL présent et une norme présente dans son corpus", () => {
     const hal = lireCorpus("hal");
     const normes = CORPUS_NORMES_HAL.flatMap((nom) => lireCorpus(nom));
     validerJeuHal(
       questions,
       new Set(normes.map((unite) => unite.ref)),
       new Set(normes.map((unite) => unite.document)),
+      new Set(hal.map((unite) => unite.ref)),
       new Set(hal.map((unite) => unite.document)),
     );
     for (const question of questions) {
       assert.ok(
-        hal.some((unite) => unite.document === question.doctrine),
+        hal.some((unite) =>
+          question.doctrine.includes("#")
+            ? unite.ref === question.doctrine
+            : unite.document === question.doctrine,
+        ),
         question.doctrine,
       );
     }
+  });
+
+  it("refuse un passage HAL absent et une norme absente", () => {
+    const question = questions[0];
+    assert.ok(question !== undefined);
+    assert.throws(
+      () =>
+        validerJeuHal(
+          [{ ...question, doctrine: "hal-00000000#f1" }],
+          new Set(),
+          new Set(),
+          new Set(),
+          new Set(),
+        ),
+      /Passage HAL absent/,
+    );
+    assert.throws(
+      () =>
+        validerJeuHal(
+          [{ ...question, norme: "32016R0679#art_999" }],
+          new Set(),
+          new Set(),
+          new Set([question.doctrine]),
+          new Set(),
+        ),
+      /Norme absente/,
+    );
   });
 
   it("ne recopie pas le titre du document HAL visé et ne le nomme pas", () => {
@@ -1964,9 +1998,10 @@ describe("jeu HAL", () => {
       for (const document of liste) titres.set(document.slug, document.titre);
     }
     for (const question of questions) {
-      const titre = titres.get(question.doctrine);
-      assert.ok(titre !== undefined, question.doctrine);
-      assert.ok(!question.question.includes(question.doctrine), question.question);
+      const document = question.doctrine.split("#")[0] ?? question.doctrine;
+      const titre = titres.get(document);
+      assert.ok(titre !== undefined, document);
+      assert.ok(!question.question.includes(document), question.question);
       assert.ok(
         !normaliserTitre(question.question).includes(normaliserTitre(titre)),
         question.question,
@@ -1994,19 +2029,20 @@ describe("jeu HAL", () => {
     const question = {
       question: "q",
       matiere: "ia" as const,
-      doctrine: "hal-1",
+      doctrine: "hal-1#f2",
       norme: "32016R0679#art_6",
     };
     const mesure = mesurerQuestion(question, [
       passageHal("hal-9#f1", "hal", { marque: true }),
+      passageHal("hal-1#f1", "hal", { marque: true }),
       passageHal("hal-1#f2", "hal", { marque: true }),
       passageHal("32016R0679#rct_1", "rgpd"),
       passageHal("32016R0679#art_6", "rgpd"),
     ]);
-    assert.equal(mesure.rangDoctrine, 2);
+    assert.equal(mesure.rangDoctrine, 3);
     assert.equal(mesure.refDoctrine, "hal-1#f2");
     assert.equal(mesure.marquage, true);
-    assert.equal(mesure.rangNorme, 4);
+    assert.equal(mesure.rangNorme, 5);
     assert.equal(mesure.rangNormeSansHal, 2);
   });
 
@@ -2014,7 +2050,7 @@ describe("jeu HAL", () => {
     const question = {
       question: "q",
       matiere: "ia" as const,
-      doctrine: "hal-1",
+      doctrine: "hal-1#f2",
       norme: "32016R0679#art_6",
     };
     const sansDoctrine = mesurerQuestion(question, [passageHal("32016R0679#art_6", "rgpd")]);
@@ -2024,10 +2060,42 @@ describe("jeu HAL", () => {
     assert.equal(sansDoctrine.rangNorme, 1);
 
     const sansMarquage = mesurerQuestion(question, [passageHal("hal-1#f1", "hal")]);
-    assert.equal(sansMarquage.rangDoctrine, 1);
+    assert.equal(sansMarquage.rangDoctrine, 0);
     assert.equal(sansMarquage.marquage, false);
     assert.equal(sansMarquage.rangNorme, 0);
     assert.equal(sansMarquage.rangNormeSansHal, 0);
+  });
+
+  it("rend les totaux du rapport, y compris la profondeur par défaut", () => {
+    const question = {
+      question: "q",
+      matiere: "ia" as const,
+      doctrine: "hal-1#f1",
+      norme: "32016R0679#art_6",
+    };
+    const mesure = (
+      rangDoctrine: number,
+      marquage: boolean,
+      rangNorme: number,
+    ): MesureHal => ({
+      question,
+      rangDoctrine,
+      refDoctrine: rangDoctrine === 0 ? "" : "hal-1#f1",
+      marquage,
+      rangNorme,
+      rangNormeSansHal: rangNorme,
+    });
+    const rapport = formaterRapport(
+      [mesure(3, true, 2), mesure(0, false, 1), mesure(9, true, 0)],
+      "2026-12-11",
+    );
+    assert.match(rapport, /passage HAL dans les 10 premiers 2\/3/);
+    assert.match(rapport, /marquage « doctrine[^»]*» 2\/3/);
+    assert.match(rapport, /norme dans les 5 premiers 2\/3/);
+    assert.match(rapport, /norme dans les 5 premiers sans HAL 2\/3/);
+    assert.match(rapport, /Profondeur par défaut du connecteur \(5 passages\) : passage HAL dans les 5 premiers 1\/3/);
+    assert.match(rapport, /\| absent \|/);
+    assert.match(rapport, /mesure du 2026-12-11/);
   });
 
   it("borne un rang à la fenêtre demandée", () => {
