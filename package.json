@@ -42,6 +42,7 @@
     "mcp": "node mcp/server.ts",
     "mcp:http": "node mcp/http.ts",
     "mcp:eval": "node mcp/eval/run.ts",
+    "mcp:eval:hal": "node mcp/eval/hal.ts",
     "mcp:eval:filtres": "node mcp/eval/filtres.ts",
     "mcp:demo": "node mcp/demo.ts"
   },
