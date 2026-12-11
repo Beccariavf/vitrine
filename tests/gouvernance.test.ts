@@ -24,18 +24,19 @@ const ATTENDU = {
   personnelles: [
     "rgpd", "eprivacy", "police", "eudpr", "rgpdproc", "ccs", "adequation", "donnees",
     "sante_ue", "lil", "textes_fr", "preparation", "cnil", "cada", "cnil_doctrine",
-    "ce", "constit", "cepd", "cc", "cjue", "metadonnees",
+    "ce", "constit", "cepd", "cc", "cjue", "metadonnees", "hal",
   ],
   non_personnelles: [
     "donnees", "frontieres", "textes_fr", "preparation", "cada", "ce", "cc", "cjue", "doctrine_ue",
+    "hal",
   ],
   ia: [
     "aiact", "frontieres", "preparation", "cnil", "cnil_doctrine", "ce", "constit", "cepd", "cjue",
-    "doctrine_ue",
+    "doctrine_ue", "hal",
   ],
   sante: [
     "sante_ue", "textes_fr", "preparation", "cnil", "cnil_doctrine", "ce", "constit",
-    "cepd", "cc", "cjue",
+    "cepd", "cc", "cjue", "hal",
   ],
 } as const;
 

@@ -92,6 +92,13 @@ const CONSIGNE_METADONNEES =
   "« métadonnées seulement — contenu non connu du serveur, consulter la source » et le lien officiel, et " +
   "ne jamais présenter, résumer ni déduire le contenu de la décision : le serveur ne le connaît pas.";
 
+export const CONSIGNE_DOCTRINE_HAL =
+  "Le corpus `hal` est de la doctrine universitaire, l'opinion d'un auteur et non une source officielle ; " +
+  "chaque passage porte `marquage` avec la licence, les auteurs et la mention « doctrine — opinion " +
+  "d'auteur, pas une source officielle ». Reproduire la mention, le titre, les auteurs et le lien HAL " +
+  "avant l'extrait, ne jamais modifier le texte d'un passage (`hal` comprend des textes sous CC BY-ND), " +
+  "et citer `hal` comme doctrine, jamais comme une norme.";
+
 const CONSIGNE_STATUT_APPLICATION =
   "Chaque passage de `search`, chaque article de `get_article` et chaque décision de " +
   "`get_decision` porte `statut_application`, le vocabulaire uniforme du serveur : `en_vigueur`, " +
@@ -171,7 +178,9 @@ export const CONSIGNE_SERVEUR =
   "quels documents manquent, quels documents cités restent hors du corpus avec les autorités " +
   "qui les citent, quelle source a échoué et, pour chaque corpus, quelles sources de veille " +
   "l'alimentent avec leur dernière lecture réussie ; il ne lit ni l'index ni le réseau. " +
-  CONSIGNE_PROMESSE;
+  CONSIGNE_PROMESSE +
+  " " +
+  CONSIGNE_DOCTRINE_HAL;
 
 export type ServerDeps = {
   rootDir: string;

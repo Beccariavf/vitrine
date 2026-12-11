@@ -20,6 +20,7 @@ import { classementHorsCorpus } from "./hors-corpus.ts";
 import { syncIncrements } from "./cnil/sync.ts";
 import { syncDoctrine } from "./cnil-doctrine/sync.ts";
 import { syncDoctrineUe } from "./doctrine-ue/sync.ts";
+import { syncHal } from "./hal/sync.ts";
 import { syncCe } from "./ce/sync.ts";
 import { syncCePd } from "./cepd/sync.ts";
 import { syncConstit } from "./constit/sync.ts";
@@ -177,6 +178,17 @@ export function agentsParDefaut(
         message:
           `${resultat.documents} document(s), ${resultat.fragments} fragment(s), ` +
           `${resultat.nonRecuperes} non récupéré(s)`,
+      };
+    },
+    // Déclaré pour le contrat du registre ; aucun `ordreVeille` aujourd'hui, donc
+    // `corpus:sync` ne le lance pas : la veille de HAL est le ticket #187.
+    hal: async () => {
+      const resultat = await syncHal({ rootDir });
+      return {
+        ecrit: resultat.ecrit,
+        message:
+          `${resultat.documents} document(s), ${resultat.unites} unité(s), ` +
+          `${resultat.notices} notice(s), ${resultat.textes_integrals} texte(s) intégral(aux)`,
       };
     },
     ce: async () => {

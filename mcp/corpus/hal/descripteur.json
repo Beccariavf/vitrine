@@ -1,0 +1,14 @@
+{
+  "corpus": "hal",
+  "nom": "Doctrine HAL",
+  "titre": "Doctrine universitaire en accès ouvert sur HAL (SHS/droit)",
+  "source": "Source : HAL — https://hal.science",
+  "mention": "doctrine — opinion d'auteur, pas une source officielle",
+  "licence": "CC0 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.fr",
+  "licence_note": "Les métadonnées de HAL sont réutilisables sous CC0 1.0 : https://about.hal.science/principles/ (« Les métadonnées sont réutilisables sous licence CC0 »). Le résumé est un champ de métadonnées de HAL, comme le titre et les mots-clés : https://documentation.hal.science/deposer/metadonnees-document/ (« Champs multilingues : titre, sous-titre, résumé, mots-clés »). Un texte intégral déposé sous licence Creative Commons ouverte garde sa propre licence, lue sur le dépôt et reportée au manifeste.",
+  "validite_jours": 7,
+  "tentatives": 3,
+  "delai_ms": 1000,
+  "rows": 500
+}

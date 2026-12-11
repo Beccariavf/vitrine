@@ -40,7 +40,7 @@ import type {
 import type { ClassementHorsCorpus } from "./corpus/hors-corpus.ts";
 import { lireLectures } from "./corpus/lectures.ts";
 import { CORPUS_SANS_VEILLE, SOURCES_PAR_CORPUS } from "./corpus/veille.ts";
-import { champsGouvernance, gouvernanceDuCorpus } from "./corpus/registre.ts";
+import { CORPUS_MARQUES, champsGouvernance, gouvernanceDuCorpus } from "./corpus/registre.ts";
 import type { ChampGouvernance, NomCorpus } from "./corpus/registre.ts";
 import { normaliserIdentifiant } from "./corpus/citations.ts";
 import type { ArticlesCouverts } from "./corpus/citations.ts";
@@ -388,7 +388,7 @@ function avecCitations(rootDir: string, passages: Passage[]): Passage[] {
  */
 export function avecMarquageDoctrine(rootDir: string, passages: Passage[]): Passage[] {
   // Les corpus dont chaque extrait porte une licence à mentionner au rendu.
-  const corpusMarques: readonly string[] = ["cnil_doctrine", "doctrine_ue"];
+  const corpusMarques: readonly string[] = CORPUS_MARQUES;
   const concernes = passages.filter((passage) => corpusMarques.includes(passage.corpus));
   if (concernes.length === 0) return passages;
   const mentions = new Map<string, MentionDoctrine>();
