@@ -69,18 +69,3 @@ export function lireTermes(chemin: string): TermesMatiere[] {
     return { id, termes: lus };
   });
 }
-
-/** Termes de toutes les matières, dédoublonnés dans l'ordre du fichier. */
-export function termesDeRequete(matieres: readonly TermesMatiere[]): string[] {
-  const termes: string[] = [];
-  const vus = new Set<string>();
-  for (const matiere of matieres) {
-    for (const terme of matiere.termes) {
-      const propre = terme.trim();
-      if (propre === "" || vus.has(propre)) continue;
-      vus.add(propre);
-      termes.push(propre);
-    }
-  }
-  return termes;
-}

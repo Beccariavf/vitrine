@@ -9,10 +9,10 @@
   "licence": "CC0 1.0",
   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.fr",
   "licence_note": "Les métadonnées de HAL sont réutilisables sous CC0 1.0 : https://about.hal.science/principles/ (« Les métadonnées sont réutilisables sous licence CC0 »). Le résumé est un champ de métadonnées de HAL, comme le titre et les mots-clés : https://documentation.hal.science/deposer/metadonnees-document/ (« Champs multilingues : titre, sous-titre, résumé, mots-clés »). Un texte intégral déposé sous licence Creative Commons ouverte garde sa propre licence, lue sur le dépôt et reportée au manifeste.",
-  "documents": 2648,
-  "unites": 6748,
-  "fragments": 6748,
-  "notices": 2599,
+  "documents": 2629,
+  "unites": 6729,
+  "fragments": 4149,
+  "notices": 2580,
   "textes_integrals": 49,
   "documents_par_type": {
     "notices": [
@@ -1310,25 +1310,6 @@
         "mention": "notice de métadonnées · doctrine — opinion d'auteur, pas une source officielle",
         "type": "notices",
         "date_acte": "2016-01-01",
-        "fragments": 1
-      },
-      {
-        "slug": "hal-01585204",
-        "titre": "Véhicule connecté, délégation de conduite et responsabilités juridiques",
-        "url": "https://hal.science/hal-01585204",
-        "date_extraction": "2026-12-11",
-        "licence": "CC0 1.0",
-        "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.fr",
-        "source": "Source : HAL — https://hal.science",
-        "auteurs": [
-          "Michèle Guilbot"
-        ],
-        "themes": [
-          "donnees-personnelles"
-        ],
-        "mention": "notice de métadonnées · doctrine — opinion d'auteur, pas une source officielle",
-        "type": "notices",
-        "date_acte": "2017-01-01",
         "fragments": 1
       },
       {
@@ -2651,7 +2632,6 @@
           "François Pellegrini"
         ],
         "themes": [
-          "donnees-personnelles",
           "donnees-non-personnelles"
         ],
         "mention": "notice de métadonnées · doctrine — opinion d'auteur, pas une source officielle",
@@ -7659,25 +7639,6 @@
         "fragments": 1
       },
       {
-        "slug": "hal-02544248",
-        "titre": "Le venin et l’antidote. De l’informalité comme symptôme de la méfiance en matière de coopération policière",
-        "url": "https://hal.science/hal-02544248",
-        "date_extraction": "2026-12-11",
-        "licence": "CC0 1.0",
-        "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.fr",
-        "source": "Source : HAL — https://hal.science",
-        "auteurs": [
-          "Pierre Berthelet"
-        ],
-        "themes": [
-          "donnees-personnelles"
-        ],
-        "mention": "notice de métadonnées · doctrine — opinion d'auteur, pas une source officielle",
-        "type": "notices",
-        "date_acte": "2017-11-01",
-        "fragments": 1
-      },
-      {
         "slug": "halshs-02546287",
         "titre": "Covid Tracking",
         "url": "https://hal.science/halshs-02546287",
@@ -10220,30 +10181,6 @@
         "fragments": 1
       },
       {
-        "slug": "hal-03153617",
-        "titre": "Les juridictions de l’Union européenne et les droits fondamentaux",
-        "url": "https://hal.science/hal-03153617",
-        "date_extraction": "2026-12-11",
-        "licence": "CC0 1.0",
-        "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.fr",
-        "source": "Source : HAL — https://hal.science",
-        "auteurs": [
-          "Christophe Maubernard",
-          "Katarzyna Blay-Grabarczyk",
-          "Laure Milano-Laganier",
-          "Carole Nivard",
-          "Romain Tinière"
-        ],
-        "themes": [
-          "donnees-personnelles"
-        ],
-        "mention": "notice de métadonnées · doctrine — opinion d'auteur, pas une source officielle",
-        "type": "notices",
-        "date_acte": "2020-01-01",
-        "fragments": 1,
-        "doi": "10.3917/rtdh.123.0683"
-      },
-      {
         "slug": "halshs-03170810",
         "titre": "Preuve et protection des données personnelles : l'illicéité n'emporte pas toujours l'irrecevabilité",
         "url": "https://hal.science/halshs-03170810",
@@ -10357,25 +10294,6 @@
         "mention": "notice de métadonnées · doctrine — opinion d'auteur, pas une source officielle",
         "type": "notices",
         "date_acte": "2020-10-01",
-        "fragments": 1
-      },
-      {
-        "slug": "hal-03181570",
-        "titre": "La conservation et l'accès aux métadonnées dans le cadre des enquêtes judiciaires: vers un bouleversement dans la procédure pénale française ?",
-        "url": "https://hal.science/hal-03181570",
-        "date_extraction": "2026-12-11",
-        "licence": "CC0 1.0",
-        "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.fr",
-        "source": "Source : HAL — https://hal.science",
-        "auteurs": [
-          "Matthieu Audibert"
-        ],
-        "themes": [
-          "donnees-personnelles"
-        ],
-        "mention": "notice de métadonnées · doctrine — opinion d'auteur, pas une source officielle",
-        "type": "notices",
-        "date_acte": "2021-03-25",
         "fragments": 1
       },
       {
@@ -12869,7 +12787,6 @@
           "Amélie Favreau"
         ],
         "themes": [
-          "donnees-personnelles",
           "ia"
         ],
         "mention": "notice de métadonnées · doctrine — opinion d'auteur, pas une source officielle",
@@ -14315,32 +14232,6 @@
         "mention": "notice de métadonnées · doctrine — opinion d'auteur, pas une source officielle",
         "type": "notices",
         "date_acte": "2022-12-01",
-        "fragments": 1
-      },
-      {
-        "slug": "hal-03886112",
-        "titre": "Propriété littéraire et artistique [chronique]",
-        "url": "https://hal.science/hal-03886112",
-        "date_extraction": "2026-12-11",
-        "licence": "CC0 1.0",
-        "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.fr",
-        "source": "Source : HAL — https://hal.science",
-        "auteurs": [
-          "Leslie Amrane",
-          "Nicolas Binctin",
-          "Dominique Bougerol",
-          "Florence Chérigny",
-          "Marie-Eugénie Laporte-Legeais",
-          "Tanja Petelin",
-          "Alexandre Portron",
-          "Alexandre Zollinger"
-        ],
-        "themes": [
-          "donnees-personnelles"
-        ],
-        "mention": "notice de métadonnées · doctrine — opinion d'auteur, pas une source officielle",
-        "type": "notices",
-        "date_acte": "2021-10-07",
         "fragments": 1
       },
       {
@@ -16478,25 +16369,6 @@
         "fragments": 1
       },
       {
-        "slug": "halshs-04134540",
-        "titre": "La Convention européenne des droits de l’homme et la protection des droits et libertés à l’ère du numérique",
-        "url": "https://hal.science/halshs-04134540",
-        "date_extraction": "2026-12-11",
-        "licence": "CC0 1.0",
-        "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.fr",
-        "source": "Source : HAL — https://hal.science",
-        "auteurs": [
-          "Sandrine Turgis"
-        ],
-        "themes": [
-          "donnees-personnelles"
-        ],
-        "mention": "notice de métadonnées · doctrine — opinion d'auteur, pas une source officielle",
-        "type": "notices",
-        "date_acte": "2023-06-01",
-        "fragments": 1
-      },
-      {
         "slug": "hal-04134829",
         "titre": "Données publiques et protection des données personnelles : le cadre européen",
         "url": "https://hal.science/hal-04134829",
@@ -17043,25 +16915,6 @@
         "mention": "notice de métadonnées · doctrine — opinion d'auteur, pas une source officielle",
         "type": "notices",
         "date_acte": "2023-10-13",
-        "fragments": 1
-      },
-      {
-        "slug": "hal-04258027",
-        "titre": "Données et technologies numériques : quels défis pour le XXIe siècle ?",
-        "url": "https://hal.science/hal-04258027",
-        "date_extraction": "2026-12-11",
-        "licence": "CC0 1.0",
-        "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.fr",
-        "source": "Source : HAL — https://hal.science",
-        "auteurs": [
-          "Nathalie Nevejans"
-        ],
-        "themes": [
-          "donnees-personnelles"
-        ],
-        "mention": "notice de métadonnées · doctrine — opinion d'auteur, pas une source officielle",
-        "type": "notices",
-        "date_acte": "2021-01-01",
         "fragments": 1
       },
       {
@@ -19493,25 +19346,6 @@
         "fragments": 1
       },
       {
-        "slug": "hal-04536000",
-        "titre": "ECJ in the ultra vires trap? French perspectives after the Quadrature du Net ruling",
-        "url": "https://hal.science/hal-04536000",
-        "date_extraction": "2026-12-11",
-        "licence": "CC0 1.0",
-        "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.fr",
-        "source": "Source : HAL — https://hal.science",
-        "auteurs": [
-          "Bertrand Warusfel"
-        ],
-        "themes": [
-          "donnees-personnelles"
-        ],
-        "mention": "notice de métadonnées · doctrine — opinion d'auteur, pas une source officielle",
-        "type": "notices",
-        "date_acte": "2024-01-01",
-        "fragments": 1
-      },
-      {
         "slug": "hal-04539712",
         "titre": "La (nouvelle) Loi fédérale sur la protection des données du 25 septembre 2020 : des principes, des droits et des obligations",
         "url": "https://hal.science/hal-04539712",
@@ -21085,8 +20919,7 @@
           "Thibault Douville"
         ],
         "themes": [
-          "donnees-personnelles",
-          "plateformes"
+          "donnees-personnelles"
         ],
         "mention": "notice de métadonnées · doctrine — opinion d'auteur, pas une source officielle",
         "type": "notices",
@@ -22863,26 +22696,6 @@
         "fragments": 1
       },
       {
-        "slug": "hal-04904824",
-        "titre": "Actions de groupe en droit français",
-        "url": "https://hal.science/hal-04904824",
-        "date_extraction": "2026-12-11",
-        "licence": "CC0 1.0",
-        "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.fr",
-        "source": "Source : HAL — https://hal.science",
-        "auteurs": [
-          "Caroline Asfar-Cazenave",
-          "Céline Laronde-Clérac"
-        ],
-        "themes": [
-          "donnees-personnelles"
-        ],
-        "mention": "notice de métadonnées · doctrine — opinion d'auteur, pas une source officielle",
-        "type": "notices",
-        "date_acte": "2024-07-11",
-        "fragments": 1
-      },
-      {
         "slug": "halshs-04906135",
         "titre": "CJUE : en cas de violation de données à caractère personnel, l'autorité de contrôle n'est pas obligée de prendre une mesure correctrice, en particulier d'imposer une amende administrative",
         "url": "https://hal.science/halshs-04906135",
@@ -23003,30 +22816,6 @@
         "type": "notices",
         "date_acte": "2024-06-01",
         "fragments": 1
-      },
-      {
-        "slug": "hal-04920205",
-        "titre": "Les juridictions de l’Union européenne et les droits fondamentaux",
-        "url": "https://hal.science/hal-04920205",
-        "date_extraction": "2026-12-11",
-        "licence": "CC0 1.0",
-        "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.fr",
-        "source": "Source : HAL — https://hal.science",
-        "auteurs": [
-          "Christophe Maubernard",
-          "Katarzyna Blay-Grabarczyk",
-          "Laure Milano",
-          "Carole Nivard",
-          "Romain Tinière"
-        ],
-        "themes": [
-          "donnees-personnelles"
-        ],
-        "mention": "notice de métadonnées · doctrine — opinion d'auteur, pas une source officielle",
-        "type": "notices",
-        "date_acte": "2022-01-01",
-        "fragments": 1,
-        "doi": "10.3917/rtdh.131.0517"
       },
       {
         "slug": "hal-04922084",
@@ -23199,25 +22988,6 @@
         "mention": "notice de métadonnées · doctrine — opinion d'auteur, pas une source officielle",
         "type": "notices",
         "date_acte": "2025-02-17",
-        "fragments": 1
-      },
-      {
-        "slug": "hal-02417868",
-        "titre": "Pour un développement de l'action de groupe en droit administratif",
-        "url": "https://hal.science/hal-02417868",
-        "date_extraction": "2026-12-11",
-        "licence": "CC0 1.0",
-        "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.fr",
-        "source": "Source : HAL — https://hal.science",
-        "auteurs": [
-          "Laure Ragimbeau"
-        ],
-        "themes": [
-          "donnees-personnelles"
-        ],
-        "mention": "notice de métadonnées · doctrine — opinion d'auteur, pas une source officielle",
-        "type": "notices",
-        "date_acte": "2019-11-01",
         "fragments": 1
       },
       {
@@ -27938,25 +27708,6 @@
         "mention": "notice de métadonnées · doctrine — opinion d'auteur, pas une source officielle",
         "type": "notices",
         "date_acte": "2026-04-30",
-        "fragments": 1
-      },
-      {
-        "slug": "hal-05637220",
-        "titre": "L'influence du droit européen sur la procédure pénale nationale : l'identification des résistances nationales",
-        "url": "https://hal.science/hal-05637220",
-        "date_extraction": "2026-12-11",
-        "licence": "CC0 1.0",
-        "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.fr",
-        "source": "Source : HAL — https://hal.science",
-        "auteurs": [
-          "Hélène Christodoulou"
-        ],
-        "themes": [
-          "donnees-personnelles"
-        ],
-        "mention": "notice de métadonnées · doctrine — opinion d'auteur, pas une source officielle",
-        "type": "notices",
-        "date_acte": "2026-05-26",
         "fragments": 1
       },
       {
@@ -34038,26 +33789,6 @@
         "doi": "10.36863/mds.15665"
       },
       {
-        "slug": "hal-03997807",
-        "titre": "Trente ans de droit privé. Florilège à l'occasion des trente ans de l’Équipe de recherche en droit privé",
-        "url": "https://hal.science/hal-03997807",
-        "date_extraction": "2026-12-11",
-        "licence": "CC0 1.0",
-        "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.fr",
-        "source": "Source : HAL — https://hal.science",
-        "auteurs": [
-          "Hélène Boucard",
-          "Eddy Lamazerolles"
-        ],
-        "themes": [
-          "ia"
-        ],
-        "mention": "notice de métadonnées · doctrine — opinion d'auteur, pas une source officielle",
-        "type": "notices",
-        "date_acte": "2024-09-17",
-        "fragments": 1
-      },
-      {
         "slug": "hal-03998913",
         "titre": "Droit du numérique",
         "url": "https://hal.science/hal-03998913",
@@ -36986,25 +36717,6 @@
         "fragments": 1
       },
       {
-        "slug": "hal-04672107",
-        "titre": "Les avocats confrontés aux hallucinations des agents conversationnels",
-        "url": "https://hal.science/hal-04672107",
-        "date_extraction": "2026-12-11",
-        "licence": "CC0 1.0",
-        "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.fr",
-        "source": "Source : HAL — https://hal.science",
-        "auteurs": [
-          "Pascal Alix"
-        ],
-        "themes": [
-          "ia"
-        ],
-        "mention": "notice de métadonnées · doctrine — opinion d'auteur, pas une source officielle",
-        "type": "notices",
-        "date_acte": "2023-11-01",
-        "fragments": 1
-      },
-      {
         "slug": "hal-04674805",
         "titre": "La confiance dans l’intelligence artificielle pour rendre la justice",
         "url": "https://hal.science/hal-04674805",
@@ -37243,25 +36955,6 @@
         "mention": "notice de métadonnées · doctrine — opinion d'auteur, pas une source officielle",
         "type": "notices",
         "date_acte": "2024-09-18",
-        "fragments": 1
-      },
-      {
-        "slug": "hal-04767449",
-        "titre": "Droit du numérique",
-        "url": "https://hal.science/hal-04767449",
-        "date_extraction": "2026-12-11",
-        "licence": "CC0 1.0",
-        "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.fr",
-        "source": "Source : HAL — https://hal.science",
-        "auteurs": [
-          "Suzanne Lequette"
-        ],
-        "themes": [
-          "ia"
-        ],
-        "mention": "notice de métadonnées · doctrine — opinion d'auteur, pas une source officielle",
-        "type": "notices",
-        "date_acte": "2024-01-01",
         "fragments": 1
       },
       {
@@ -40882,26 +40575,6 @@
         "fragments": 1
       },
       {
-        "slug": "hal-05483317",
-        "titre": "Le droit international de la culture au défi des médias synthétiques",
-        "url": "https://hal.science/hal-05483317",
-        "date_extraction": "2026-12-11",
-        "licence": "CC0 1.0",
-        "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.fr",
-        "source": "Source : HAL — https://hal.science",
-        "auteurs": [
-          "William Letrône"
-        ],
-        "themes": [
-          "ia"
-        ],
-        "mention": "notice de métadonnées · doctrine — opinion d'auteur, pas une source officielle",
-        "type": "notices",
-        "date_acte": "2026-01-01",
-        "fragments": 1,
-        "doi": "10.21494/ISTE.OP.2026.1406"
-      },
-      {
         "slug": "hal-05496089",
         "titre": "De la poussière de froment à la poussière de silicium : les métamorphoses du travail",
         "url": "https://hal.science/hal-05496089",
@@ -41736,26 +41409,6 @@
         "fragments": 1
       },
       {
-        "slug": "hal-04829436",
-        "titre": "Repenser la prise en charge de la santé mentale à l’ère de l’IA",
-        "url": "https://hal.science/hal-04829436",
-        "date_extraction": "2026-12-11",
-        "licence": "CC0 1.0",
-        "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.fr",
-        "source": "Source : HAL — https://hal.science",
-        "auteurs": [
-          "Amandine Cayol"
-        ],
-        "themes": [
-          "ia"
-        ],
-        "mention": "notice de métadonnées · doctrine — opinion d'auteur, pas une source officielle",
-        "type": "notices",
-        "date_acte": "2025-04-01",
-        "fragments": 1,
-        "doi": "10.1016/j.meddro.2024.10.003"
-      },
-      {
         "slug": "hal-05574896",
         "titre": "La prudence du sujet de droit face au consentement numérique",
         "url": "https://hal.science/hal-05574896",
@@ -41848,29 +41501,6 @@
         "mention": "notice de métadonnées · doctrine — opinion d'auteur, pas une source officielle",
         "type": "notices",
         "date_acte": "2021-01-01",
-        "fragments": 1
-      },
-      {
-        "slug": "hal-05602820",
-        "titre": "IA et professionnels du droit, le grand malentendu ?",
-        "url": "https://hal.science/hal-05602820",
-        "date_extraction": "2026-12-11",
-        "licence": "CC0 1.0",
-        "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.fr",
-        "source": "Source : HAL — https://hal.science",
-        "auteurs": [
-          "Sophie Sontag Koenig",
-          "Aurélie Klein",
-          "Frédérique Berrod",
-          "Pascal Alix",
-          "Claire Strugala"
-        ],
-        "themes": [
-          "ia"
-        ],
-        "mention": "notice de métadonnées · doctrine — opinion d'auteur, pas une source officielle",
-        "type": "notices",
-        "date_acte": "2025-11-24",
         "fragments": 1
       },
       {
@@ -42551,25 +42181,6 @@
         "mention": "notice de métadonnées · doctrine — opinion d'auteur, pas une source officielle",
         "type": "notices",
         "date_acte": "2025-01-01",
-        "fragments": 1
-      },
-      {
-        "slug": "hal-05683447",
-        "titre": "Droits fondamentaux",
-        "url": "https://hal.science/hal-05683447",
-        "date_extraction": "2026-12-11",
-        "licence": "CC0 1.0",
-        "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.fr",
-        "source": "Source : HAL — https://hal.science",
-        "auteurs": [
-          "Serge Slama"
-        ],
-        "themes": [
-          "ia"
-        ],
-        "mention": "notice de métadonnées · doctrine — opinion d'auteur, pas une source officielle",
-        "type": "notices",
-        "date_acte": "2025-11-26",
         "fragments": 1
       },
       {
@@ -51805,6 +51416,11 @@
       "raison": "hors matières"
     },
     {
+      "halId": "hal-01585204",
+      "titre": "Véhicule connecté, délégation de conduite et responsabilités juridiques",
+      "raison": "hors matières"
+    },
+    {
       "halId": "hal-01665077",
       "titre": "Les avancées en robotique d'assistance à la personne sous le prisme du droit et de l'éthique",
       "raison": "hors matières"
@@ -51935,6 +51551,11 @@
       "raison": "hors matières"
     },
     {
+      "halId": "hal-02544248",
+      "titre": "Le venin et l’antidote. De l’informalité comme symptôme de la méfiance en matière de coopération policière",
+      "raison": "hors matières"
+    },
+    {
       "halId": "hal-02553978",
       "titre": "European Union Data Privacy Law Developments",
       "raison": "hors matières"
@@ -52012,6 +51633,16 @@
     {
       "halId": "hal-03129053",
       "titre": "Les vulnérabilités numériques",
+      "raison": "hors matières"
+    },
+    {
+      "halId": "hal-03153617",
+      "titre": "Les juridictions de l’Union européenne et les droits fondamentaux",
+      "raison": "hors matières"
+    },
+    {
+      "halId": "hal-03181570",
+      "titre": "La conservation et l'accès aux métadonnées dans le cadre des enquêtes judiciaires: vers un bouleversement dans la procédure pénale française ?",
       "raison": "hors matières"
     },
     {
@@ -52095,6 +51726,11 @@
       "raison": "hors matières"
     },
     {
+      "halId": "hal-03886112",
+      "titre": "Propriété littéraire et artistique [chronique]",
+      "raison": "hors matières"
+    },
+    {
       "halId": "hal-03892948",
       "titre": "Réforme de la santé au travail : perspectives relatives au traitement de données et à leur exploitation pour une meilleure prévention",
       "raison": "hors matières"
@@ -52155,6 +51791,11 @@
       "raison": "hors matières"
     },
     {
+      "halId": "halshs-04134540",
+      "titre": "La Convention européenne des droits de l’homme et la protection des droits et libertés à l’ère du numérique",
+      "raison": "hors matières"
+    },
+    {
       "halId": "hal-04146946",
       "titre": "[Chronique] Éthique et droit du vivant",
       "raison": "hors matières"
@@ -52167,6 +51808,11 @@
     {
       "halId": "hal-04255646",
       "titre": "Traité de droit et d'éthique de la robotique civile",
+      "raison": "hors matières"
+    },
+    {
+      "halId": "hal-04258027",
+      "titre": "Données et technologies numériques : quels défis pour le XXIe siècle ?",
       "raison": "hors matières"
     },
     {
@@ -52232,6 +51878,11 @@
     {
       "halId": "hal-04534995",
       "titre": "L'aventure Datajust : histoire d'un échec",
+      "raison": "hors matières"
+    },
+    {
+      "halId": "hal-04536000",
+      "titre": "ECJ in the ultra vires trap? French perspectives after the Quadrature du Net ruling",
       "raison": "hors matières"
     },
     {
@@ -52320,8 +51971,18 @@
       "raison": "hors matières"
     },
     {
+      "halId": "hal-04904824",
+      "titre": "Actions de groupe en droit français",
+      "raison": "hors matières"
+    },
+    {
       "halId": "hal-04920179",
       "titre": "Droits fondamentaux dans l'UE (Chronique année 2022) - Lutte contre les discriminations - droits procéduraux en matière pénale - liberté d'expression",
+      "raison": "hors matières"
+    },
+    {
+      "halId": "hal-04920205",
+      "titre": "Les juridictions de l’Union européenne et les droits fondamentaux",
       "raison": "hors matières"
     },
     {
@@ -52332,6 +51993,11 @@
     {
       "halId": "hal-04950327",
       "titre": "Code de la route 2024, annoté et commenté. 24e éd",
+      "raison": "hors matières"
+    },
+    {
+      "halId": "hal-02417868",
+      "titre": "Pour un développement de l'action de groupe en droit administratif",
       "raison": "hors matières"
     },
     {
@@ -52437,6 +52103,11 @@
     {
       "halId": "hal-05632797",
       "titre": "Langue",
+      "raison": "hors matières"
+    },
+    {
+      "halId": "hal-05637220",
+      "titre": "L'influence du droit européen sur la procédure pénale nationale : l'identification des résistances nationales",
       "raison": "hors matières"
     },
     {
@@ -52620,6 +52291,11 @@
       "raison": "hors matières"
     },
     {
+      "halId": "hal-03997807",
+      "titre": "Trente ans de droit privé. Florilège à l'occasion des trente ans de l’Équipe de recherche en droit privé",
+      "raison": "hors matières"
+    },
+    {
       "halId": "hal-03880389",
       "titre": "La formation des juristes à la justice prédictive est-elle une nécessité ?",
       "raison": "hors matières"
@@ -52800,6 +52476,11 @@
       "raison": "hors matières"
     },
     {
+      "halId": "hal-04672107",
+      "titre": "Les avocats confrontés aux hallucinations des agents conversationnels",
+      "raison": "hors matières"
+    },
+    {
       "halId": "hal-04672119",
       "titre": "Les trois degrés de transparence des décisions individuelles fondées sur l’utilisation de systèmes d’IA – Du drapeau rouge de Turing à l’obligation d’explicabilité",
       "raison": "hors matières"
@@ -52812,6 +52493,11 @@
     {
       "halId": "hal-04698023",
       "titre": "Le renouvellement du droit civil sous l'influence du numérique",
+      "raison": "hors matières"
+    },
+    {
+      "halId": "hal-04767449",
+      "titre": "Droit du numérique",
       "raison": "hors matières"
     },
     {
@@ -52930,6 +52616,11 @@
       "raison": "hors matières"
     },
     {
+      "halId": "hal-05483317",
+      "titre": "Le droit international de la culture au défi des médias synthétiques",
+      "raison": "hors matières"
+    },
+    {
       "halId": "hal-05500194",
       "titre": "Standardising Equality in the Algorithmic Society? A Research Agenda",
       "raison": "hors matières"
@@ -52955,6 +52646,11 @@
       "raison": "hors matières"
     },
     {
+      "halId": "hal-04829436",
+      "titre": "Repenser la prise en charge de la santé mentale à l’ère de l’IA",
+      "raison": "hors matières"
+    },
+    {
       "halId": "hal-05590518",
       "titre": "La gouvernance algorithmique des entreprises",
       "raison": "hors matières"
@@ -52962,6 +52658,11 @@
     {
       "halId": "hal-05593074",
       "titre": "A utilização de Inteligência Artificial na Avaliação de Impacto Legislativo",
+      "raison": "hors matières"
+    },
+    {
+      "halId": "hal-05602820",
+      "titre": "IA et professionnels du droit, le grand malentendu ?",
       "raison": "hors matières"
     },
     {
@@ -52982,6 +52683,11 @@
     {
       "halId": "hal-05668197",
       "titre": "Savoir utiliser l'IA dans les études et la recherche en droit",
+      "raison": "hors matières"
+    },
+    {
+      "halId": "hal-05683447",
+      "titre": "Droits fondamentaux",
       "raison": "hors matières"
     },
     {
@@ -53549,14 +53255,14 @@
     "source": "Source : HAL — https://hal.science",
     "date_extraction": "2026-12-11",
     "documents_lus": 3056,
-    "documents_retenus": 2648,
-    "unites": 6748,
-    "notices": 2599,
+    "documents_retenus": 2629,
+    "unites": 6729,
+    "notices": 2580,
     "textes_integrals": 49,
     "doublons": 55,
-    "hors_matieres": 351,
+    "hors_matieres": 370,
     "exclusions": 0,
-    "documents_ecartes": 351,
+    "documents_ecartes": 370,
     "non_recuperes": 2,
     "requete": {
       "champs": [
@@ -53601,7 +53307,8 @@
       "un PDF qui assemble plusieurs dépôts peut garder la page de garde d'un autre dépôt, la reconnaissance ne portant que sur le début du texte",
       "un PDF dont la police est mal encodée rend un texte illisible : il est refusé et déclaré plutôt qu'indexé ; le seuil est calculé sur le document entier, un PDF partiellement illisible peut donc garder quelques passages illisibles",
       "un dépôt dont la date de production est postérieure à la passe est conservé tel que HAL le déclare, la requête ne portant pas de borne haute",
-      "le rattachement suit les termes discriminants de `termes.json` : un terme dans le titre ou les mots-clés suffit, un résumé seul doit en porter deux distincts ; un dépôt qui ne nomme aucun d'eux dans les métadonnées que HAL sert reste hors corpus"
+      "le rattachement suit les termes discriminants de `termes.json` : un terme dans le titre ou les mots-clés suffit, un résumé seul doit en porter deux distincts, un terme emboîté dans un autre ne comptant qu'une fois et les URL étant retirées ; un dépôt qui ne nomme aucun d'eux dans les métadonnées que HAL sert reste hors corpus",
+      "les mots-clés de HAL qui rattachent un dépôt ne sont pas republiés au manifeste : celui-ci porte les matières et le nombre de termes par matière, pas le motif de chaque rattachement ; une relecture d'échantillon redemande les mots-clés à HAL"
     ],
     "licence_note": "Les métadonnées de HAL sont réutilisables sous CC0 1.0 : https://about.hal.science/principles/ (« Les métadonnées sont réutilisables sous licence CC0 »). Le résumé est un champ de métadonnées de HAL, comme le titre et les mots-clés : https://documentation.hal.science/deposer/metadonnees-document/ (« Champs multilingues : titre, sous-titre, résumé, mots-clés »). Un texte intégral déposé sous licence Creative Commons ouverte garde sa propre licence, lue sur le dépôt et reportée au manifeste."
   }

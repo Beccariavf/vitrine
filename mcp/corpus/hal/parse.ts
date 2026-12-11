@@ -178,11 +178,32 @@ export function dateIsoHal(producedDate: ValeurHal): string | null {
  */
 export const TERMES_RESUME_MIN = 2;
 
+/** Une URL dans un titre, un mot-clé ou un résumé n'est pas une notion juridique. */
+const URL_TEXTE = /https?:\/\/\S+|www\.\S+/gi;
+
+/** Texte débarrassé de ses URL : « plateforme en ligne http://… » ne cite pas le DSA. */
+function sansUrl(texte: string): string {
+  return texte.replace(URL_TEXTE, " ");
+}
+
+/**
+ * Termes d'une matière présents dans un texte, dé-imbriqués : un terme contenu
+ * dans un autre terme retenu ne compte pas. Sans cela « règlement général sur la
+ * protection des données » porterait à lui seul les deux termes qu'exige la
+ * règle du résumé, et une seule notion vaudrait un rattachement.
+ */
+function termesDistincts(texte: string, termes: readonly string[]): string[] {
+  const trouves = termes.filter((terme) => matchesTerm(texte, terme));
+  return trouves.filter(
+    (terme) => !trouves.some((autre) => autre !== terme && matchesTerm(autre, terme)),
+  );
+}
+
 /**
  * Matières auxquelles le dépôt se rattache, par les termes discriminants de
  * `termes.json` (voir `termes.ts`). Un terme dans le titre ou les mots-clés
  * suffit ; à défaut, le résumé doit porter au moins `TERMES_RESUME_MIN` termes
- * distincts de la même matière. Un résumé qui ne fait que citer un terme en
+ * distincts de la même matière. Un résumé qui ne fait que citer une notion en
  * passant ne rattache donc plus le dépôt. Aucune matière : le dépôt est hors
  * matières et n'entre pas au corpus.
  */
@@ -190,15 +211,18 @@ export function themesDuDepot(
   depot: DepotHal,
   matieres: readonly TermesMatiere[],
 ): string[] {
-  const titreEtMotsCles = [titreDuDepot(depot), motsClesDuDepot(depot).join(" ")].join(" ");
-  const resume = resumeDuDepot(depot);
+  const titre = sansUrl(titreDuDepot(depot));
+  const motsCles = sansUrl(motsClesDuDepot(depot).join(" "));
+  const resume = sansUrl(resumeDuDepot(depot));
   return matieres
     .filter((matiere) => {
-      if (matiere.termes.some((terme) => matchesTerm(titreEtMotsCles, terme))) return true;
-      const dansResume = new Set(
-        matiere.termes.filter((terme) => matchesTerm(resume, terme)),
-      );
-      return dansResume.size >= TERMES_RESUME_MIN;
+      if (
+        matiere.termes.some((terme) => matchesTerm(titre, terme)) ||
+        matiere.termes.some((terme) => matchesTerm(motsCles, terme))
+      ) {
+        return true;
+      }
+      return termesDistincts(resume, matiere.termes).length >= TERMES_RESUME_MIN;
     })
     .map((matiere) => matiere.id);
 }

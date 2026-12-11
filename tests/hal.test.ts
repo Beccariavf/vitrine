@@ -32,7 +32,7 @@ import {
   syncHal,
 } from "../mcp/corpus/hal/sync.ts";
 import type { ManifesteHal, SyncHalOptions } from "../mcp/corpus/hal/sync.ts";
-import { lireTermes, termesDeRequete } from "../mcp/corpus/hal/termes.ts";
+import { lireTermes } from "../mcp/corpus/hal/termes.ts";
 import { statutApplication } from "../mcp/corpus/statut.ts";
 import { avecMarquageDoctrine } from "../mcp/tools.ts";
 import type { Passage } from "../mcp/tools.ts";
@@ -166,10 +166,13 @@ describe("client HAL", () => {
       matieres.map((matiere) => matiere.id),
       readThemes(RACINE).map((theme) => theme.id),
     );
-    const termes = termesDeRequete(matieres);
+    // L'unicité se lit sur le fichier, pas sur une fonction qui dédoublonnerait.
+    for (const matiere of matieres) {
+      assert.equal(new Set(matiere.termes).size, matiere.termes.length, matiere.id);
+    }
+    const termes = matieres.flatMap((matiere) => matiere.termes);
     assert.ok(termes.includes("RGPD"));
     assert.ok(termes.includes("intelligence artificielle"));
-    assert.equal(new Set(termes).size, termes.length);
     // Aucun mot du droit commun seul : ceux-là ramenaient le bruit de #186.
     for (const generique of [
       "consentement",
@@ -436,6 +439,36 @@ describe("lecture des dépôts HAL", () => {
       abstract_s: "Le texte cite le RGPD en passant, parmi d'autres sources.",
     };
     assert.deepEqual(themesDuDepot(un, matieres), []);
+
+    // Un terme emboîté dans un autre ne vaut pas deux : « règlement général sur
+    // la protection des données » est une seule notion, pas deux termes.
+    const emboite: DepotHal = {
+      halId_s: "hal-emboite",
+      title_s: "Une étude de terrain",
+      abstract_s: "L'étude porte sur le règlement général sur la protection des données.",
+    };
+    assert.deepEqual(themesDuDepot(emboite, matieres), []);
+
+    // Une URL n'est pas une notion : les mots qu'elle porte ne rattachent rien.
+    const recension: DepotHal = {
+      halId_s: "hal-recension",
+      title_s: "Recension, Revue Droit et société — https://ds.hypotheses.org/plateforme-en-ligne",
+      abstract_s: "Compte rendu d'ouvrage de théorie du droit.",
+    };
+    assert.deepEqual(themesDuDepot(recension, matieres), []);
+
+    // Le titre et les mots-clés sont lus séparément : un terme ne se forme pas à
+    // la jonction des deux.
+    const jonction: DepotHal = {
+      halId_s: "hal-jonction",
+      title_s: "Le règlement général",
+      keyword_s: ["sur la protection des"],
+    };
+    assert.deepEqual(themesDuDepot(jonction, matieres), []);
+    assert.deepEqual(
+      themesDuDepot({ halId_s: "hal-jonction-2", title_s: "Le règlement", keyword_s: ["RGPD"] }, matieres),
+      ["donnees-personnelles"],
+    );
   });
 
   it("fabrique une notice et des fragments de texte intégral", () => {
@@ -593,7 +626,7 @@ describe("synchronisation HAL hors ligne", () => {
     const manifeste = lireManifeste(racine);
     assert.equal(manifeste.documents, 3);
     assert.equal(manifeste.unites, resultat.unites);
-    assert.equal(manifeste.fragments, manifeste.unites);
+    assert.equal(manifeste.fragments, manifeste.unites - manifeste.notices);
     assert.equal(manifeste.notices, 2);
     assert.equal(manifeste.textes_integrals, 1);
     assert.equal(manifeste.documents_par_type.notices.length, 2);
@@ -824,9 +857,9 @@ describe("corpus HAL committé", () => {
 
   it("garde ses comptes et la cohérence manifeste ↔ unités", () => {
     const documents = documentsManifeste(manifeste);
-    assert.ok(manifeste.documents >= 2_648, `documents : ${manifeste.documents}`);
+    assert.ok(manifeste.documents >= 2_629, `documents : ${manifeste.documents}`);
     assert.equal(manifeste.documents, documents.length);
-    assert.ok(unites.length >= 6_748, `unités : ${unites.length}`);
+    assert.ok(unites.length >= 6_729, `unités : ${unites.length}`);
     assert.equal(manifeste.unites, unites.length);
     const notices = unites.filter((unite) => unite.niveau === "notice").length;
     assert.equal(notices, manifeste.notices);

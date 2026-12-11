@@ -684,6 +684,10 @@ export async function syncHal(options: SyncHalOptions = {}): Promise<ResultatHal
   };
   for (const document of documents) documentsParType[document.type].push(document);
 
+  // Un texte intégral donne plusieurs fragments, une notice une seule unité : le
+  // manifeste compte les fragments, pas les unités.
+  const fragments = unites.filter((unite) => unite.niveau === "fragment").length;
+
   const manifeste: ManifesteHal = {
     corpus: descripteur.corpus,
     nom: descripteur.nom,
@@ -697,7 +701,7 @@ export async function syncHal(options: SyncHalOptions = {}): Promise<ResultatHal
     licence_note: descripteur.licence_note,
     documents: documents.length,
     unites: unites.length,
-    fragments: unites.length,
+    fragments,
     notices,
     textes_integrals: textesIntegrals,
     documents_par_type: documentsParType,
@@ -754,8 +758,12 @@ export async function syncHal(options: SyncHalOptions = {}): Promise<ResultatHal
         "un dépôt dont la date de production est postérieure à la passe est conservé tel que HAL le " +
           "déclare, la requête ne portant pas de borne haute",
         "le rattachement suit les termes discriminants de `termes.json` : un terme dans le titre ou " +
-          "les mots-clés suffit, un résumé seul doit en porter deux distincts ; un dépôt qui ne nomme " +
-          "aucun d'eux dans les métadonnées que HAL sert reste hors corpus",
+          "les mots-clés suffit, un résumé seul doit en porter deux distincts, un terme emboîté dans " +
+          "un autre ne comptant qu'une fois et les URL étant retirées ; un dépôt qui ne nomme aucun " +
+          "d'eux dans les métadonnées que HAL sert reste hors corpus",
+        "les mots-clés de HAL qui rattachent un dépôt ne sont pas republiés au manifeste : celui-ci " +
+          "porte les matières et le nombre de termes par matière, pas le motif de chaque rattachement ; " +
+          "une relecture d'échantillon redemande les mots-clés à HAL",
       ],
       licence_note: descripteur.licence_note,
     },
@@ -776,7 +784,7 @@ export async function syncHal(options: SyncHalOptions = {}): Promise<ResultatHal
     requetes,
     documents: documents.length,
     unites: unites.length,
-    fragments: unites.length,
+    fragments,
     notices,
     textes_integrals: textesIntegrals,
     doublons: doublons.length,
