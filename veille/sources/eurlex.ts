@@ -168,15 +168,25 @@ export function lireDescripteurAdequation(chemin: string = DESCRIPTEUR_ADEQUATIO
   return JSON.parse(readFileSync(chemin, "utf8")) as DescripteurAdequation;
 }
 
-/** Requête des consolidations : une seule pour tous les actes suivis. */
+/**
+ * Requête des consolidations : une seule pour tous les actes suivis.
+ * La relation `act_consolidated_consolidates_resource_legal` borne le parcours
+ * aux consolidations des actes demandés ; balayer tous les CELEX puis filtrer
+ * sur le préfixe dépassait le délai de l'endpoint.
+ */
 export function requeteConsolidations(actes: readonly ActeSuivi[]): string {
+  // CELLAR type ses CELEX en `xsd:string` : un littéral simple ne joint rien.
+  const bases = actes.map((acte) => `"${acte.document}"^^xsd:string`).join(" ");
   // Une version consolidée porte le préfixe `0` là où l'acte de base porte `3`.
-  const bases = actes.map((acte) => `"0${acte.document.slice(1)}"`).join(" ");
+  // Le filtre écarte les consolidations des actes que l'acte suivi modifie.
   return `PREFIX cdm: <http://publications.europa.eu/ontology/cdm#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 SELECT DISTINCT ?celex WHERE {
-  VALUES ?base { ${bases} }
-  ?work cdm:resource_legal_id_celex ?celex .
-  FILTER(STRSTARTS(STR(?celex), ?base))
+  VALUES ?baseId { ${bases} }
+  ?base cdm:resource_legal_id_celex ?baseId .
+  ?conso cdm:act_consolidated_consolidates_resource_legal ?base .
+  ?conso cdm:resource_legal_id_celex ?celex .
+  FILTER(STRSTARTS(STR(?celex), CONCAT("0", SUBSTR(STR(?baseId), 2))))
 }`;
 }
 

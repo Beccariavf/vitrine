@@ -121,7 +121,7 @@ describe("corpus aiact multi-documents", () => {
   it("suit les trois CELEX dans la requête de consolidations", () => {
     const requete = requeteConsolidations(actesSuivis());
     for (const celex of ACTES) {
-      assert.match(requete, new RegExp(`"0${celex.slice(1)}"`), celex);
+      assert.match(requete, new RegExp(`"${celex}"\\^\\^xsd:string`), celex);
     }
   });
 
