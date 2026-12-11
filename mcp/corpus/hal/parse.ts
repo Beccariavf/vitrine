@@ -246,7 +246,7 @@ export function themesDuDepot(
 
 /** Vrai si le dépôt est une version publiée : article ou chapitre avec revue, ouvrage ou ISBN. */
 export function estVersionPubliee(depot: DepotHal): boolean {
-  const type = (premiere(depot.docType_s) ?? "").toUpperCase();
+  const type = typeDuDepot(depot) ?? "";
   if (type !== "ART" && type !== "COUV") return false;
   return [depot.journalTitle_s, depot.bookTitle_s, depot.isbn_s].some(
     (valeur) => premiere(valeur) !== undefined,

@@ -12,6 +12,7 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import type { Entry } from "../../veille/types.ts";
 import { slugDe } from "./cnil-doctrine/parse.ts";
+import { ID_HAL } from "./hal/client.ts";
 import {
   CORPUS_ACTES,
   CORPUS_ACTES_UE,
@@ -38,8 +39,6 @@ export {
 const ID_CETAT = /^CETATEXT\d+$/;
 const ID_CONSTIT = /^CONSTEXT\d+$/;
 const ID_JUDILIBRE = /^[0-9a-f]{24}$/;
-/** Identifiant d'un dépôt HAL (`hal-02068974`). */
-const ID_HAL = /^hal-[0-9]+$/;
 /** Slug d'un document CEPD ou de doctrine CNIL, tel que `slugDe` l'écrit. */
 const SLUG_DOCUMENT = /^[a-z0-9][a-z0-9-]*$/;
 const CELEX = /^6\d{4}[A-Z]{2}\d{1,4}(?:\(\d+\))?$/;

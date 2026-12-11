@@ -55,6 +55,13 @@ export const FILTRES_HAL: readonly string[] = [
 /** Nombre de dépôts par page, plafond de l'API. */
 export const ROWS_HAL = 500;
 
+/**
+ * Forme d'un identifiant de dépôt HAL. Le préfixe est celui de la collection de
+ * dépôt (`hal-…` pour les dépôts génériques, `halshs-…` pour les SHS, `lirmm-…`
+ * pour un laboratoire) : le corpus réel en compte 950 `halshs-*` sur 2 629.
+ */
+export const ID_HAL = /^[a-z][a-z0-9]*-[0-9]+$/;
+
 /** Une valeur HAL : les champs multivalués arrivent en tableau. */
 export type ValeurHal = string | string[] | undefined;
 

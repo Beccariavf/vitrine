@@ -25,7 +25,7 @@ import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync, rmSync } from "node:fs";
 import { basename, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { interrogerHal } from "../../mcp/corpus/hal/client.ts";
+import { interrogerHal, ID_HAL } from "../../mcp/corpus/hal/client.ts";
 import type { DepotHal, FetchHal } from "../../mcp/corpus/hal/client.ts";
 import {
   auteursDuDepot,
@@ -70,9 +70,6 @@ export const EXCLUSIONS = fileURLToPath(
 export const MANIFESTE = join("data", "corpus", "hal", "manifest.json");
 
 const DATE_ISO = /^\d{4}-\d{2}-\d{2}$/;
-
-/** Forme des identifiants HAL retenus (`hal-02068974`). */
-const ID_HAL = /^hal-[0-9]+$/;
 
 const TYPES = new Set(["ART", "COUV", "OUV"]);
 
@@ -275,6 +272,8 @@ export async function passeHal(options: PasseHalOptions = {}): Promise<ResultatP
 
   const lus: DepotHal[] = [];
   const vus = new Set<string>();
+  const warnings: string[] = [];
+  let sansIdentifiant = 0;
   let requetes = 0;
   for (const matiere of matieres) {
     let cursorMark = "*";
@@ -289,7 +288,15 @@ export async function passeHal(options: PasseHalOptions = {}): Promise<ResultatP
       });
       requetes += 1;
       for (const depot of reponse.docs) {
-        if (typeof depot.halId_s !== "string" || !ID_HAL.test(depot.halId_s)) continue;
+        if (typeof depot.halId_s !== "string" || !ID_HAL.test(depot.halId_s)) {
+          // Un identifiant absent ou d'une forme inconnue ne peut pas être
+          // comparé au manifeste : il est signalé, jamais perdu en silence.
+          sansIdentifiant += 1;
+          warnings.push(
+            `${SOURCE_ID} : dépôt sans identifiant HAL exploitable (« ${titreDuDepot(depot)} »), ignoré`,
+          );
+          continue;
+        }
         if (vus.has(depot.halId_s)) continue;
         vus.add(depot.halId_s);
         lus.push(depot);
@@ -306,7 +313,6 @@ export async function passeHal(options: PasseHalOptions = {}): Promise<ResultatP
   // supprime jamais rien, c'est donc la passe qui retire le fichier.
   const retirees = retirerEntreesExclues(rootDir, new Set(exclusionsParId.keys()));
 
-  const warnings: string[] = [];
   const candidats: DepotHal[] = [];
   const themesParId = new Map<string, string[]>();
   let dejaConnus = 0;
@@ -353,6 +359,7 @@ export async function passeHal(options: PasseHalOptions = {}): Promise<ResultatP
     `${SOURCE_ID} : ${requetes} requête(s), ${lus.length} dépôt(s) lu(s) depuis le ${debut}, ` +
       `${entries.length} nouvelle(s) entrée(s), ${dejaConnus} déjà au manifeste, ` +
       `${exclus} exclu(s), ${horsMatieres} hors matières, ${sansDate} sans date, ` +
+      `${sansIdentifiant} sans identifiant, ` +
       `${doublons.length} doublon(s), ${retirees} entrée(s) retirée(s)`,
     ...entries.map(
       (entry) =>

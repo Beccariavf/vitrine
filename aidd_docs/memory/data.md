@@ -116,10 +116,10 @@ flowchart LR
 ## Veille de la doctrine HAL
 
 - `veille/sources/hal.ts`, branchée dans `npm run veille` (#187) : la source interroge l'API de recherche avec la même construction de requête et la même règle de rattachement que le corpus (`client.ts`, `parse.ts`, `termes.json`), bornées à la fenêtre `submittedDate_tdate` des trente derniers jours ou depuis la dernière lecture réussie de `data/veille/etat.json` si elle est plus récente. Aucun PDF n'est téléchargé.
-- Un dépôt absent du manifeste — documents, doublons, écartés, non récupérés — produit une entrée `hal` : `halId` en `document`, titre, lien `https://hal.science/<halId>`, `publishedAt` à la date de production, `summary` « Auteurs — revue (ou ouvrage) — résumé » tronqué par `veille/summary.ts`, matières de `termes.json` (ids de `themes.json`), type `ART`/`COUV`/`OUV`, `motif: "nouveau"`. La passe imprime la liste des nouvelles entrées (halId, titre, matières) pour la revue.
+- Un dépôt absent du manifeste — documents, doublons, écartés, non récupérés — produit une entrée `hal` : identifiant de dépôt en `document` (toutes collections : `hal-…`, `halshs-…`), titre, lien `https://hal.science/<identifiant>`, `publishedAt` à la date de production, `summary` « Auteurs — revue (ou ouvrage) — résumé » tronqué par `veille/summary.ts`, matières de `termes.json` (ids de `themes.json` ; le catalogue générique ne s'y ajoute pas, `SOURCES_MATIERES_PROPRES`), type `ART`/`COUV`/`OUV`, `motif: "nouveau"`. La passe imprime la liste des nouvelles entrées (halId, titre, matières) pour la revue.
 - Revue : les `halId` de `mcp/corpus/hal/hal-exclusions.json` sont ignorés ; une entrée rejetée s'y ajoute avec sa raison, et la passe suivante retire son fichier de `data/entries/` (`writeEntries` ne supprime jamais une entrée disparue d'une source, c'est donc la source qui le fait).
 - Raccord : `CORPUS_PAR_SOURCE.hal = "hal"`, `documentsDeLEntree` rend le `halId`, `ordreVeille: 23` fait relancer `hal:sync` sur un document manquant puis l'index. Limites : une réédition servie sous le même `halId` n'est pas vue, et un dépôt hors fenêtre ou sans date de production reste invisible.
-- Passe réelle du 2026-12-11 (`npm run veille -- --source hal`) : 10 requêtes, 27 dépôts lus depuis le 2026-11-11, 0 nouvelle entrée, 27 déjà au manifeste.
+- Passe réelle du 2026-12-11 (`npm run veille -- --source hal`) : 10 requêtes, 34 dépôts lus depuis le 2026-11-11 (toutes collections, dont des `halshs-…`), 0 nouvelle entrée, 34 déjà au manifeste.
 
 ## Corpus LIL
 

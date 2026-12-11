@@ -7,16 +7,19 @@ import { fileURLToPath } from "node:url";
 import type { DepotHal, FetchHal, ReponseHal } from "../mcp/corpus/hal/client.ts";
 import { noterLectures } from "../mcp/corpus/lectures.ts";
 import { corpusDeLEntree, documentsDeLEntree } from "../mcp/corpus/veille.ts";
+import { HOTES_PAR_SOURCE } from "../veille/hotes.ts";
 import {
   debutFenetre,
   identifiant,
   passeHal,
   SOURCE_ID,
 } from "../veille/sources/hal.ts";
+import { assignThemes, readThemes, themesForEntry } from "../veille/themes.ts";
 import { sourceLabel } from "../src/lib/sources.ts";
 import { familleDeSource } from "../src/lib/familles.ts";
 
 const ICI = fileURLToPath(new URL(".", import.meta.url));
+const RACINE = join(ICI, "..");
 
 const PASSE = new Date("2026-12-11T12:00:00.000Z");
 
@@ -32,6 +35,7 @@ const NOUVEAU: DepotHal = {
   docType_s: "ART",
   keyword_s: ["RGPD", "protection des données"],
   abstract_s:
+    "L'algorithme y est aussi discuté. " +
     "Cet article étudie la protection des données personnelles et le RGPD, " +
     "du point de vue des responsables du traitement et des personnes concernées. ".repeat(4),
 };
@@ -62,6 +66,18 @@ const HORS_MATIERES: DepotHal = {
   docType_s: "ART",
   keyword_s: ["contrats"],
   abstract_s: "Étude de l'évolution des contrats sous la République.",
+};
+
+/** Dépôt d'une collection SHS (`halshs-…`) : le préfixe courant du corpus. */
+const HAL_SHS: DepotHal = {
+  halId_s: "halshs-05000001",
+  title_s: ["La protection des données personnelles en droit comparé"],
+  authFullName_s: ["Élise Moreau"],
+  journalTitle_s: "Revue de droit comparé",
+  producedDate_s: "2026-12-06",
+  docType_s: "ART",
+  keyword_s: ["RGPD"],
+  abstract_s: "Une comparaison des régimes européens de protection des données.",
 };
 
 /** Chapitre d'ouvrage nouveau, sans revue : l'ouvrage remplace la revue au résumé. */
@@ -95,7 +111,7 @@ const DOUBLON: DepotHal = {
   producedDate_s: "2026-12-02",
 };
 
-const DEPOTS = [NOUVEAU, CONNU, EXCLU, HORS_MATIERES, CHAPITRE, DOUBLON_RETENU, DOUBLON];
+const DEPOTS = [NOUVEAU, CONNU, EXCLU, HORS_MATIERES, CHAPITRE, HAL_SHS, DOUBLON_RETENU, DOUBLON];
 
 const racines: string[] = [];
 after(() => {
@@ -218,10 +234,10 @@ describe("veille HAL", () => {
 
     assert.deepEqual(
       resultat.entries.map((entry) => entry.document).sort(),
-      ["hal-04000001", "hal-04000005", "hal-04000006"],
+      ["hal-04000001", "hal-04000005", "hal-04000006", "halshs-05000001"],
     );
     assert.ok(resultat.entries.every((entry) => entry.source === SOURCE_ID));
-    assert.ok(resultat.notes[0]?.includes("3 nouvelle(s) entrée(s)"), resultat.notes[0]);
+    assert.ok(resultat.notes[0]?.includes("4 nouvelle(s) entrée(s)"), resultat.notes[0]);
     assert.ok(resultat.notes[0]?.includes("1 déjà au manifeste"), resultat.notes[0]);
     assert.ok(resultat.notes[0]?.includes("1 exclu(s)"), resultat.notes[0]);
     assert.ok(resultat.notes[0]?.includes("1 hors matières"), resultat.notes[0]);
@@ -270,6 +286,22 @@ describe("veille HAL", () => {
     assert.ok(entree.summary?.endsWith("…"));
   });
 
+  it("garde les matières de termes.json après le rattachement générique de la passe", async () => {
+    const racine = racineTemporaire();
+    const resultat = await passe(racine, serveur());
+    const catalogue = readThemes(RACINE);
+    const entree = resultat.entries.find((candidate) => candidate.document === "hal-04000001");
+    assert.ok(entree !== undefined);
+
+    const [ecrite] = assignThemes([entree], catalogue);
+    assert.deepEqual(ecrite?.themes, ["donnees-personnelles"]);
+
+    // Contre-épreuve : la même entrée sous une autre source recevrait `ia` du
+    // seul mot « algorithme », ce que la règle propre à HAL empêche.
+    const generique = { ...entree, source: "cnil" };
+    assert.ok(themesForEntry(generique, catalogue).includes("ia"));
+  });
+
   it("remplace la revue par l'ouvrage et accepte une date de production au mois", async () => {
     const racine = racineTemporaire();
     const resultat = await passe(racine, serveur());
@@ -293,21 +325,27 @@ describe("veille HAL", () => {
     );
   });
 
-  it("retire l'entrée d'un dépôt exclu et ne touche pas aux autres sources", async () => {
+  it("retire l'entrée d'un dépôt exclu", async () => {
     const racine = racineTemporaire();
     const exclue = ecrireEntree(racine, "hal", "hal-04000003");
-    const autre = ecrireEntree(racine, "cnil", "CNILTEXT000000001", "abcdef0123456789");
     const resultat = await passe(racine, serveur());
     assert.equal(
       resultat.entries.some((entry) => entry.document === "hal-04000003"),
       false,
     );
     assert.ok(resultat.notes[0]?.includes("1 entrée(s) retirée(s)"), resultat.notes[0]);
+    assert.throws(() => readFileSync(exclue, "utf8"), /ENOENT/);
+  });
+
+  it("ne retire jamais l'entrée d'une autre source portant le même identifiant", async () => {
+    const racine = racineTemporaire();
+    const autre = ecrireEntree(racine, "cnil", "hal-04000003");
+    const resultat = await passe(racine, serveur());
+    assert.ok(resultat.notes[0]?.includes("0 entrée(s) retirée(s)"), resultat.notes[0]);
     assert.equal(
       (JSON.parse(readFileSync(autre, "utf8")) as { source: string }).source,
       "cnil",
     );
-    assert.throws(() => readFileSync(exclue, "utf8"), /ENOENT/);
   });
 });
 
@@ -323,6 +361,18 @@ describe("raccord de la veille HAL au corpus et au site", () => {
     );
     assert.deepEqual(
       documentsDeLEntree(
+        {
+          source: "hal",
+          id: "x",
+          url: "https://hal.science/halshs-05000001",
+          document: "halshs-05000001",
+        },
+        new Map(),
+      ),
+      ["halshs-05000001"],
+    );
+    assert.deepEqual(
+      documentsDeLEntree(
         { source: "hal", id: "x", url: "https://hal.science/x", document: "notice" },
         new Map(),
       ),
@@ -332,6 +382,7 @@ describe("raccord de la veille HAL au corpus et au site", () => {
 
   it("affiche « Doctrine (HAL) », dans la famille des sources non officielles", () => {
     assert.equal(sourceLabel("hal"), "Doctrine (HAL)");
+    assert.equal(HOTES_PAR_SOURCE.hal, "hal.science");
     assert.equal(familleDeSource("hal").id, "autre");
     assert.equal(familleDeSource("hal").classePastille, "bg-encre-douce");
   });
