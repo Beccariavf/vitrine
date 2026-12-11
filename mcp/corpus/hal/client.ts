@@ -99,6 +99,8 @@ export type OptionsInterrogerHal = {
   termes: readonly string[];
   rows?: number;
   cursorMark?: string;
+  /** Filtres ajoutés aux trois filtres fixes (la veille y borne la date de dépôt). */
+  filtres?: readonly string[];
   fetchHal?: FetchHal;
   /** Attente injectable : les tests la remplacent par une fonction vide. */
   attendre?: (ms: number) => Promise<void>;
@@ -125,6 +127,8 @@ export function construireRequete(options: {
   termes: readonly string[];
   rows?: number;
   cursorMark?: string;
+  /** Filtres ajoutés aux trois filtres fixes, dans l'ordre reçu. */
+  filtres?: readonly string[];
 }): string {
   const termes = options.termes.map((terme) => terme.trim()).filter((terme) => terme !== "");
   if (termes.length === 0) {
@@ -136,7 +140,9 @@ export function construireRequete(options: {
 
   const url = new URL(BASE_HAL);
   url.searchParams.set("q", q);
-  for (const filtre of FILTRES_HAL) url.searchParams.append("fq", filtre);
+  for (const filtre of [...FILTRES_HAL, ...(options.filtres ?? [])]) {
+    url.searchParams.append("fq", filtre);
+  }
   url.searchParams.set("fl", CHAMPS_HAL.join(","));
   url.searchParams.set("rows", String(options.rows ?? ROWS_HAL));
   url.searchParams.set("cursorMark", options.cursorMark ?? "*");
@@ -156,6 +162,7 @@ export async function interrogerHal(
   const url = construireRequete({
     termes: options.termes,
     ...(options.rows === undefined ? {} : { rows: options.rows }),
+    ...(options.filtres === undefined ? {} : { filtres: options.filtres }),
     cursorMark,
   });
   const pause = options.pauseEntreMs ?? 1000;

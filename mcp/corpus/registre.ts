@@ -717,8 +717,8 @@ const DEFINITIONS = [
     descriptionRecherche:
       "la doctrine universitaire en accès ouvert de HAL (SHS/droit, opinion d'auteur)",
     rangSite: 24,
-    sources: [],
-    sansVeille: "collecte initiale HAL ; la veille de HAL est le ticket #187",
+    ordreVeille: 23,
+    sources: ["hal"],
     marquageDoctrine: true,
   },
 ] as const satisfies readonly DefinitionCorpus[];

@@ -38,6 +38,8 @@ export {
 const ID_CETAT = /^CETATEXT\d+$/;
 const ID_CONSTIT = /^CONSTEXT\d+$/;
 const ID_JUDILIBRE = /^[0-9a-f]{24}$/;
+/** Identifiant d'un dépôt HAL (`hal-02068974`). */
+const ID_HAL = /^hal-[0-9]+$/;
 /** Slug d'un document CEPD ou de doctrine CNIL, tel que `slugDe` l'écrit. */
 const SLUG_DOCUMENT = /^[a-z0-9][a-z0-9-]*$/;
 const CELEX = /^6\d{4}[A-Z]{2}\d{1,4}(?:\(\d+\))?$/;
@@ -305,6 +307,12 @@ export function documentsDeLEntree(
       // porte le nom de sa page, seul identifiant dont elle dispose avant
       // l'ajout manuel au descripteur.
       return entry.document !== undefined && entry.document !== "" ? [entry.document] : [];
+    case "hal":
+      // Un dépôt HAL est son propre document au corpus : l'entrée porte son
+      // `halId`, que `hal:sync` relit dans l'API.
+      return entry.document !== undefined && ID_HAL.test(entry.document)
+        ? [entry.document]
+        : [];
     case "cada":
       // Une entrée de ressource ne nomme aucun avis : elle porte la version du
       // fichier consolidé, et le corpus est resynchronisé en bloc.

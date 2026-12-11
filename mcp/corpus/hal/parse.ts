@@ -114,6 +114,23 @@ export function motsClesDuDepot(depot: DepotHal): string[] {
   return liste(depot.keyword_s).map(texteMetadata);
 }
 
+/** Revue du dépôt, quand il en déclare une. */
+export function revueDuDepot(depot: DepotHal): string | undefined {
+  const revue = premiere(depot.journalTitle_s);
+  return revue === undefined ? undefined : texteMetadata(revue);
+}
+
+/** Ouvrage du dépôt, quand il en déclare un. */
+export function ouvrageDuDepot(depot: DepotHal): string | undefined {
+  const ouvrage = premiere(depot.bookTitle_s);
+  return ouvrage === undefined ? undefined : texteMetadata(ouvrage);
+}
+
+/** Type de dépôt normalisé (`ART`, `COUV`, `OUV`), ou `undefined` s'il est absent. */
+export function typeDuDepot(depot: DepotHal): string | undefined {
+  return premiere(depot.docType_s)?.toUpperCase();
+}
+
 /** Lien officiel d'un dépôt : la page HAL, jamais `uri_s` qui peut viser une version. */
 export function lienHal(halId: string): string {
   return `https://hal.science/${halId}`;

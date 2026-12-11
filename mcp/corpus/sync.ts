@@ -180,8 +180,8 @@ export function agentsParDefaut(
           `${resultat.nonRecuperes} non récupéré(s)`,
       };
     },
-    // Déclaré pour le contrat du registre ; aucun `ordreVeille` aujourd'hui, donc
-    // `corpus:sync` ne le lance pas : la veille de HAL est le ticket #187.
+    // Lancé par `corpus:sync` depuis que la veille de HAL (#187) déclare une
+    // entrée par dépôt nouveau : un dépôt manquant relance `hal:sync`.
     hal: async () => {
       const resultat = await syncHal({ rootDir });
       return {
