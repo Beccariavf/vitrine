@@ -56,6 +56,7 @@ describe("les entrées committées", () => {
   it("respecte les neuf champs du contrat", () => {
     const hosts: Record<string, string> = {
       cnil: "www.cnil.fr",
+      cnil_doctrine: "www.cnil.fr",
       cjeu: "eur-lex.europa.eu",
       anssi: "www.cert.cyber.gouv.fr",
       cepd: "www.edpb.europa.eu",
