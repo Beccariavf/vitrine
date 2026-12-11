@@ -471,7 +471,17 @@ export async function run({
           } catch (error) {
             const reason = error instanceof Error ? error.message : String(error);
             warnings.push(`${source.id} page ${url}: ${reason}`);
-            if (page.required === false) kept.push(entry);
+            if (page.required === false) {
+              // Une page facultative en panne ne dégrade jamais une entrée déjà
+              // enrichie : l'entrée du disque est gardée telle quelle.
+              const previous = readEntryById(rootDir, entry.id);
+              if (previous !== null) {
+                warnings.push(`${source.id} entry ${entry.id}: page unavailable, existing entry kept`);
+                kept.push(previous);
+              } else {
+                kept.push(entry);
+              }
+            }
           }
         }
 
@@ -578,7 +588,7 @@ export function delaiPour(url: string): number {
 }
 
 /** Le vrai réseau, borné dans le temps et identifié auprès de la source. */
-const cliFetch: FetchLike = (url, init = {}) =>
+export const cliFetch: FetchLike = (url, init = {}) =>
   fetch(url, {
     ...init,
     signal: AbortSignal.timeout(delaiPour(url)),
