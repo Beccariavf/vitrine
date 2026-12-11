@@ -18,6 +18,7 @@ import { ENDPOINT_SPARQL, passeEurlex } from "./sources/eurlex.ts";
 import { passeConstit } from "./sources/constit.ts";
 import { passeDoctrine } from "./sources/cnil-doctrine.ts";
 import { passeDoctrineUe } from "./sources/doctrine-ue.ts";
+import { passeHal } from "./sources/hal.ts";
 import { passePreparation } from "./sources/preparation.ts";
 import { passeCada } from "./sources/cada.ts";
 import { SOURCES_CORPUS } from "../mcp/corpus/registre.ts";
@@ -268,6 +269,25 @@ export const SOURCES: AnySource[] = [
       const resultat = await passeDoctrineUe({
         rootDir: context.rootDir,
         fetchHtml: (url, init) => context.fetchImpl(url, init as FetchInit),
+        ...(context.now === undefined ? {} : { maintenant: context.now }),
+      });
+      return {
+        raw: resultat.raw,
+        entries: resultat.entries,
+        warnings: resultat.warnings,
+        notes: resultat.notes,
+      };
+    },
+  },
+  {
+    kind: "api",
+    id: "hal",
+    fetchEntries: async (context) => {
+      // La source interroge l'API de recherche avec la requête du corpus, bornée
+      // aux dépôts récents, et compare au manifeste : aucun PDF n'est téléchargé.
+      const resultat = await passeHal({
+        rootDir: context.rootDir,
+        fetchHal: (url, init) => context.fetchImpl(url, init as FetchInit),
         ...(context.now === undefined ? {} : { maintenant: context.now }),
       });
       return {

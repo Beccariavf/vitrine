@@ -29,6 +29,6 @@ Ce que ce projet est, le problème qu'il résout et son vocabulaire métier. Le 
 ## Key features
 
 - Veille sélectionnable par matière : données personnelles, IA, cybersécurité, données non personnelles, plateformes.
-- Dix autorités officielles et EUR-Lex, douze adaptateurs : CNIL, CJUE, ANSSI, CEPD, ARCEP, Commission (numérique et DMA), ARCOM, Conseil d'État, Conseil constitutionnel, Cour de cassation, actes de l'Union (EUR-Lex par CELLAR).
+- Dix autorités officielles et EUR-Lex, dix-sept adaptateurs : CNIL, CJUE, ANSSI, CEPD, ARCEP, Commission (numérique et DMA), ARCOM, Conseil d'État, Conseil constitutionnel, Cour de cassation, actes de l'Union (EUR-Lex par CELLAR), CADA, textes en préparation, doctrine CNIL, doctrine de la Commission et doctrine universitaire HAL.
 - MCP juridique sur sources officielles.
 - Mode « Explique-moi » : chaque livraison explique le code et les choix.

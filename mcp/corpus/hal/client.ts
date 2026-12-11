@@ -55,6 +55,13 @@ export const FILTRES_HAL: readonly string[] = [
 /** Nombre de dépôts par page, plafond de l'API. */
 export const ROWS_HAL = 500;
 
+/**
+ * Forme d'un identifiant de dépôt HAL. Le préfixe est celui de la collection de
+ * dépôt (`hal-…` pour les dépôts génériques, `halshs-…` pour les SHS, `lirmm-…`
+ * pour un laboratoire) : le corpus réel en compte 950 `halshs-*` sur 2 629.
+ */
+export const ID_HAL = /^[a-z][a-z0-9]*-[0-9]+$/;
+
 /** Une valeur HAL : les champs multivalués arrivent en tableau. */
 export type ValeurHal = string | string[] | undefined;
 
@@ -99,6 +106,8 @@ export type OptionsInterrogerHal = {
   termes: readonly string[];
   rows?: number;
   cursorMark?: string;
+  /** Filtres ajoutés aux trois filtres fixes (la veille y borne la date de dépôt). */
+  filtres?: readonly string[];
   fetchHal?: FetchHal;
   /** Attente injectable : les tests la remplacent par une fonction vide. */
   attendre?: (ms: number) => Promise<void>;
@@ -125,6 +134,8 @@ export function construireRequete(options: {
   termes: readonly string[];
   rows?: number;
   cursorMark?: string;
+  /** Filtres ajoutés aux trois filtres fixes, dans l'ordre reçu. */
+  filtres?: readonly string[];
 }): string {
   const termes = options.termes.map((terme) => terme.trim()).filter((terme) => terme !== "");
   if (termes.length === 0) {
@@ -136,7 +147,9 @@ export function construireRequete(options: {
 
   const url = new URL(BASE_HAL);
   url.searchParams.set("q", q);
-  for (const filtre of FILTRES_HAL) url.searchParams.append("fq", filtre);
+  for (const filtre of [...FILTRES_HAL, ...(options.filtres ?? [])]) {
+    url.searchParams.append("fq", filtre);
+  }
   url.searchParams.set("fl", CHAMPS_HAL.join(","));
   url.searchParams.set("rows", String(options.rows ?? ROWS_HAL));
   url.searchParams.set("cursorMark", options.cursorMark ?? "*");
@@ -156,6 +169,7 @@ export async function interrogerHal(
   const url = construireRequete({
     termes: options.termes,
     ...(options.rows === undefined ? {} : { rows: options.rows }),
+    ...(options.filtres === undefined ? {} : { filtres: options.filtres }),
     cursorMark,
   });
   const pause = options.pauseEntreMs ?? 1000;

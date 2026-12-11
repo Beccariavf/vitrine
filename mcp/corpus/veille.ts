@@ -12,6 +12,7 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import type { Entry } from "../../veille/types.ts";
 import { slugDe } from "./cnil-doctrine/parse.ts";
+import { ID_HAL } from "./hal/client.ts";
 import {
   CORPUS_ACTES,
   CORPUS_ACTES_UE,
@@ -305,6 +306,12 @@ export function documentsDeLEntree(
       // porte le nom de sa page, seul identifiant dont elle dispose avant
       // l'ajout manuel au descripteur.
       return entry.document !== undefined && entry.document !== "" ? [entry.document] : [];
+    case "hal":
+      // Un dépôt HAL est son propre document au corpus : l'entrée porte son
+      // `halId`, que `hal:sync` relit dans l'API.
+      return entry.document !== undefined && ID_HAL.test(entry.document)
+        ? [entry.document]
+        : [];
     case "cada":
       // Une entrée de ressource ne nomme aucun avis : elle porte la version du
       // fichier consolidé, et le corpus est resynchronisé en bloc.

@@ -44,6 +44,7 @@ import {
   texteLisibleHal,
   themesDuDepot,
   titreDuDepot,
+  typeDuDepot,
   uniteNotice,
   unitesTexteIntegral,
 } from "./parse.ts";
@@ -407,12 +408,7 @@ function raison(error: unknown): string {
 
 /** Groupe du manifeste d'un texte intégral selon son type de dépôt. */
 function groupeTexteIntegral(depot: DepotHal): TypeDocumentHal {
-  const type = (depot.docType_s === undefined
-    ? ""
-    : Array.isArray(depot.docType_s)
-      ? (depot.docType_s[0] ?? "")
-      : depot.docType_s
-  ).toUpperCase();
+  const type = typeDuDepot(depot) ?? "";
   if (type === "OUV") return "ouvrages";
   if (type === "COUV") return "chapitres";
   return "articles";

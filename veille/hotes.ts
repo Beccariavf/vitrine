@@ -18,6 +18,7 @@ import { HOTE_ENTREES as CNIL_DOCTRINE } from "./sources/cnil-doctrine.ts";
 import { HOTE_ENTREES as COMMISSION_DMA } from "./sources/commission-dma.ts";
 import { HOTE_ENTREES as CONSTIT } from "./sources/constit.ts";
 import { HOTE_ENTREES as DOCTRINE_UE } from "./sources/doctrine-ue.ts";
+import { HOTE_ENTREES as HAL } from "./sources/hal.ts";
 import { HOTE_ENTREES as JUDILIBRE } from "./sources/judilibre.ts";
 import { HOTE_ENTREES as LEGI } from "./sources/legi.ts";
 import { HOTE_ENTREES as PREPARATION } from "./sources/preparation.ts";
@@ -39,6 +40,7 @@ export const HOTES_PAR_SOURCE: Readonly<Record<string, string>> = {
   constit: CONSTIT,
   doctrine_ue: DOCTRINE_UE,
   eurlex: "eur-lex.europa.eu",
+  hal: HAL,
   judilibre: JUDILIBRE,
   legi: LEGI,
   preparation: PREPARATION,
