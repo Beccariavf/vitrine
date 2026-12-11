@@ -198,5 +198,8 @@ export function statutApplication(
     // ne publie pas d'autre état.
     case "cada":
       return "adoptee";
+    // Un dépôt universitaire publié n'est jamais une norme : il est adopté.
+    case "hal":
+      return "adoptee";
   }
 }

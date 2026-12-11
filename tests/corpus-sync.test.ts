@@ -1918,6 +1918,7 @@ describe("synchronisation du corpus", () => {
       "eprivacy",
       "eudpr",
       "frontieres",
+      "hal",
       "lil",
       "police",
       "preparation",

@@ -41,6 +41,9 @@ data/raw/cnil-doctrine/
 # Doctrine de la Commission : PDF, pages et cache non commités, récupérés par npm run corpus:sync:doctrine-ue
 data/raw/doctrine-ue/
 
+# Doctrine universitaire HAL : PDF et cache non commités, récupérés par npm run hal:sync
+data/raw/hal/
+
 # Corpus LIL : snapshot legiPart non commité, récupéré par npm run lil:sync
 data/raw/lil/
 

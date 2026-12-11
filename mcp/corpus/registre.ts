@@ -41,7 +41,8 @@ export type RegleStatut =
   | "cada"
   | "preparation"
   | "metadonnees"
-  | "doctrine_ue";
+  | "doctrine_ue"
+  | "hal";
 
 type DefinitionCorpus = {
   nom: string;
@@ -83,6 +84,8 @@ type DefinitionCorpus = {
   acteUe?: true;
   /** Vrai quand le corpus publie la liste de ses documents écartés. */
   publieEcartes?: true;
+  /** Vrai quand chaque extrait du corpus porte une licence à mentionner au rendu. */
+  marquageDoctrine?: true;
   /** Vrai quand le corpus porte des décisions citant des textes. */
   citationsDecisions?: true;
   /** Rang dans `CORPUS_DECISIONS`, l'ordre historique des citations. */
@@ -535,6 +538,7 @@ const DEFINITIONS = [
     ordreVeille: 2,
     sources: ["cnil_doctrine"],
     publieEcartes: true,
+    marquageDoctrine: true,
   },
   {
     nom: "ce",
@@ -694,6 +698,28 @@ const DEFINITIONS = [
     rangPerimetre: 22,
     libellePerimetre: "doctrine de la Commission",
     sources: ["doctrine_ue"],
+    marquageDoctrine: true,
+  },
+  {
+    nom: "hal",
+    libelle: "Doctrine universitaire (HAL)",
+    type: "doctrine",
+    // La sélection SHS/droit couvre les quatre champs : les articles de doctrine
+    // portent sur les données personnelles, les données non personnelles, l'IA et la santé.
+    gouvernance: ["personnelles", "non_personnelles", "ia", "sante"],
+    famille: "autre",
+    regleStatut: "hal",
+    commandeSync: "npm run hal:sync",
+    descriptionServeur:
+      "la doctrine universitaire en accès ouvert de HAL (corpus `hal`, SHS/droit : articles, ouvrages " +
+      "et chapitres d'ouvrage, textes intégraux sous licence CC ou notices de métadonnées)",
+    descriptionProvenance: "doctrine universitaire HAL `hal`",
+    descriptionRecherche:
+      "la doctrine universitaire en accès ouvert de HAL (SHS/droit, opinion d'auteur)",
+    rangSite: 24,
+    sources: [],
+    sansVeille: "collecte initiale HAL ; la veille de HAL est le ticket #187",
+    marquageDoctrine: true,
   },
 ] as const satisfies readonly DefinitionCorpus[];
 
@@ -711,6 +737,11 @@ export const CORPUS: readonly CorpusDeclare[] = DEFINITIONS;
 
 /** Tous les noms, dans l'ordre du registre. */
 export const NOMS_CORPUS: readonly NomCorpus[] = DEFINITIONS.map((definition) => definition.nom);
+
+/** Corpus dont chaque extrait porte une licence à mentionner au rendu, dans l'ordre du registre. */
+export const CORPUS_MARQUES: readonly NomCorpus[] = CORPUS.filter(
+  (corpus) => corpus.marquageDoctrine === true,
+).map((corpus) => corpus.nom);
 
 /** Nombre de corpus déclarés : la seule source des comptes en toutes lettres. */
 export const NOMBRE_CORPUS = CORPUS.length;
