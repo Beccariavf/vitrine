@@ -36,7 +36,7 @@ unité — et la norme applicable, choisie a priori dans un corpus officiel.
 | 4 | ia | Un logiciel d’intelligence artificielle est-il un produit dont le fabricant répond en cas de défaut ? | hal-05775847 | 2 | oui | 32024L2853#art_7 | 1 | 1 |
 | 5 | cybersecurite | Le projet de règlement sur la cybersécurité des produits numériques suscite des craintes pour les communautés du logiciel libre : quelles obligations leur impose-t-il ? | hal-04317449 | 4 | oui | 32024R2847#art_24 | 5 | 4 |
 | 6 | cybersecurite | Quelles sont les obligations des hébergeurs de données de santé en matière de sécurité ? | hal-05034462#f14 | 9 | oui | LEGIARTI000049577902 | absent | absent |
-| 7 | donnees-non-personnelles | Les données produites par les objets connectés sont-elles réparties équitablement entre fabricants et utilisateurs ? | hal-05490668#f1 | 2 | oui | 32023R2854#art_4 | 3 | 2 |
+| 7 | donnees-non-personnelles | L’utilisateur d’un produit connecté a-t-il réellement accès aux données générées par son usage ? | hal-05490668#f14 | 4 | oui | 32023R2854#art_4 | 5 | 4 |
 | 8 | donnees-non-personnelles | Comment les pouvoirs publics peuvent-ils ouvrir les données de leur service public culturel ? | hal-01577998#f63 | 6 | oui | 32019L1024#art_3 | absent | absent |
 | 9 | plateformes | Quelles mesures les plateformes doivent-elles prendre pour protéger les mineurs ? | hal-05587286#f56 | 4 | oui | 32022R2065#art_28 | 1 | 1 |
 | 10 | plateformes | Quelles informations doivent accompagner une publicité affichée sur une grande plateforme ? | hal-04912747 | 7 | oui | 32022R2065#art_26 | 2 | 2 |
@@ -53,18 +53,21 @@ Profondeur par défaut du connecteur (5 passages) : passage HAL dans les 5 premi
 - (a) et (b) passent : un passage HAL pertinent est dans les dix premiers pour les
   dix questions, toujours marqué.
 - (c) échoue deux fois : #6 (L1111-8, code de la santé publique) et #8 (article 3 de
-  la directive 2019/1024) sont absents des dix premiers. La cause probable est la même :
-  la recherche ramène d'abord des guides CNIL ou CEPD qui paraphrasent l'obligation,
-  et pour #8 l'article 1er (champ d'application) plutôt que le principe de
-  réutilisation. Une question recentrée sur l'article — « à quelles conditions
-  l'hébergement de données de santé est-il autorisé ? » place L1111-8 au rang 2,
-  « les documents culturels publics peuvent-ils être réutilisés à des fins
-  commerciales ? » place l'article 3 au rang 1 — mais aucun passage HAL ne reste alors
-  dans les dix premiers. L'échec porte sur la cooccurrence de la doctrine et de la
-  norme, pas sur la norme seule.
+  la directive 2019/1024) sont absents des dix premiers. Les causes probables diffèrent.
+  Pour #6, la recherche ramène d'abord des décisions et de la doctrine CNIL, puis
+  R1111-11 (clauses du contrat d'hébergement) au rang 3 : l'article qui porte
+  l'autorisation d'hébergement est long et énumératif, et pèse moins que les textes qui
+  paraphrasent l'obligation de sécurité. Pour #8, le guide open data de la CNIL et
+  l'article 1er (champ d'application) passent avant le principe de réutilisation.
+  Une question recentrée sur l'article — « à quelles conditions l'hébergement de
+  données de santé est-il autorisé ? » place L1111-8 au rang 2, « les documents
+  culturels publics peuvent-ils être réutilisés à des fins commerciales ? » place
+  l'article 3 au rang 1 — mais aucun passage HAL ne reste alors dans les dix premiers.
+  L'échec porte sur la cooccurrence de la doctrine et de la norme, pas sur la norme
+  seule.
 - HAL n'évince aucune norme : les totaux sans HAL sont identiques (8/10). Tous passages
   HAL confondus, il fait reculer la norme d'un rang en #2 (4 → 3), #5 (5 → 4) et #7
-  (3 → 2) ; ailleurs le rang ne bouge pas. Les deux échecs de (c) existent sans HAL.
+  (5 → 4) ; ailleurs le rang ne bouge pas. Les deux échecs de (c) existent sans HAL.
 - À la profondeur par défaut du connecteur (cinq passages), la doctrine n'apparaît
   que 7 fois sur 10 : les questions 6, 8 et 10 la placent aux rangs 9, 6 et 7.
 - Marges minces : #3 et #5 au rang 5, #10 au rang 7, #6 au rang 9.
