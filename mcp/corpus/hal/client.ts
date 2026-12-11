@@ -2,7 +2,7 @@
  * Client de l'API de recherche de HAL pour la doctrine universitaire en accès
  * ouvert (SHS/droit).
  *
- * La requête porte les termes des cinq matières de `veille/themes.json`,
+ * La requête porte les termes discriminants de `termes.json` (voir `termes.ts`),
  * cherchés dans le titre, les mots-clés et le résumé, et se restreint par trois
  * filtres : le domaine SHS/droit, les types de dépôt retenus (article, ouvrage,
  * chapitre d'ouvrage) et une année de production minimale. La pagination suit
@@ -12,8 +12,6 @@
  * Ce module est exporté pour la veille de HAL (#187), qui réutilisera la même
  * construction de requête et la même lecture typée.
  */
-
-import type { Theme } from "../../../veille/themes.ts";
 
 /** Hôte de l'API de recherche de HAL ; aucune clé n'est nécessaire. */
 export const BASE_HAL = "https://api.archives-ouvertes.fr/search/";
@@ -113,30 +111,15 @@ function estObjet(valeur: unknown): valeur is Record<string, unknown> {
   return typeof valeur === "object" && valeur !== null && !Array.isArray(valeur);
 }
 
-/** Termes des cinq matières, dédoublonnés dans l'ordre du catalogue. */
-export function termesDesThemes(themes: readonly Theme[]): string[] {
-  const termes: string[] = [];
-  const vus = new Set<string>();
-  for (const theme of themes) {
-    for (const terme of theme.terms) {
-      const propre = terme.trim();
-      if (propre === "" || vus.has(propre)) continue;
-      vus.add(propre);
-      termes.push(propre);
-    }
-  }
-  return termes;
-}
-
 /** Échappe une phrase pour la syntaxe entre guillemets de HAL. */
 function echapper(terme: string): string {
   return terme.replace(/\\/g, "\\\\").replace(/"/g, '\\"');
 }
 
 /**
- * Construit l'URL complète d'une page : les termes sont cherchés dans le titre,
- * les mots-clés et le résumé, avec les trois filtres fixes, un tri stable et un
- * curseur de pagination.
+ * Construit l'URL complète d'une page : les termes discriminants sont cherchés
+ * dans le titre, les mots-clés et le résumé, avec les trois filtres fixes, un tri
+ * stable et un curseur de pagination.
  */
 export function construireRequete(options: {
   termes: readonly string[];
@@ -145,7 +128,7 @@ export function construireRequete(options: {
 }): string {
   const termes = options.termes.map((terme) => terme.trim()).filter((terme) => terme !== "");
   if (termes.length === 0) {
-    throw new Error("Requête HAL sans terme : le catalogue des matières est vide");
+    throw new Error("Requête HAL sans terme : `termes.json` est vide");
   }
   const groupe = (champ: string): string =>
     `${champ}:(${termes.map((terme) => `"${echapper(terme)}"`).join(" OR ")})`;

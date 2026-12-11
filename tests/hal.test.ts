@@ -10,10 +10,10 @@ import {
   CHAMPS_HAL,
   construireRequete,
   interrogerHal,
-  termesDesThemes,
 } from "../mcp/corpus/hal/client.ts";
 import type { DepotHal, ReponseHal } from "../mcp/corpus/hal/client.ts";
 import {
+  TERMES_RESUME_MIN,
   dateIsoHal,
   dedoublonner,
   licenceOuverte,
@@ -32,6 +32,7 @@ import {
   syncHal,
 } from "../mcp/corpus/hal/sync.ts";
 import type { ManifesteHal, SyncHalOptions } from "../mcp/corpus/hal/sync.ts";
+import { lireTermes, termesDeRequete } from "../mcp/corpus/hal/termes.ts";
 import { statutApplication } from "../mcp/corpus/statut.ts";
 import { avecMarquageDoctrine } from "../mcp/tools.ts";
 import type { Passage } from "../mcp/tools.ts";
@@ -50,6 +51,7 @@ const REPONSE: ReponseHal = { ...BRUT.response, nextCursorMark: BRUT.nextCursorM
 const PDF = new Uint8Array(readFileSync(join(FIXTURES, "texte.pdf")));
 const DESCRIPTEUR = join(RACINE, "mcp", "corpus", "hal", "descripteur.json");
 const EXCLUSIONS = join(RACINE, "mcp", "corpus", "hal", "hal-exclusions.json");
+const TERMES = join(RACINE, "mcp", "corpus", "hal", "termes.json");
 const DOCUMENTS = REPONSE.docs;
 
 const TEXTE_HAL = [
@@ -158,12 +160,60 @@ function passageHal(document: string): Passage {
 }
 
 describe("client HAL", () => {
-  it("déduplique les termes des cinq matières", () => {
-    const themes = readThemes(RACINE);
-    const termes = termesDesThemes(themes);
+  it("lit termes.json, une entrée par matière de veille/themes.json, sans doublon", () => {
+    const matieres = lireTermes(TERMES);
+    assert.deepEqual(
+      matieres.map((matiere) => matiere.id),
+      readThemes(RACINE).map((theme) => theme.id),
+    );
+    const termes = termesDeRequete(matieres);
     assert.ok(termes.includes("RGPD"));
     assert.ok(termes.includes("intelligence artificielle"));
     assert.equal(new Set(termes).size, termes.length);
+    // Aucun mot du droit commun seul : ceux-là ramenaient le bruit de #186.
+    for (const generique of [
+      "consentement",
+      "portabilité",
+      "effacement",
+      "sous-traitant",
+      "vie privée",
+      "profilage",
+      "vulnérabilité",
+      "transfert",
+    ]) {
+      assert.equal(termes.includes(generique), false, `terme générique : ${generique}`);
+    }
+  });
+
+  it("refuse un termes.json vide, dupliqué ou sans terme", () => {
+    const racine = racineTemporaire();
+    const ecrire = (valeur: unknown): string => {
+      const chemin = join(racine, `termes-${Math.random().toString(36).slice(2)}.json`);
+      writeFileSync(chemin, JSON.stringify(valeur));
+      return chemin;
+    };
+    assert.throws(() => lireTermes(ecrire({})), /tableau « termes » attendu/);
+    assert.throws(
+      () => lireTermes(ecrire({ termes: [{ id: "ia", termes: [] }] })),
+      /sans terme/,
+    );
+    assert.throws(
+      () =>
+        lireTermes(
+          ecrire({
+            termes: [
+              { id: "ia", termes: ["AI Act"] },
+              { id: "ia", termes: ["DSA"] },
+            ],
+          }),
+        ),
+      /id dupliqué/,
+    );
+    assert.throws(
+      () => lireTermes(ecrire({ termes: [{ id: "ia", termes: ["AI Act", "AI Act"] }] })),
+      /répète/,
+    );
+    assert.throws(() => lireTermes(join(racine, "absent.json")), /Termes HAL illisibles/);
   });
 
   it("construit q sur les trois champs, les trois filtres, fl et le curseur", () => {
@@ -253,13 +303,13 @@ describe("client HAL", () => {
     );
   });
 
-  it("refuse une pagination incomplète au regard de numFound", async () => {
+  it("refuse une pagination incomplète au regard de numFound, matière par matière", async () => {
     const racine = racineTemporaire();
     await assert.rejects(
       synchroniser(racine, {
         fetchHal: async () => reponseJson({ numFound: 5, nextCursorMark: "*", docs: [DOCUMENTS[0]!] }),
       }),
-      /2 dépôt\(s\) lus pour 5 annoncé\(s\)|1 dépôt\(s\) lus pour 5 annoncé\(s\)/,
+      /HAL \((donnees-personnelles|ia|cybersecurite|donnees-non-personnelles|plateformes)\) : 1 dépôt\(s\) lus pour 5 annoncé\(s\)/,
     );
     assert.equal(existsSync(join(racine, "data")), false);
   });
@@ -269,14 +319,15 @@ describe("client HAL", () => {
     let appels = 0;
     const fetchHal = async (): Promise<ReturnType<typeof reponseJson>> => {
       appels += 1;
-      if (appels === 1) {
+      // Une première page par matière, puis une page vide au même curseur.
+      if (appels % 2 === 1) {
         return reponseJson({ ...REPONSE, nextCursorMark: "page2" });
       }
       return reponseJson({ numFound: 5, nextCursorMark: "page2", docs: [] });
     };
     const resultat = await synchroniser(racine, { fetchHal });
-    assert.equal(appels, 2);
-    assert.equal(resultat.requetes, 2);
+    assert.equal(appels, 10);
+    assert.equal(resultat.requetes, 10);
   });
 });
 
@@ -335,10 +386,56 @@ describe("lecture des dépôts HAL", () => {
   });
 
   it("rattache un dépôt à ses matières et écarte un dépôt hors matières", () => {
-    const themes = readThemes(RACINE);
+    const matieres = lireTermes(TERMES);
     const premier = DOCUMENTS[0]!;
-    assert.ok(themesDuDepot(premier, themes).includes("donnees-personnelles"));
-    assert.deepEqual(themesDuDepot(DOCUMENTS[4]!, themes), []);
+    assert.ok(themesDuDepot(premier, matieres).includes("donnees-personnelles"));
+    assert.deepEqual(themesDuDepot(DOCUMENTS[4]!, matieres), []);
+  });
+
+  it("ne retient un terme de résumé que par deux, et écarte un mot de droit commun", () => {
+    const matieres = lireTermes(TERMES);
+    assert.equal(TERMES_RESUME_MIN, 2);
+
+    // Un mot de droit commun n'est plus un terme du corpus : « consentement au
+    // mariage » n'a rien de numérique, même avec « consentement » au titre.
+    const mariage: DepotHal = {
+      halId_s: "hal-mariage",
+      title_s: "Le consentement au mariage en droit civil",
+      keyword_s: ["consentement", "mariage"],
+      abstract_s: "Étude du consentement au mariage et de ses vices.",
+    };
+    assert.deepEqual(themesDuDepot(mariage, matieres), []);
+
+    // Un instrument nommé au titre suffit, sans résumé.
+    const rgpd: DepotHal = {
+      halId_s: "hal-rgpd",
+      title_s: "Le RGPD et les administrations",
+    };
+    assert.deepEqual(themesDuDepot(rgpd, matieres), ["donnees-personnelles"]);
+
+    // Un terme dans les mots-clés suffit aussi.
+    const motsCles: DepotHal = {
+      halId_s: "hal-mots-cles",
+      title_s: "Une étude de terrain",
+      keyword_s: ["AI Act"],
+    };
+    assert.deepEqual(themesDuDepot(motsCles, matieres), ["ia"]);
+
+    // Deux termes distincts dans le seul résumé suffisent.
+    const deux: DepotHal = {
+      halId_s: "hal-deux",
+      title_s: "Une étude de terrain",
+      abstract_s: "Le texte confronte le RGPD à la protection des données des usagers.",
+    };
+    assert.deepEqual(themesDuDepot(deux, matieres), ["donnees-personnelles"]);
+
+    // Un seul terme dans le résumé ne suffit pas, fût-il le RGPD.
+    const un: DepotHal = {
+      halId_s: "hal-un",
+      title_s: "Une étude de terrain",
+      abstract_s: "Le texte cite le RGPD en passant, parmi d'autres sources.",
+    };
+    assert.deepEqual(themesDuDepot(un, matieres), []);
   });
 
   it("fabrique une notice et des fragments de texte intégral", () => {
@@ -481,7 +578,9 @@ describe("synchronisation HAL hors ligne", () => {
   it("écrit un manifeste à documents[], des notices CC0 et un texte intégral sous sa licence", async () => {
     const racine = racineTemporaire();
     const resultat = await synchroniser(racine);
-    assert.equal(resultat.requetes, 1);
+    // Une requête par matière : les termes de toutes les matières dans une seule
+    // URL dépassent la longueur admise par HAL.
+    assert.equal(resultat.requetes, 5);
     assert.equal(resultat.documents, 3);
     assert.equal(resultat.notices, 2);
     assert.equal(resultat.textes_integrals, 1);
@@ -725,13 +824,13 @@ describe("corpus HAL committé", () => {
 
   it("garde ses comptes et la cohérence manifeste ↔ unités", () => {
     const documents = documentsManifeste(manifeste);
-    assert.ok(manifeste.documents >= 4_910, `documents : ${manifeste.documents}`);
+    assert.ok(manifeste.documents >= 2_648, `documents : ${manifeste.documents}`);
     assert.equal(manifeste.documents, documents.length);
-    assert.ok(unites.length >= 11_549, `unités : ${unites.length}`);
+    assert.ok(unites.length >= 6_748, `unités : ${unites.length}`);
     assert.equal(manifeste.unites, unites.length);
     const notices = unites.filter((unite) => unite.niveau === "notice").length;
     assert.equal(notices, manifeste.notices);
-    assert.ok(manifeste.textes_integrals >= 68, `textes : ${manifeste.textes_integrals}`);
+    assert.ok(manifeste.textes_integrals >= 49, `textes : ${manifeste.textes_integrals}`);
     assert.equal(notices + manifeste.textes_integrals, manifeste.documents);
     assert.equal(
       manifeste.documents,

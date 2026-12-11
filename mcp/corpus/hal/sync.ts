@@ -2,11 +2,12 @@
  * Synchronise le corpus `hal` : la doctrine universitaire en accès ouvert
  * (SHS/droit) déposée sur HAL.
  *
- * La liste vient de l'API de recherche, jamais d'un fichier : les termes des
- * cinq matières de `veille/themes.json` sont cherchés dans le titre, les
- * mots-clés et le résumé, sous les filtres du domaine SHS/droit, des types de
- * dépôt retenus et de l'année de production. Un dépôt n'entre que s'il se
- * rattache à une matière et n'est pas exclu par `hal-exclusions.json`.
+ * La liste vient de l'API de recherche, jamais d'un fichier : les termes
+ * discriminants de `termes.json` sont cherchés dans le titre, les mots-clés et
+ * le résumé, sous les filtres du domaine SHS/droit, des types de dépôt retenus
+ * et de l'année de production. Un dépôt n'entre que s'il se rattache à une
+ * matière (un terme dans le titre ou les mots-clés, sinon deux termes distincts
+ * dans le résumé) et n'est pas exclu par `hal-exclusions.json`.
  *
  * Un texte intégral n'est lu que sous licence CC ouverte, fichier déposé et
  * fichier principal présent ; il est alors téléchargé, vérifié et découpé mot
@@ -23,18 +24,12 @@ import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync 
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { extractText } from "unpdf";
-import { readThemes } from "../../../veille/themes.ts";
 import { estPdf, normaliserTextePdf } from "../cepd/pdf.ts";
 import type { Unite } from "../parse.ts";
 import { chargerPdf } from "../cnil-doctrine/liste.ts";
 import type { FetchPdf, OptionsHttp } from "../cnil-doctrine/liste.ts";
 import { validerUnites } from "../doctrine-ue/parse.ts";
-import {
-  CHAMPS_HAL,
-  FILTRES_HAL,
-  interrogerHal,
-  termesDesThemes,
-} from "./client.ts";
+import { CHAMPS_HAL, FILTRES_HAL, interrogerHal } from "./client.ts";
 import type { DepotHal, FetchHal } from "./client.ts";
 import {
   auteursDuDepot,
@@ -53,6 +48,7 @@ import {
   unitesTexteIntegral,
 } from "./parse.ts";
 import type { DoublonHal } from "./parse.ts";
+import { lireTermes } from "./termes.ts";
 
 const ICI = dirname(fileURLToPath(import.meta.url));
 
@@ -158,7 +154,11 @@ export type ManifesteHal = {
       filtres: readonly string[];
       rows: number;
       tri: string;
+      /** Nombre de termes discriminants par matière, lus dans `termes.json`. */
+      termes_par_matiere: Record<string, number>;
     };
+    /** Règle de rattachement d'un dépôt à une matière. */
+    regle_rattachement: string;
     regle_texte: string;
     regle_doublons: string;
     limites: string[];
@@ -170,6 +170,8 @@ export type SyncHalOptions = {
   rootDir?: string;
   descripteurPath?: string;
   exclusionsPath?: string;
+  /** Termes discriminants du corpus ; par défaut `termes.json`, à côté de ce fichier. */
+  termesPath?: string;
   /** Jour de la passe et date d'extraction consignée ; par défaut le jour courant. */
   date?: string;
   dryRun?: boolean;
@@ -463,10 +465,9 @@ export async function syncHal(options: SyncHalOptions = {}): Promise<ResultatHal
     throw new Error(`Date attendue AAAA-MM-JJ ; reçue « ${date} »`);
   }
 
-  // Le catalogue des matières est celui du projet (`veille/themes.json`) : une
-  // racine de test qui n'en porte pas le lit là, pour que la fixture reste hors ligne.
-  const themes = readThemes(RACINE);
-  const termes = termesDesThemes(themes);
+  // Les termes du corpus vivent dans `termes.json`, à côté de ce fichier : une
+  // racine de test n'a donc rien à en porter pour rester hors ligne.
+  const matieres = lireTermes(options.termesPath ?? join(ICI, "termes.json"));
   const exclusions = lireExclusions(options.exclusionsPath ?? join(ICI, "hal-exclusions.json"));
   const exclusionsParId = new Map(exclusions.map((exclusion) => [exclusion.halId, exclusion]));
 
@@ -489,37 +490,51 @@ export async function syncHal(options: SyncHalOptions = {}): Promise<ResultatHal
   );
   const extraire = options.extraireTexte ?? extraireTextePdf;
 
-  // 1. Lecture paginée : le curseur s'arrête quand HAL rend le même.
+  // 1. Lecture paginée, une matière à la fois : les termes de toutes les
+  // matières dans une seule URL dépassent la longueur admise par HAL (HTTP 414).
+  // Chaque matière suit son curseur jusqu'à ce que HAL rende le même ; un dépôt
+  // qui relève de deux matières n'est gardé qu'une fois.
   const lus: DepotHal[] = [];
-  let cursorMark = "*";
+  const vus = new Set<string>();
   let requetes = 0;
-  let attendu: number | null = null;
-  for (;;) {
-    const reponse = await interrogerHal({
-      termes,
-      rows: descripteur.rows,
-      cursorMark,
-      ...(options.fetchHal === undefined ? {} : { fetchHal: options.fetchHal }),
-      ...(options.attendre === undefined ? {} : { attendre: options.attendre }),
-      ...(options.pauseEntreMs === undefined ? {} : { pauseEntreMs: options.pauseEntreMs }),
-    });
-    requetes += 1;
-    attendu ??= reponse.numFound;
-    lus.push(...reponse.docs);
-    if (reponse.nextCursorMark === cursorMark) break;
-    cursorMark = reponse.nextCursorMark;
-    if (requetes > 10_000) {
-      throw new Error("HAL : pagination sans fin (10 000 pages), passe interrompue");
+  for (const matiere of matieres) {
+    let cursorMark = "*";
+    let attendu: number | null = null;
+    let lusMatiere = 0;
+    for (;;) {
+      const reponse = await interrogerHal({
+        termes: matiere.termes,
+        rows: descripteur.rows,
+        cursorMark,
+        ...(options.fetchHal === undefined ? {} : { fetchHal: options.fetchHal }),
+        ...(options.attendre === undefined ? {} : { attendre: options.attendre }),
+        ...(options.pauseEntreMs === undefined ? {} : { pauseEntreMs: options.pauseEntreMs }),
+      });
+      requetes += 1;
+      attendu ??= reponse.numFound;
+      lusMatiere += reponse.docs.length;
+      for (const depot of reponse.docs) {
+        if (typeof depot.halId_s === "string" && depot.halId_s.trim() !== "") {
+          if (vus.has(depot.halId_s)) continue;
+          vus.add(depot.halId_s);
+        }
+        lus.push(depot);
+      }
+      if (reponse.nextCursorMark === cursorMark) break;
+      cursorMark = reponse.nextCursorMark;
+      if (requetes > 10_000) {
+        throw new Error("HAL : pagination sans fin (10 000 pages), passe interrompue");
+      }
     }
-  }
 
-  // Une pagination interrompue ou un champ renommé rendrait un corpus partiel en
-  // silence : le compte annoncé par HAL est la borne de la passe.
-  if (attendu !== null && lus.length !== attendu) {
-    throw new Error(
-      `HAL : ${lus.length} dépôt(s) lus pour ${attendu} annoncé(s) ; ` +
-        "la pagination est incomplète, rien n'est écrit",
-    );
+    // Une pagination interrompue ou un champ renommé rendrait un corpus partiel
+    // en silence : le compte annoncé par HAL est la borne de la matière.
+    if (attendu !== null && lusMatiere !== attendu) {
+      throw new Error(
+        `HAL (${matiere.id}) : ${lusMatiere} dépôt(s) lus pour ${attendu} annoncé(s) ; ` +
+          "la pagination est incomplète, rien n'est écrit",
+      );
+    }
   }
 
   // 2. Exclusions, rattachement aux matières et date : avant le dédoublonnage.
@@ -547,7 +562,7 @@ export async function syncHal(options: SyncHalOptions = {}): Promise<ResultatHal
       exclusionsAppliquees.push(exclusion);
       continue;
     }
-    const themesDu = themesDuDepot(depot, themes);
+    const themesDu = themesDuDepot(depot, matieres);
     if (themesDu.length === 0) {
       documentsEcartes.push({
         halId: depot.halId_s,
@@ -708,7 +723,15 @@ export async function syncHal(options: SyncHalOptions = {}): Promise<ResultatHal
         filtres: FILTRES_HAL,
         rows: descripteur.rows,
         tri: "docid asc",
+        termes_par_matiere: Object.fromEntries(
+          matieres.map((matiere) => [matiere.id, matiere.termes.length]),
+        ),
       },
+      regle_rattachement:
+        "les termes discriminants de `mcp/corpus/hal/termes.json` (instruments, expressions et " +
+        "notions propres au droit du numérique) sont cherchés dans le titre, les mots-clés et le " +
+        "résumé ; un dépôt se rattache à une matière quand un de ses termes est dans le titre ou " +
+        "les mots-clés, sinon quand son résumé en porte au moins deux distincts",
       regle_texte:
         "texte intégral seulement sous licence CC ouverte, fichier déposé et fichier principal ; " +
         "la page de garde que HAL ajoute à chaque PDF (identifiant, date de soumission, avertissement " +
@@ -730,8 +753,9 @@ export async function syncHal(options: SyncHalOptions = {}): Promise<ResultatHal
           "illisible peut donc garder quelques passages illisibles",
         "un dépôt dont la date de production est postérieure à la passe est conservé tel que HAL le " +
           "déclare, la requête ne portant pas de borne haute",
-        "le rattachement suit les termes du catalogue des matières appliqués au titre, aux mots-clés et " +
-          "au résumé : un ouvrage qui mentionne un terme en passant entre au corpus",
+        "le rattachement suit les termes discriminants de `termes.json` : un terme dans le titre ou " +
+          "les mots-clés suffit, un résumé seul doit en porter deux distincts ; un dépôt qui ne nomme " +
+          "aucun d'eux dans les métadonnées que HAL sert reste hors corpus",
       ],
       licence_note: descripteur.licence_note,
     },
@@ -776,6 +800,7 @@ async function main(argv: string[]): Promise<void> {
   const rootDir = valeurDe("--root", argv);
   const descripteur = valeurDe("--descripteur", argv);
   const exclusions = valeurDe("--exclusions", argv);
+  const termes = valeurDe("--termes", argv);
   const date = valeurDe("--date", argv);
 
   try {
@@ -783,6 +808,7 @@ async function main(argv: string[]): Promise<void> {
       ...(rootDir === undefined ? {} : { rootDir }),
       ...(descripteur === undefined ? {} : { descripteurPath: descripteur }),
       ...(exclusions === undefined ? {} : { exclusionsPath: exclusions }),
+      ...(termes === undefined ? {} : { termesPath: termes }),
       ...(date === undefined ? {} : { date }),
       dryRun,
       rafraichir,

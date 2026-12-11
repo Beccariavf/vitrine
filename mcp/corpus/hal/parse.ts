@@ -8,13 +8,13 @@
  * résumé produit par le serveur.
  */
 
-import type { Theme } from "../../../veille/themes.ts";
 import { matchesTerm } from "../../../veille/themes.ts";
 import { paragraphesDepuisTexte } from "../cepd/pdf.ts";
 import { decouperParagraphes } from "../cnil/parse.ts";
 import { decoderEntites } from "../parse.ts";
 import type { Unite } from "../parse.ts";
 import type { DepotHal, ValeurHal } from "./client.ts";
+import type { TermesMatiere } from "./termes.ts";
 
 /** Préfixe du chemin d'une unité HAL, commun aux notices et aux textes intégraux. */
 export const COLLECTION = "Doctrine HAL";
@@ -173,19 +173,34 @@ export function dateIsoHal(producedDate: ValeurHal): string | null {
 }
 
 /**
- * Matières auxquelles le dépôt se rattache, par les termes du catalogue
- * appliqués au titre, aux mots-clés et au résumé. Aucune matière : le dépôt est
- * hors matières et n'entre pas au corpus.
+ * Nombre de termes distincts qu'un résumé doit porter à lui seul pour rattacher
+ * un dépôt qui ne nomme aucun terme dans son titre ni ses mots-clés.
  */
-export function themesDuDepot(depot: DepotHal, themes: readonly Theme[]): string[] {
-  const texte = [
-    titreDuDepot(depot),
-    motsClesDuDepot(depot).join(" "),
-    resumeDuDepot(depot),
-  ].join(" ");
-  return themes
-    .filter((theme) => theme.terms.some((terme) => matchesTerm(texte, terme)))
-    .map((theme) => theme.id);
+export const TERMES_RESUME_MIN = 2;
+
+/**
+ * Matières auxquelles le dépôt se rattache, par les termes discriminants de
+ * `termes.json` (voir `termes.ts`). Un terme dans le titre ou les mots-clés
+ * suffit ; à défaut, le résumé doit porter au moins `TERMES_RESUME_MIN` termes
+ * distincts de la même matière. Un résumé qui ne fait que citer un terme en
+ * passant ne rattache donc plus le dépôt. Aucune matière : le dépôt est hors
+ * matières et n'entre pas au corpus.
+ */
+export function themesDuDepot(
+  depot: DepotHal,
+  matieres: readonly TermesMatiere[],
+): string[] {
+  const titreEtMotsCles = [titreDuDepot(depot), motsClesDuDepot(depot).join(" ")].join(" ");
+  const resume = resumeDuDepot(depot);
+  return matieres
+    .filter((matiere) => {
+      if (matiere.termes.some((terme) => matchesTerm(titreEtMotsCles, terme))) return true;
+      const dansResume = new Set(
+        matiere.termes.filter((terme) => matchesTerm(resume, terme)),
+      );
+      return dansResume.size >= TERMES_RESUME_MIN;
+    })
+    .map((matiere) => matiere.id);
 }
 
 /** Vrai si le dépôt est une version publiée : article ou chapitre avec revue, ouvrage ou ISBN. */
