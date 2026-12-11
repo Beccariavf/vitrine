@@ -644,6 +644,7 @@ describe("synchronisation HAL hors ligne", () => {
     assert.ok((article?.fragments ?? 0) >= 1);
 
     const notice = documentsManifeste(manifeste).find((document) => document.slug === "hal-03000002");
+    assert.equal(notice?.fragments, 0, "une notice est une unité, pas un fragment");
     assert.equal(notice?.licence, "CC0 1.0");
     assert.equal(
       notice?.licence_url,
@@ -863,6 +864,12 @@ describe("corpus HAL committé", () => {
     assert.equal(manifeste.unites, unites.length);
     const notices = unites.filter((unite) => unite.niveau === "notice").length;
     assert.equal(notices, manifeste.notices);
+    // `fragments` dit les fragments, par document comme au total.
+    const fragments = documentsManifeste(manifeste).reduce(
+      (somme, document) => somme + document.fragments,
+      0,
+    );
+    assert.equal(fragments, manifeste.fragments, `fragments par document : ${fragments}`);
     assert.ok(manifeste.textes_integrals >= 49, `textes : ${manifeste.textes_integrals}`);
     assert.equal(notices + manifeste.textes_integrals, manifeste.documents);
     assert.equal(

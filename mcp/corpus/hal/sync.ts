@@ -110,6 +110,7 @@ export type DocumentManifesteHal = {
   mention: string;
   type: TypeDocumentHal;
   date_acte: string;
+  /** Fragments du texte intégral ; 0 pour une notice, qui est une unité sans fragment. */
   fragments: number;
   doi?: string;
 };
@@ -601,8 +602,10 @@ export async function syncHal(options: SyncHalOptions = {}): Promise<ResultatHal
       unites.push(uniteNotice(depot));
       notices += 1;
       if (ecrire) {
+        // Une notice est une unité, pas un fragment : le total des fragments ne
+        // compte que les découpages de textes intégraux.
         documents.push(
-          entreeManifeste(depot, "notices", 1, themesDu, descripteur, date),
+          entreeManifeste(depot, "notices", 0, themesDu, descripteur, date),
         );
       }
       continue;
@@ -734,8 +737,10 @@ export async function syncHal(options: SyncHalOptions = {}): Promise<ResultatHal
       regle_rattachement:
         "les termes discriminants de `mcp/corpus/hal/termes.json` (instruments, expressions et " +
         "notions propres au droit du numérique) sont cherchés dans le titre, les mots-clés et le " +
-        "résumé ; un dépôt se rattache à une matière quand un de ses termes est dans le titre ou " +
-        "les mots-clés, sinon quand son résumé en porte au moins deux distincts",
+        "résumé, après retrait des URL et lecture séparée du titre et des mots-clés ; un dépôt se " +
+        "rattache à une matière quand un de ses termes est dans le titre ou les mots-clés, sinon " +
+        "quand son résumé en porte au moins deux distincts, un terme emboîté dans un autre ne " +
+        "comptant qu'une fois",
       regle_texte:
         "texte intégral seulement sous licence CC ouverte, fichier déposé et fichier principal ; " +
         "la page de garde que HAL ajoute à chaque PDF (identifiant, date de soumission, avertissement " +
