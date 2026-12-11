@@ -461,9 +461,11 @@ describe("lecture des dépôts HAL", () => {
     // la jonction des deux.
     const jonction: DepotHal = {
       halId_s: "hal-jonction",
-      title_s: "Le règlement général",
-      keyword_s: ["sur la protection des"],
+      title_s: "La protection des",
+      keyword_s: ["données"],
     };
+    // Concaténés, ces deux champs formeraient « protection des données » ; lus
+    // séparément, ils ne portent aucun terme.
     assert.deepEqual(themesDuDepot(jonction, matieres), []);
     assert.deepEqual(
       themesDuDepot({ halId_s: "hal-jonction-2", title_s: "Le règlement", keyword_s: ["RGPD"] }, matieres),
