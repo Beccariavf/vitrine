@@ -10,6 +10,9 @@ export const SOURCE_ID = "arcom";
 /** Flux des communiqués de presse de l'Arcom. */
 export const FEED_URL = "https://www.arcom.fr/rss/presse";
 
+/** Hôte canonique des entrées, lu par le test du contrat des entrées. */
+export const HOTE_ENTREES = "www.arcom.fr";
+
 const parser = new XMLParser({
   ignoreAttributes: false,
   trimValues: true,
@@ -29,7 +32,7 @@ function textOf(value: unknown): string | null {
   return null;
 }
 
-const TRUSTED_HOSTS = new Set(["www.arcom.fr", "arcom.fr"]);
+const TRUSTED_HOSTS = new Set([HOTE_ENTREES, HOTE_ENTREES.replace(/^www\./, "")]);
 
 function assertTrustedLink(link: string, index: number): void {
   let parsed: URL;

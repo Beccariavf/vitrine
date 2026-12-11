@@ -10,6 +10,9 @@ export const SOURCE_ID = "commission-dma";
 /** Flux des actualités du règlement sur les marchés numériques. */
 export const FEED_URL = "https://digital-markets-act.ec.europa.eu/node/2/rss_en?prefLang=fr";
 
+/** Hôte canonique des entrées, lu par le test du contrat des entrées. */
+export const HOTE_ENTREES = "digital-markets-act.ec.europa.eu";
+
 const parser = new XMLParser({
   ignoreAttributes: false,
   trimValues: true,
@@ -29,7 +32,7 @@ function textOf(value: unknown): string | null {
   return null;
 }
 
-const TRUSTED_HOSTS = new Set(["digital-markets-act.ec.europa.eu"]);
+const TRUSTED_HOSTS = new Set([HOTE_ENTREES]);
 
 function assertTrustedLink(link: string, index: number): void {
   let parsed: URL;

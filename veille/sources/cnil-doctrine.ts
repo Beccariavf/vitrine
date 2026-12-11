@@ -37,6 +37,9 @@ import type { Entry } from "../types.ts";
 /** Identifiant stable de la source, écrit dans chaque entrée. */
 export const SOURCE_ID = "cnil_doctrine";
 
+/** Hôte canonique des entrées, lu par le test du contrat des entrées. */
+export const HOTE_ENTREES = "www.cnil.fr";
+
 /** Matière unique : la doctrine CNIL porte sur les données personnelles. */
 export const THEME = "donnees-personnelles";
 

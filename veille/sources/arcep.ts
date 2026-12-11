@@ -11,6 +11,9 @@ export const SOURCE_ID = "arcep";
 export const FEED_URL =
   "https://www.arcep.fr/actualites/suivre-actualite-regulation-arcep/avis-et-decisions/rss.xml";
 
+/** Hôte canonique des entrées, lu par le test du contrat des entrées. */
+export const HOTE_ENTREES = "www.arcep.fr";
+
 const parser = new XMLParser({
   ignoreAttributes: false,
   trimValues: true,
@@ -30,7 +33,7 @@ function textOf(value: unknown): string | null {
   return null;
 }
 
-const TRUSTED_HOSTS = new Set(["www.arcep.fr", "arcep.fr"]);
+const TRUSTED_HOSTS = new Set([HOTE_ENTREES, HOTE_ENTREES.replace(/^www\./, "")]);
 
 function assertTrustedLink(link: string, index: number): void {
   let parsed: URL;

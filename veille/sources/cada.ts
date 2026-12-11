@@ -27,6 +27,9 @@ import type { RessourceCada } from "../../mcp/corpus/cada/source.ts";
 /** Identifiant de la source de veille. */
 export const SOURCE_ID = "cada";
 
+/** Hôte canonique des entrées : page du jeu de données, pas la ressource datée. */
+export const HOTE_ENTREES = "www.data.gouv.fr";
+
 /** Matière du pilier données non personnelles. */
 export const THEME = "donnees-non-personnelles";
 

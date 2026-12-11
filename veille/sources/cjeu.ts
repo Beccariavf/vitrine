@@ -10,6 +10,9 @@ export const SOURCE_ID = "cjeu";
 /** Flux public de jurisprudence CJUE : pas de compte, pas de PISTE. */
 export const FEED_URL = "https://eur-lex.europa.eu/FR/display-feed.rss?rssId=163";
 
+/** Hôte canonique des entrées, lu par le test du contrat des entrées. */
+export const HOTE_ENTREES = "eur-lex.europa.eu";
+
 const parser = new XMLParser({
   ignoreAttributes: false,
   trimValues: true,
@@ -180,7 +183,7 @@ export function parseFeed(xml: string): Entry[] {
     const official = decodeHtmlEntities(rawTitle.slice(celexMatch[0].length)).trim();
 
     const base = celex.replace(/_(SUM|RES|INF)$/, "");
-    const url = `https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:${base}`;
+    const url = `https://${HOTE_ENTREES}/legal-content/FR/TXT/?uri=CELEX:${base}`;
     const { title, summary } = parseCaseTitle(official);
     const publishedAt = parseDecisionDate(official) ?? parsePublicationDate(textOf(item["pubDate"]));
 
