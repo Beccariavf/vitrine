@@ -481,12 +481,12 @@ describe("la détection des versions des textes français", () => {
         config: CONFIG,
         fetchImpl: fetchDesReponses(appels),
       });
-      // Un jeton, la loi 78-17, puis un appel par entrée et par numéro de liste.
-      assert.equal(appels.length, 62);
-      assert.equal(resultat.appels, 62);
-      // 1 jeton + 52 appels + 5 de marge.
-      assert.equal(maxCallsPasse(), 67);
-      assert.equal(textesSuivis().length, 50);
+      // Un jeton, la loi 78-17, puis un appel par entrée, par section et par numéro de liste.
+      assert.equal(appels.length, 65);
+      assert.equal(resultat.appels, 65);
+      // 1 jeton + 64 appels + 5 de marge.
+      assert.equal(maxCallsPasse(), 70);
+      assert.equal(textesSuivis().length, 51);
       assert.deepEqual(resultat.echecs, []);
     } finally {
       resetUsage();
@@ -515,9 +515,10 @@ describe("la détection des versions des textes français", () => {
       const resultat = await passeTextesFr({ rootDir: root, date: DATE, config: CONFIG, fetchImpl });
       assert.equal(resultat.entrees.length, 0);
       // Chaque entrée qui lit une section de code échoue, sans empêcher les autres.
-      assert.equal(resultat.echecs.length, 31);
+      assert.equal(resultat.echecs.length, 32);
       assert.match(resultat.echecs[0] ?? "", /Code pénal : Légifrance code: HTTP 500/);
-      assert.equal(resultat.appels, 62);
+      // Le CPP s'arrête à sa première section en échec : deux appels de moins.
+      assert.equal(resultat.appels, 63);
     } finally {
       resetUsage();
       rmSync(root, { recursive: true, force: true });
@@ -557,7 +558,7 @@ describe("la détection des versions des textes français", () => {
     try {
       const resultat = await passeTextesFr({ rootDir: root, date: DATE, reponses: REPONSES_INCHANGEES, config: null });
       assert.equal(resultat.entrees.length, 0);
-      assert.equal(resultat.echecs.length, 50);
+      assert.equal(resultat.echecs.length, 51);
       assert.match(resultat.echecs[0] ?? "", /corpus LEGITEXT000006068624 absent/);
     } finally {
       rmSync(root, { recursive: true, force: true });
@@ -568,7 +569,7 @@ describe("la détection des versions des textes français", () => {
     assert.equal(dateDeVersionIdentifiant("LEGITEXT000038567662_07-09-2025"), "2025-09-07");
     assert.equal(dateDeVersionIdentifiant("LEGIARTI000042155961"), null);
     assert.equal(dateDeVersionIdentifiant("LEGITEXT000038567662_31-02-2025"), null);
-    assert.equal(textesSuivis().length, 50);
+    assert.equal(textesSuivis().length, 51);
   });
 
   it("retient la version la plus récente sans dépasser la passe, quel que soit l'ordre", () => {

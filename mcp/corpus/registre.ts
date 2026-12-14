@@ -422,7 +422,8 @@ const DEFINITIONS = [
       "LEGITEXT000006073984 L113-2 et L133-1 ; CGCT LEGITEXT000006070633 L2223-42 ; Code de la " +
       "sécurité intérieure LEGITEXT000025503132 titre V du livre II " +
       "(vidéoprotection) ; Code monétaire et financier LEGITEXT000006072026 L561-45 ; CRPA " +
-      "LEGITEXT000031366350 L311-3-1 ; Code civil LEGITEXT000006070721 article 9)",
+      "LEGITEXT000031366350 L311-3-1 ; Code civil LEGITEXT000006070721 article 9 ; Code de procédure " +
+      "pénale LEGITEXT000006071154 articles 60-1, 60-1-2, 60-2, 77-1-1, 77-1-2, 99-3 et 99-4)",
     descriptionProvenance:
       "textes français d'application `textes_fr` (accès aux documents administratifs, réutilisation, " +
       "archives, secret statistique et des affaires, bases de données)",
@@ -450,6 +451,7 @@ const DEFINITIONS = [
       "LEGITEXT000006068104",
       "LEGITEXT000006068321",
       "LEGITEXT000049565770",
+      "LEGITEXT000006071154",
     ],
   },
   {

@@ -3,8 +3,8 @@
   "nom": "Textes français d'application",
   "licence": "Licence Ouverte 2.0 (Etalab)",
   "date_consultation": "2026-11-25",
-  "documents": 18,
-  "unites": 1003,
+  "documents": 19,
+  "unites": 1010,
   "textes": [
     {
       "cle": "decret-2019-536",
@@ -20,7 +20,7 @@
       "articles_abroges_ecartes": 1,
       "versions_remplacees": [],
       "snapshot": "2026-11-25/decret-2019-536.json",
-      "snapshot_sha256": "ac83fa64fd0cd03b77cc863b0ba5a968e768374fde4717f95c8d586c498279d3"
+      "snapshot_sha256": "6f5eaa31c678fa26c7cb51a618ab312a79a112ea94e6e11cb29d76a2e047eb42"
     },
     {
       "cle": "code-penal-226-16",
@@ -71,7 +71,7 @@
       "articles_abroges_ecartes": 0,
       "versions_remplacees": [],
       "snapshot": "2026-11-25/cpce-l34-5.json",
-      "snapshot_sha256": "4f4225a3977cc09152f95b06fd4c2582423dab79eeba58a18bf56b461bf38908"
+      "snapshot_sha256": "f995464fb839b2bf74a39f0cccd785d1b588550677d6c5aef5fbb5ca83ff899b"
     },
     {
       "cle": "code-travail",
@@ -99,7 +99,7 @@
         }
       ],
       "snapshot": "2026-11-25/code-travail.json",
-      "snapshot_sha256": "6ed5d4c5db14802da1cdd0152995e396bf8825d851fa6a2c617270c75a3e4f01"
+      "snapshot_sha256": "be7289f413830e39a9e1a96cf81428467f210d372f1e246de260a5167b05bf9d"
     },
     {
       "cle": "csp-l1110",
@@ -140,7 +140,7 @@
       "articles_abroges_ecartes": 2,
       "versions_remplacees": [],
       "snapshot": "2026-11-25/csp-l1110.json",
-      "snapshot_sha256": "a4b9f73965e80e2c2a026d2923cb0635b8b46fee4862c49fd67cea802bf86a48"
+      "snapshot_sha256": "a30c72d136b583115edecdf4b901ac5036de8dcce8806cf4dc786ec24592982f"
     },
     {
       "cle": "csp-l1111-principes",
@@ -179,7 +179,7 @@
       "articles_abroges_ecartes": 0,
       "versions_remplacees": [],
       "snapshot": "2026-11-25/csp-l1111-principes.json",
-      "snapshot_sha256": "cba16f4be5de64a817b89e8066f868817d57d1f1cd6101129c210befe53e9d88"
+      "snapshot_sha256": "55606c078f96f8605cc9d8080ff4d267a1b40e7dfe7f8ba19efd8a46a7a79e50"
     },
     {
       "cle": "csp-l1111-volonte",
@@ -198,7 +198,7 @@
       "articles_abroges_ecartes": 2,
       "versions_remplacees": [],
       "snapshot": "2026-11-25/csp-l1111-volonte.json",
-      "snapshot_sha256": "78ae99332b5effc584ac3a6bc6402558bf8b8c8d1e36863eaab26546bb057fdb"
+      "snapshot_sha256": "2c9aa34ddba29326ced4958fc9cf641f8f67c40d3ada8dfc38b6d0dd6f33920e"
     },
     {
       "cle": "csp-l1111-aide-mourir",
@@ -228,7 +228,7 @@
       "articles_abroges_ecartes": 0,
       "versions_remplacees": [],
       "snapshot": "2026-11-25/csp-l1111-aide-mourir.json",
-      "snapshot_sha256": "743bb4ed23166d416bb22d52e75cf0f135be26782dbe4a10d25e5e3b681093fe"
+      "snapshot_sha256": "aa6085ca8d40bc88d5971e691b38a5e9ba88c692c4aa96dc9432356534323c84"
     },
     {
       "cle": "csp-l1111-ens",
@@ -258,7 +258,7 @@
       "articles_abroges_ecartes": 0,
       "versions_remplacees": [],
       "snapshot": "2026-11-25/csp-l1111-ens.json",
-      "snapshot_sha256": "7171dbec3f13d3563072f0e83df528501b88b19f3f72990e322a6f25d4432caf"
+      "snapshot_sha256": "3d265bd5284e0ee3213c49c78d8098b730e3cb8391c230784b34035471fcb2bf"
     },
     {
       "cle": "csp-l1111-force-probante",
@@ -282,7 +282,7 @@
       "articles_abroges_ecartes": 0,
       "versions_remplacees": [],
       "snapshot": "2026-11-25/csp-l1111-force-probante.json",
-      "snapshot_sha256": "7d2a749323d3715fea0a253ad00a920a1492a65cc0ca2799fe3e471472c06189"
+      "snapshot_sha256": "8987893390678d4b5c0b8b0f19690821a201ba8447caf525ad2db7b8704c266b"
     },
     {
       "cle": "csp-l1121",
@@ -320,7 +320,7 @@
       "articles_abroges_ecartes": 2,
       "versions_remplacees": [],
       "snapshot": "2026-11-25/csp-l1121.json",
-      "snapshot_sha256": "925dfc65d06f3a4384b5dd9e3e4d914d95831d6bfe6c0aa9c975645ffb7623af"
+      "snapshot_sha256": "78fec5ee123de1d73284dac1cb22428fe9689df6b2667560b4aee609c1660de0"
     },
     {
       "cle": "csp-l1122",
@@ -343,7 +343,7 @@
       "articles_abroges_ecartes": 0,
       "versions_remplacees": [],
       "snapshot": "2026-11-25/csp-l1122.json",
-      "snapshot_sha256": "bcfc0c6a11258429142abb61eb3f31f1188664772f1ba7b1329f867628f62b34"
+      "snapshot_sha256": "fe95d8e15e17d7254a408265339e319d3febeb9222c723dbb675c7ce1ce1f40f"
     },
     {
       "cle": "csp-l1123",
@@ -376,7 +376,7 @@
       "articles_abroges_ecartes": 1,
       "versions_remplacees": [],
       "snapshot": "2026-11-25/csp-l1123.json",
-      "snapshot_sha256": "83c3db9f1a1cccf12d5a412a68943bc1e7c7e4e366194942e12e621a01282034"
+      "snapshot_sha256": "515a0750da9f4d10808da31d088e18f5f35428fa84da1ea834b5d4edd73a7996"
     },
     {
       "cle": "csp-l1123-bis",
@@ -399,7 +399,7 @@
       "articles_abroges_ecartes": 0,
       "versions_remplacees": [],
       "snapshot": "2026-11-25/csp-l1123-bis.json",
-      "snapshot_sha256": "6eaa3807fa44f8e76e2f18a4971a9280bd5b5cc9a0d2edd56d70e105dfe529e5"
+      "snapshot_sha256": "3ffd3c3e0aa239998402622d57023328c39fb35e51d12318339fb2672da28d05"
     },
     {
       "cle": "csp-l1124",
@@ -417,7 +417,7 @@
       "articles_abroges_ecartes": 0,
       "versions_remplacees": [],
       "snapshot": "2026-11-25/csp-l1124.json",
-      "snapshot_sha256": "a4fb2ce1bb209cfeadd5f1bb580cced521da4a3986f946a10c12516c201df87f"
+      "snapshot_sha256": "b919b2a2cbc5378b8eafe1e2f25c4dbf60bc406ac2e6aecc9e16d6df3f6e9553"
     },
     {
       "cle": "csp-l1125",
@@ -466,7 +466,7 @@
       "articles_abroges_ecartes": 0,
       "versions_remplacees": [],
       "snapshot": "2026-11-25/csp-l1125.json",
-      "snapshot_sha256": "a34fcac492165ed3b035a34b18c23eb8c94d6d7c6057745a6c55fe9d9877d04a"
+      "snapshot_sha256": "c1d093b8e7dae339db28c5f638d5bf02d8e5764e6f77c168622425fef852a252"
     },
     {
       "cle": "csp-l1126",
@@ -513,7 +513,7 @@
       "articles_abroges_ecartes": 0,
       "versions_remplacees": [],
       "snapshot": "2026-11-25/csp-l1126.json",
-      "snapshot_sha256": "8364370de928476af9c4b13605183d511264ce4daf2377b5f51bb15668e8d7ee"
+      "snapshot_sha256": "395a0059fe60bb86c4b8d905aec29af2a6691b62f78ed24a1f102e3af620bb07"
     },
     {
       "cle": "csp-l1131",
@@ -566,7 +566,7 @@
       "articles_abroges_ecartes": 2,
       "versions_remplacees": [],
       "snapshot": "2026-11-25/csp-l1131.json",
-      "snapshot_sha256": "37350c81fe96ff3ff0b491d4292fd80dded2a72e7f8780acb7226686fad84d24"
+      "snapshot_sha256": "ab1c66971bd11389a50bdbbc4fdbff9f905e07d0a7b40cd4ba0def9208fa4825"
     },
     {
       "cle": "csp-l1141",
@@ -590,7 +590,7 @@
       "articles_abroges_ecartes": 0,
       "versions_remplacees": [],
       "snapshot": "2026-11-25/csp-l1141.json",
-      "snapshot_sha256": "c6add7ee0d8a38a87916bdd43992988e61641510e05c9b290fb698502d5feccd"
+      "snapshot_sha256": "8875d1812ebd32fbd903ae88044cbaa6ce66601e6cc42d3518490f562257ccd8"
     },
     {
       "cle": "csp-l1460",
@@ -608,7 +608,7 @@
       "articles_abroges_ecartes": 0,
       "versions_remplacees": [],
       "snapshot": "2026-11-25/csp-l1460.json",
-      "snapshot_sha256": "e81ae34df6d008159f98e6bf62ed821dba9e592943d3c4f32606c9c5e26e785e"
+      "snapshot_sha256": "7adea55b9a2603e0b66db3ea69c012849490de7698309f24e93eac63fcc0026e"
     },
     {
       "cle": "csp-l1461",
@@ -632,7 +632,7 @@
       "articles_abroges_ecartes": 0,
       "versions_remplacees": [],
       "snapshot": "2026-11-25/csp-l1461.json",
-      "snapshot_sha256": "42c019b6515b91126d9d51b95a79e4a751425dd32cc52d4b5a5784b0dd2f135b"
+      "snapshot_sha256": "7bdb02a1be844d07f709640dbb2f5d00d4b63c9440856e2ed8e5701859a7c4b3"
     },
     {
       "cle": "csp-l1470",
@@ -656,7 +656,7 @@
       "articles_abroges_ecartes": 0,
       "versions_remplacees": [],
       "snapshot": "2026-11-25/csp-l1470.json",
-      "snapshot_sha256": "a5a4c505efc4f4f8a38460332f5119e7fa5fce3166758a24f1e642786124e9ec"
+      "snapshot_sha256": "716a5a276d5678d941a5d8827814438e570fb4f12b5245c49bf605b727597f42"
     },
     {
       "cle": "csp-l6316",
@@ -675,7 +675,7 @@
       "articles_abroges_ecartes": 0,
       "versions_remplacees": [],
       "snapshot": "2026-11-25/csp-l6316.json",
-      "snapshot_sha256": "15eb3c6dfec637334c65c921edecf0d445e6946c859f8832b2d73ebb359cb404"
+      "snapshot_sha256": "ceb9cf25e948884727d16669ae7bffacac29306cb5f6c907beea6a13b490bc4d"
     },
     {
       "cle": "csp-articles-isoles",
@@ -695,7 +695,7 @@
       "articles_abroges_ecartes": 0,
       "versions_remplacees": [],
       "snapshot": "2026-11-25/csp-articles-isoles.json",
-      "snapshot_sha256": "a4118862f30bbeb1c6a6587000d2baea2f413afadea5b73fe76ee667bd21cf84"
+      "snapshot_sha256": "d793413718ebd652590eff826008a7f0adccd3d27137dc7c0177ebb8b9587d82"
     },
     {
       "cle": "csp-r1110",
@@ -734,7 +734,7 @@
       "articles_abroges_ecartes": 0,
       "versions_remplacees": [],
       "snapshot": "2026-11-25/csp-r1110.json",
-      "snapshot_sha256": "77d06bbeea0579a97b18815f1d146379b1d58409157815db83a548e16c00c08f"
+      "snapshot_sha256": "4c29b3dca736ddf5b1197d99195c7431a911551d29afe49f6c8c076884880c77"
     },
     {
       "cle": "csp-r1111",
@@ -828,7 +828,7 @@
       "articles_abroges_ecartes": 16,
       "versions_remplacees": [],
       "snapshot": "2026-11-25/csp-r1111.json",
-      "snapshot_sha256": "4dc9335e236edcb6691ac5f24e8bc25157d196ec20bd592374df10432e9f1ece"
+      "snapshot_sha256": "9b8244fc36e5e231405a195b8cf64c5cb41b6a85ecf631a4d790149f104199ab"
     },
     {
       "cle": "csp-r1461",
@@ -862,7 +862,7 @@
       "articles_abroges_ecartes": 2,
       "versions_remplacees": [],
       "snapshot": "2026-11-25/csp-r1461.json",
-      "snapshot_sha256": "030fe579dcdcbbab95f1d5440cc001c3cdb920b609882e8303ce0d1e6cde276f"
+      "snapshot_sha256": "f3bc548675d4368e1534aa999234afeca0b16d55b534d09985ca0a182ea69052"
     },
     {
       "cle": "csp-r1470",
@@ -895,7 +895,7 @@
       "articles_abroges_ecartes": 0,
       "versions_remplacees": [],
       "snapshot": "2026-11-25/csp-r1470.json",
-      "snapshot_sha256": "2fa449af2ba9a66cfad0b11330237a34833f04dcfc49376aa407590f9e27f2a7"
+      "snapshot_sha256": "37e66a8716472d962914f246e94e17767997629e0eda8dfc327cd846b180d334"
     },
     {
       "cle": "csp-r6316",
@@ -918,7 +918,7 @@
       "articles_abroges_ecartes": 4,
       "versions_remplacees": [],
       "snapshot": "2026-11-25/csp-r6316.json",
-      "snapshot_sha256": "f0bd40a3fce9d37d168baea85ceed79ee290c9521010c95299a1234fe2746ae1"
+      "snapshot_sha256": "210db2e6f0e4041d0490e661ac660243d8a982168bcf8d7ea6339ed2b281a106"
     },
     {
       "cle": "code-securite-sociale",
@@ -938,7 +938,7 @@
       "articles_abroges_ecartes": 0,
       "versions_remplacees": [],
       "snapshot": "2026-11-25/code-securite-sociale.json",
-      "snapshot_sha256": "38cdd9c7a190061887f2d79c26539d84f3935b4e1fa7ec9195218e41908b0731"
+      "snapshot_sha256": "1c7365079e42cfa4c43bb944fd8b24b521ce7da77da665cd6402f3573c0cba3a"
     },
     {
       "cle": "code-assurances",
@@ -957,7 +957,7 @@
       "articles_abroges_ecartes": 0,
       "versions_remplacees": [],
       "snapshot": "2026-11-25/code-assurances.json",
-      "snapshot_sha256": "a82e307e49cda2bffec460dad1c83897ddb0a7cc5173708427b328115ed0e182"
+      "snapshot_sha256": "ca5546d57eb6f4a596ba704bd51bf6b558f4d3f0db2af83ec1012427248b3529"
     },
     {
       "cle": "cgct",
@@ -975,7 +975,7 @@
       "articles_abroges_ecartes": 0,
       "versions_remplacees": [],
       "snapshot": "2026-11-25/cgct.json",
-      "snapshot_sha256": "c5e5a463fb5250b7895db0b60ab45002f089ae909a8bce04c95d00e1d92b36c7"
+      "snapshot_sha256": "3a501f6610116e367e859cf889f153dee6487d88c23e49ee597bb648a19c5c06"
     },
     {
       "cle": "csi-videoprotection",
@@ -1010,7 +1010,7 @@
       "articles_abroges_ecartes": 4,
       "versions_remplacees": [],
       "snapshot": "2026-11-25/csi-videoprotection.json",
-      "snapshot_sha256": "5d0f0ac217ff80746424b17b82413f50e5e762f132a428eafe42ffb22203c8ae"
+      "snapshot_sha256": "0d4835e313babc59c3317928aaae97c63e39e57ca2ed5d69da79591683edf0fa"
     },
     {
       "cle": "cmf-l561-45",
@@ -1046,7 +1046,7 @@
       "articles_abroges_ecartes": 0,
       "versions_remplacees": [],
       "snapshot": "2026-11-25/crpa-l311-3-1.json",
-      "snapshot_sha256": "8f2d39fbbabde2f437cfb8a846cd4fc27b06e17c4da499e345f7f744ac3c1a9f"
+      "snapshot_sha256": "8ec75a9288cb15632bfcc405040904fd1da7042cd4c3ee6a249e8734517265f8"
     },
     {
       "cle": "code-civil-9",
@@ -1090,7 +1090,7 @@
         }
       ],
       "snapshot": "2026-11-25/code-penal-226.json",
-      "snapshot_sha256": "96b9582389bfd80b78eba2d9d4cbb59ccdf3631bfea2b6a868ab1d792a5776e6"
+      "snapshot_sha256": "03efd1d6f9c43d9461d27eb0e19cd105d19366e82d4dba4403357062bf7e8357"
     },
     {
       "cle": "code-penal-323",
@@ -1137,7 +1137,7 @@
       "articles_abroges_ecartes": 0,
       "versions_remplacees": [],
       "snapshot": "2026-11-25/cpce-l32-3.json",
-      "snapshot_sha256": "addf4a93a9202a57be97299cb81f6729dd45aa233dc77721b8c52e971cbf455d"
+      "snapshot_sha256": "be6c8934689e8e2b732b7674d547b2452f8c3cb8d39eb450986b52f023c6ba5c"
     },
     {
       "cle": "cpce-l34-1",
@@ -1155,7 +1155,7 @@
       "articles_abroges_ecartes": 0,
       "versions_remplacees": [],
       "snapshot": "2026-11-25/cpce-l34-1.json",
-      "snapshot_sha256": "f76b8e9069ee78765238b985acdf3744e33f866e0534c951178ea0d720f47697"
+      "snapshot_sha256": "71c9d4f415b9b97230f3410138b82f9a23ab6be37bcecb0ee0de06b022e7a396"
     },
     {
       "cle": "crpa-livre-3",
@@ -1418,7 +1418,7 @@
       "articles_abroges_ecartes": 9,
       "versions_remplacees": [],
       "snapshot": "2026-11-25/code-patrimoine-livre-2.json",
-      "snapshot_sha256": "8de6cb3a0427fbe9362f8c222c488ae8ae6e22a18d3f5a3a1b75e853a71d5c8d"
+      "snapshot_sha256": "58d462fcaf507a176f26cc9767f1038f8ba761b6f20d502c13a2f72afcae3462"
     },
     {
       "cle": "code-patrimoine-reglementaire-titre-1",
@@ -1544,7 +1544,7 @@
       "articles_abroges_ecartes": 12,
       "versions_remplacees": [],
       "snapshot": "2026-11-25/code-patrimoine-reglementaire-titre-1.json",
-      "snapshot_sha256": "95ca3ab9a7dc8ca86feeeb9f53c92c20095ed05909b0cbd96eb0c33302333415"
+      "snapshot_sha256": "1991372384c65babb4cab5ca3110cd3dbcf5902004abc64e3958d1e9cf6082b5"
     },
     {
       "cle": "loi-51-711",
@@ -1613,7 +1613,7 @@
       "articles_abroges_ecartes": 0,
       "versions_remplacees": [],
       "snapshot": "2026-11-25/code-commerce-secret-affaires.json",
-      "snapshot_sha256": "800716ae76f8268f18e6511dbef1804de0bbb75714ee77f4089e0cd1ea441dfe"
+      "snapshot_sha256": "69e60cee0a684c98cdc808bb52334a8254d3e3997b7126979b4779814b277e93"
     },
     {
       "cle": "cpi-bases-donnees",
@@ -1648,7 +1648,7 @@
       "articles_abroges_ecartes": 1,
       "versions_remplacees": [],
       "snapshot": "2026-11-25/cpi-bases-donnees.json",
-      "snapshot_sha256": "90bdbcb2fdef916b030a2ba1ec7cba11ea6a49f00066503351ef61bb1f9dcf62"
+      "snapshot_sha256": "0f3cdfc004ae105b71c9eef3f23d0ccfbbee854481fe1a600ab5e08b2cfb78bd"
     },
     {
       "cle": "cpi-l122-5-3",
@@ -1666,13 +1666,37 @@
       "articles_abroges_ecartes": 0,
       "versions_remplacees": [],
       "snapshot": "2026-11-25/cpi-l122-5-3.json",
-      "snapshot_sha256": "c983d39b37da759277cee4ff26a08eee35e7346fc352da7ba3c84f81572f826c"
+      "snapshot_sha256": "3bde0e81f2b16bddb573f8d741c3f0fe272770f879823e4fdcd32172cf8f2c65"
+    },
+    {
+      "cle": "cpp-requisitions",
+      "text_id": "LEGITEXT000006071154",
+      "nom": "Code de procédure pénale",
+      "titre": "Code de procédure pénale, articles 60-1, 60-1-2, 60-2, 77-1-1, 77-1-2, 99-3 et 99-4 (réquisitions de données)",
+      "url": "https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006071154",
+      "version": "LEGIARTI000047052970+LEGIARTI000045289397+LEGIARTI000045292575+LEGIARTI000047052915+LEGIARTI000045292564+LEGIARTI000045292559+LEGIARTI000047053178",
+      "date_debut_version": null,
+      "perimetre": "articles 60-1, 60-1-2, 60-2, 77-1-1, 77-1-2, 99-3 et 99-4",
+      "articles_couverts": [
+        "60-1",
+        "60-1-2",
+        "60-2",
+        "77-1-1",
+        "77-1-2",
+        "99-3",
+        "99-4"
+      ],
+      "articles_en_vigueur": 7,
+      "articles_abroges_ecartes": 0,
+      "versions_remplacees": [],
+      "snapshot": "2026-11-25/cpp-requisitions.json",
+      "snapshot_sha256": "14fefa4fd082e406038209fb61af65ce282c178b8af4a50bb1d8b30d1b6e39ef"
     }
   ],
   "couverture": {
     "source": "PISTE — Légifrance /consult/legiPart (texte entier), /consult/code (section de code), /consult/getArticleWithIdAndNum (article ou liste de numéros)",
     "date": "2026-11-25",
-    "articles_en_vigueur": 1003,
+    "articles_en_vigueur": 1010,
     "articles_abroges_ecartes": 63,
     "perimetre": [
       "Décret 2019-536 : texte entier",
@@ -1723,7 +1747,8 @@
       "Loi 68-678 : texte entier",
       "Code de commerce : articles L151-1 à L154-1 (secret des affaires)",
       "CPI : articles L341-1 à L343-7 (producteurs de bases de données)",
-      "CPI : article L122-5-3"
+      "CPI : article L122-5-3",
+      "Code de procédure pénale : articles 60-1, 60-1-2, 60-2, 77-1-1, 77-1-2, 99-3 et 99-4"
     ]
   }
 }
