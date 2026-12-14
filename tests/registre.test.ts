@@ -76,7 +76,7 @@ describe("registre des corpus", () => {
   it("garde la phrase de périmètre des refus", () => {
     assert.equal(
       PERIMETRE,
-      "RGPD, AI Act, ePrivacy, directive 2016/680, règlement 2018/1725, règlement procédural RGPD, " +
+      "RGPD, AI Act, ePrivacy, directive 2016/680 et paquet e-evidence, règlement 2018/1725, règlement procédural RGPD, " +
         "clauses contractuelles types, décisions d'adéquation, textes UE de l'économie des données, " +
         "espace européen des données de santé (EHDS), textes UE de frontière, LIL, " +
         "textes français d'application, textes en préparation et affaires pendantes, CNIL, CADA, " +

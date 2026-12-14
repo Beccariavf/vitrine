@@ -487,6 +487,22 @@ const ALIAS_ACTES_UE: ReadonlyArray<{ document: string; texte: readonly RegExp[]
     compact: [/32016l0680/],
   },
   {
+    document: "32023R1543",
+    texte: [
+      /\breglement e ?evidence\b/,
+      /\breglement (?:ue )?(?:n )?2023 1543\b/,
+    ],
+    compact: [/32023r1543/],
+  },
+  {
+    document: "32023L1544",
+    texte: [
+      /\bdirective e ?evidence\b/,
+      /\bdirective (?:ue )?(?:n )?2023 1544\b/,
+    ],
+    compact: [/32023l1544/],
+  },
+  {
     document: "32018R1725",
     texte: [/\beudpr\b/, /\breglement (?:ue )?(?:n )?2018 1725\b/],
     compact: [/32018r1725/],
@@ -798,6 +814,8 @@ const NOMS_DOCUMENTS: Record<string, string> = {
   LEGITEXT000006068624: "LIL",
   "32002L0058": "ePrivacy",
   "32016L0680": "directive police-justice",
+  "32023R1543": "règlement e-evidence",
+  "32023L1544": "directive e-evidence (représentants légaux)",
   "32018R1725": "règlement 2018/1725",
   "32025R2518": "règlement procédural RGPD",
   "32021D0914": "clauses contractuelles types (transfert)",
