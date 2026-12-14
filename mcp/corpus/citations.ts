@@ -481,6 +481,14 @@ const INSTRUMENTS: readonly Instrument[] = [
     alias: ["code pénal"],
   },
   {
+    libelle: "code de procédure pénale",
+    identifiant: "LEGITEXT000006071154",
+    nature: "code",
+    url: "https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006071154",
+    alias: ["code de procédure pénale", "CPP"],
+    sigle: ["CPP"],
+  },
+  {
     libelle: "code du travail",
     identifiant: "LEGITEXT000006072050",
     nature: "code",

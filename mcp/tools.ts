@@ -802,6 +802,10 @@ const ALIAS_CODES_FRANCAIS: ReadonlyArray<{ document: string; texte: readonly Re
     document: "LEGITEXT000049565770",
     texte: [/\bloi (?:n )?2024 449\b/, /\bloi sren\b/, /\bsren\b/],
   },
+  {
+    document: "LEGITEXT000006071154",
+    texte: [/\bcode de procedure penale\b/, /\bcpp\b/],
+  },
 ];
 /** Fin du titre du décret 2019-536 : la loi 78-17 qu'il applique n'est pas nommée pour elle-même. */
 const TITRE_DECRET_2019_536 =
@@ -857,6 +861,7 @@ const NOMS_DOCUMENTS: Record<string, string> = {
   LEGITEXT000006073189: "Code de la sécurité sociale",
   LEGITEXT000006073984: "Code des assurances",
   LEGITEXT000006070633: "CGCT",
+  LEGITEXT000006071154: "Code de procédure pénale",
 };
 
 function libelleDocument(document: string): string {
