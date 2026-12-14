@@ -694,11 +694,12 @@ const DEFINITIONS = [
     commandeSync: "npm run corpus:sync:doctrine-ue",
     descriptionServeur:
       "la doctrine de la Commission sur l'IA et les données (corpus `doctrine_ue` : lignes directrices, " +
-      "codes de bonne pratique, modèles et questions-réponses, extraits non modifiés sous CC BY 4.0)",
+      "codes de bonne pratique, modèles, questions-réponses et propositions législatives, extraits non " +
+      "modifiés sous CC BY 4.0)",
     descriptionProvenance: "doctrine de la Commission `doctrine_ue`",
     descriptionRecherche:
       "la doctrine de la Commission sur l'IA et les données (lignes directrices, codes de bonne pratique, " +
-      "modèles et questions-réponses)",
+      "modèles, questions-réponses et propositions législatives)",
     rangSite: 23,
     rangPerimetre: 22,
     libellePerimetre: "doctrine de la Commission",

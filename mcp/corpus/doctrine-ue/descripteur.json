@@ -1,7 +1,7 @@
 {
   "corpus": "doctrine_ue",
   "nom": "Doctrine de la Commission",
-  "titre": "Lignes directrices, codes de bonne pratique, modèles et questions-réponses de la Commission européenne sur l'IA et les données",
+  "titre": "Lignes directrices, codes de bonne pratique, modèles, questions-réponses et propositions législatives de la Commission européenne sur l'IA et les données",
   "source": "Source : Commission européenne",
   "mention": "extrait non modifié",
   "licence": "CC BY 4.0",
@@ -438,6 +438,42 @@
       "url": "https://digital-strategy.ec.europa.eu/en/policies/data-act-legal-helpdesk",
       "source": "https://digital-strategy.ec.europa.eu/en/policies/data-act-legal-helpdesk",
       "vivante": true
+    },
+    {
+      "cle": "proposition-reglement-preuves-electroniques",
+      "type": "proposition_legislative",
+      "titre": "Proposition de règlement du Parlement européen et du Conseil relatif aux injonctions européennes de production et de conservation de preuves électroniques en matière pénale",
+      "titre_source": "COM(2018) 225 final",
+      "statut": "proposition_adoptee",
+      "adoptee_par": "32023R1543",
+      "date_acte": "2018-04-17",
+      "date_source": "document",
+      "date_publication": "2018-04-17",
+      "version": "COM(2018) 225 final",
+      "verifier": "COM(2018) 225 final",
+      "langue": "fr",
+      "format": "cellar",
+      "celex": "52018PC0225",
+      "url": "https://publications.europa.eu/resource/celex/52018PC0225",
+      "source": "https://publications.europa.eu/resource/celex/52018PC0225"
+    },
+    {
+      "cle": "proposition-directive-representants-legaux",
+      "type": "proposition_legislative",
+      "titre": "Proposition de directive du Parlement européen et du Conseil établissant des règles harmonisées concernant la désignation de représentants légaux aux fins de la collecte de preuves en matière pénale",
+      "titre_source": "COM(2018) 226 final",
+      "statut": "proposition_adoptee",
+      "adoptee_par": "32023L1544",
+      "date_acte": "2018-04-17",
+      "date_source": "document",
+      "date_publication": "2018-04-17",
+      "version": "COM(2018) 226 final",
+      "verifier": "COM(2018) 226 final",
+      "langue": "fr",
+      "format": "cellar",
+      "celex": "52018PC0226",
+      "url": "https://publications.europa.eu/resource/celex/52018PC0226",
+      "source": "https://publications.europa.eu/resource/celex/52018PC0226"
     }
   ]
 }

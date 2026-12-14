@@ -159,11 +159,14 @@ export function statutApplication(
       if (STATUTS_SANS_EFFET.includes(source)) return "abroge";
       return source === "PUBLIE" ? "adoptee" : "inconnu";
     // La doctrine de la Commission est adoptée quand sa version est finale ; un
-    // projet est proposé, et un projet remplacé ne s'applique plus. Le reste
+    // projet est proposé, et un projet remplacé ne s'applique plus. Une
+    // proposition législative adoptée n'est jamais du droit applicable et n'est
+    // pas une proposition en cours : le statut rendu est inconnu. Le reste
     // n'est pas reconnu.
     case "doctrine_ue":
       if (STATUTS_SANS_EFFET.includes(source)) return "abroge";
       if (source.startsWith("PROJET_REMPLACE_PAR")) return "abroge";
+      if (source.startsWith("PROPOSITION_ADOPTEE")) return "inconnu";
       if (source === "FINAL" || source === "PUBLIE") return "adoptee";
       if (source === "PROJET") return "propose";
       return "inconnu";

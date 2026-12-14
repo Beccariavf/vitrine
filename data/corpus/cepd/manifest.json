@@ -14,8 +14,8 @@
     "https://www.edpb.europa.eu/sitemap.xml?page=4",
     "https://www.edpb.europa.eu/sitemap.xml?page=5"
   ],
-  "documents": 332,
-  "fragments": 20542,
+  "documents": 333,
+  "fragments": 20649,
   "versions_ecartees": 3,
   "documents_sans_texte_ecartes": 10,
   "types_retenus": [
@@ -36,8 +36,8 @@
       "fragments": 7803
     },
     "avis_legislatif": {
-      "documents": 2,
-      "fragments": 222
+      "documents": 3,
+      "fragments": 329
     },
     "decision_art65": {
       "documents": 12,
@@ -53,7 +53,7 @@
     }
   },
   "langues_pdf": {
-    "fr": 156,
+    "fr": 157,
     "en": 176,
     "autre": 0
   },
@@ -389,7 +389,8 @@
     "opinion-82018-on-the-draft-list-of-the-competent-supervisory": "fr",
     "opinion-92018-on-the-draft-list-of-the-competent-supervisory": "fr",
     "guidelines-22018-on-derogations-of-article-49-under-regulation-2016679": "fr",
-    "article-29-working-party-guidelines-on-transparency-under-regulation-2016679": "fr"
+    "article-29-working-party-guidelines-on-transparency-under-regulation-2016679": "fr",
+    "opinion-232018-on-commission-proposals-on-european-production-and": "fr"
   },
   "documents_types": {
     "edpb-edps-joint-opinion-032022-on-the-proposal-for-a-regulation-on": "avis_legislatif",
@@ -723,7 +724,8 @@
     "opinion-82018-on-the-draft-list-of-the-competent-supervisory": "avis_art64",
     "opinion-92018-on-the-draft-list-of-the-competent-supervisory": "avis_art64",
     "guidelines-22018-on-derogations-of-article-49-under-regulation-2016679": "lignes_directrices",
-    "article-29-working-party-guidelines-on-transparency-under-regulation-2016679": "g29_repris"
+    "article-29-working-party-guidelines-on-transparency-under-regulation-2016679": "g29_repris",
+    "opinion-232018-on-commission-proposals-on-european-production-and": "avis_legislatif"
   },
   "documents_versions": {
     "edpb-edps-joint-opinion-032022-on-the-proposal-for-a-regulation-on": "finale",
@@ -1057,7 +1059,8 @@
     "opinion-82018-on-the-draft-list-of-the-competent-supervisory": "finale",
     "opinion-92018-on-the-draft-list-of-the-competent-supervisory": "finale",
     "guidelines-22018-on-derogations-of-article-49-under-regulation-2016679": "finale",
-    "article-29-working-party-guidelines-on-transparency-under-regulation-2016679": "rev01"
+    "article-29-working-party-guidelines-on-transparency-under-regulation-2016679": "rev01",
+    "opinion-232018-on-commission-proposals-on-european-production-and": "finale"
   },
   "documents_lastmod": {
     "edpb-edps-joint-opinion-032022-on-the-proposal-for-a-regulation-on": null,
@@ -1391,7 +1394,8 @@
     "opinion-82018-on-the-draft-list-of-the-competent-supervisory": "2026-12-08T09:51:50+01:00",
     "opinion-92018-on-the-draft-list-of-the-competent-supervisory": "2026-12-08T09:51:50+01:00",
     "guidelines-22018-on-derogations-of-article-49-under-regulation-2016679": "2026-03-12T12:28:39+01:00",
-    "article-29-working-party-guidelines-on-transparency-under-regulation-2016679": "2026-03-12T12:33:43+01:00"
+    "article-29-working-party-guidelines-on-transparency-under-regulation-2016679": "2026-03-12T12:33:43+01:00",
+    "opinion-232018-on-commission-proposals-on-european-production-and": null
   },
   "g29": {
     "source": "https://www.edpb.europa.eu/endorsed-wp29-guidelines_en",
@@ -1573,7 +1577,7 @@
       "https://www.edpb.europa.eu/sitemap.xml?page=4",
       "https://www.edpb.europa.eu/sitemap.xml?page=5"
     ],
-    "pages_lues": 5,
+    "pages_lues": 0,
     "periode": {
       "date_min": "2018-04-11",
       "date_max": "2026-11-10"
@@ -1596,8 +1600,8 @@
         "fragments": 7803
       },
       "avis_legislatif": {
-        "documents": 2,
-        "fragments": 222
+        "documents": 3,
+        "fragments": 329
       },
       "decision_art65": {
         "documents": 12,
@@ -1613,7 +1617,7 @@
       }
     },
     "langues_pdf": {
-      "fr": 156,
+      "fr": 157,
       "en": 176,
       "autre": 0
     },
@@ -1949,7 +1953,8 @@
       "opinion-82018-on-the-draft-list-of-the-competent-supervisory": "fr",
       "opinion-92018-on-the-draft-list-of-the-competent-supervisory": "fr",
       "guidelines-22018-on-derogations-of-article-49-under-regulation-2016679": "fr",
-      "article-29-working-party-guidelines-on-transparency-under-regulation-2016679": "fr"
+      "article-29-working-party-guidelines-on-transparency-under-regulation-2016679": "fr",
+      "opinion-232018-on-commission-proposals-on-european-production-and": "fr"
     },
     "documents_types": {
       "edpb-edps-joint-opinion-032022-on-the-proposal-for-a-regulation-on": "avis_legislatif",
@@ -2283,7 +2288,8 @@
       "opinion-82018-on-the-draft-list-of-the-competent-supervisory": "avis_art64",
       "opinion-92018-on-the-draft-list-of-the-competent-supervisory": "avis_art64",
       "guidelines-22018-on-derogations-of-article-49-under-regulation-2016679": "lignes_directrices",
-      "article-29-working-party-guidelines-on-transparency-under-regulation-2016679": "g29_repris"
+      "article-29-working-party-guidelines-on-transparency-under-regulation-2016679": "g29_repris",
+      "opinion-232018-on-commission-proposals-on-european-production-and": "avis_legislatif"
     },
     "documents_versions": {
       "edpb-edps-joint-opinion-032022-on-the-proposal-for-a-regulation-on": "finale",
@@ -2617,7 +2623,8 @@
       "opinion-82018-on-the-draft-list-of-the-competent-supervisory": "finale",
       "opinion-92018-on-the-draft-list-of-the-competent-supervisory": "finale",
       "guidelines-22018-on-derogations-of-article-49-under-regulation-2016679": "finale",
-      "article-29-working-party-guidelines-on-transparency-under-regulation-2016679": "rev01"
+      "article-29-working-party-guidelines-on-transparency-under-regulation-2016679": "rev01",
+      "opinion-232018-on-commission-proposals-on-european-production-and": "finale"
     },
     "documents_lastmod": {
       "edpb-edps-joint-opinion-032022-on-the-proposal-for-a-regulation-on": null,
@@ -2951,7 +2958,8 @@
       "opinion-82018-on-the-draft-list-of-the-competent-supervisory": "2026-12-08T09:51:50+01:00",
       "opinion-92018-on-the-draft-list-of-the-competent-supervisory": "2026-12-08T09:51:50+01:00",
       "guidelines-22018-on-derogations-of-article-49-under-regulation-2016679": "2026-03-12T12:28:39+01:00",
-      "article-29-working-party-guidelines-on-transparency-under-regulation-2016679": "2026-03-12T12:33:43+01:00"
+      "article-29-working-party-guidelines-on-transparency-under-regulation-2016679": "2026-03-12T12:33:43+01:00",
+      "opinion-232018-on-commission-proposals-on-european-production-and": null
     },
     "g29": {
       "source": "https://www.edpb.europa.eu/endorsed-wp29-guidelines_en",
@@ -3274,10 +3282,15 @@
         {
           "url": "https://www.edpb.europa.eu/documents/legislative-opinion/edpb-edps-joint-opinion-032022-on-the-proposal-for-a-regulation-on_en",
           "type": "avis_legislatif"
+        },
+        {
+          "url": "https://www.edpb.europa.eu/documents/legislative-opinion/opinion-232018-on-commission-proposals-on-european-production-and_fr",
+          "type": "avis_legislatif"
         }
       ],
       "documents": [
         "edpb-edps-joint-opinion-032022-on-the-proposal-for-a-regulation-on",
+        "opinion-232018-on-commission-proposals-on-european-production-and",
         "opinion-32019-concerning-the-questions-and-answers-on-the-interplay"
       ]
     }

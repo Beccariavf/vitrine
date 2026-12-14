@@ -1,5 +1,5 @@
 import { strict as assert } from "node:assert";
-import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -196,7 +196,67 @@ describe("doctrine de la Commission — texte", () => {
     assert.equal(statutApplication("doctrine_ue", "final"), "adoptee");
     assert.equal(statutApplication("doctrine_ue", "projet"), "propose");
     assert.equal(statutApplication("doctrine_ue", "Projet remplacé par doc-final"), "abroge");
+    assert.equal(statutApplication("doctrine_ue", "proposition_adoptee"), "inconnu");
+    assert.equal(statutApplication("doctrine_ue", "Proposition adoptée : 32023R1543"), "inconnu");
     assert.equal(statutApplication("doctrine_ue", "version de travail"), "inconnu");
+  });
+
+  it("porte le statut et l'acte adopté sur les unités d'une proposition législative", () => {
+    const proposition = {
+      cle: "proposition-reglement-preuves-electroniques",
+      type: "proposition_legislative" as const,
+      titre:
+        "Proposition de règlement relatif aux injonctions européennes de production et de conservation de preuves électroniques",
+      statut: "proposition_adoptee" as const,
+      adoptee_par: "32023R1543",
+      date_acte: "2018-04-17",
+      date_source: "document" as const,
+      date_publication: "2018-04-17",
+      version: "COM(2018) 225 final",
+      langue: "fr",
+      format: "cellar" as const,
+      celex: "52018PC0225",
+      url: "https://publications.europa.eu/resource/celex/52018PC0225",
+      source: "https://publications.europa.eu/resource/celex/52018PC0225",
+    };
+    assert.equal(statutUnite(proposition), "Proposition adoptée : 32023R1543");
+    const unites = unitesDoctrineUe(
+      proposition,
+      LIGNES,
+      "doctrine_ue",
+      "Doctrine de la Commission",
+    );
+    assert.ok(unites.length > 0);
+    assert.ok(unites.every((unite) => unite.statut === "Proposition adoptée : 32023R1543"));
+    assert.ok(unites.every((unite) => unite.adoptee_par === "32023R1543"));
+    assert.equal(
+      unites[0]?.chemin,
+      `Doctrine de la Commission > Proposition législative > ${proposition.titre}`,
+    );
+    assert.equal(statutApplication("doctrine_ue", unites[0]?.statut ?? ""), "inconnu");
+  });
+
+  it("exige adoptee_par pour une proposition adoptée", () => {
+    const descripteur = JSON.parse(
+      readFileSync(DESCRIPTEUR, "utf8"),
+    ) as DescripteurDoctrineUe;
+    const proposition = {
+      cle: "proposition-test",
+      type: "proposition_legislative" as const,
+      titre: "Proposition",
+      statut: "proposition_adoptee" as const,
+      date_acte: "2018-04-17",
+      date_source: "document" as const,
+      date_publication: "2018-04-17",
+      version: "COM(2018) 225 final",
+      langue: "fr",
+      format: "cellar" as const,
+      celex: "52018PC0225",
+      url: "https://publications.europa.eu/resource/celex/52018PC0225",
+      source: "https://publications.europa.eu/resource/celex/52018PC0225",
+    };
+    descripteur.documents.push(proposition);
+    assert.throws(() => validerDescripteur(descripteur), /proposition_adoptee sans adoptee_par/);
   });
 });
 
@@ -318,6 +378,98 @@ describe("doctrine de la Commission — synchronisation hors ligne", () => {
       readFileSync(join(racine, "data", "corpus", "doctrine_ue", "manifest.json"), "utf8"),
     ) as ManifesteDoctrineUe;
     assert.equal(change.documents_par_type.questions_reponses[0]?.date_acte, "2026-11-27");
+  });
+
+  it("n'ajoute que les nouveaux documents en mode incrémental", async () => {
+    const racine = racineTemporaire();
+    const descripteurPath = join(racine, "descripteur.json");
+    const base = JSON.parse(readFileSync(DESCRIPTEUR, "utf8")) as DescripteurDoctrineUe;
+    const final = { ...base.documents.find((document) => document.cle === "doc-final")! };
+    delete final.remplace;
+    const proposition = {
+      cle: "proposition-test",
+      type: "proposition_legislative" as const,
+      titre: "Proposition de règlement sur les preuves électroniques",
+      statut: "proposition_adoptee" as const,
+      adoptee_par: "32023R1543",
+      date_acte: "2018-04-17",
+      date_source: "document" as const,
+      date_publication: "2018-04-17",
+      version: "COM(2018) 225 final",
+      langue: "fr",
+      format: "cellar" as const,
+      celex: "52018PC0225",
+      url: "https://publications.europa.eu/resource/celex/52018PC0225",
+      source: "https://publications.europa.eu/resource/celex/52018PC0225",
+    };
+    writeFileSync(descripteurPath, JSON.stringify({ ...base, documents: [final] }));
+    const premier = await syncDoctrineUe({
+      rootDir: racine,
+      descripteurPath,
+      date: "2026-12-14",
+      fetchPdf: async () => reponsePdf(new TextEncoder().encode("%PDF-1.4\nfixture")),
+      extraireTexte: async () => LIGNES,
+      attendre: async () => undefined,
+    });
+    assert.equal(premier.documents, 1);
+    const avant = readFileSync(
+      join(racine, "data", "corpus", "doctrine_ue", "unites.jsonl"),
+      "utf8",
+    );
+    writeFileSync(descripteurPath, JSON.stringify({ ...base, documents: [final, proposition] }));
+    const second = await syncDoctrineUe({
+      rootDir: racine,
+      descripteurPath,
+      date: "2026-12-15",
+      incremental: true,
+      fetchPdf: async () => {
+        throw new Error("un document déjà présent ne doit pas être relu");
+      },
+      lireCellar: async () => JOURNAL,
+      attendre: async () => undefined,
+    });
+    assert.equal(second.documents, 2);
+    const apres = readFileSync(
+      join(racine, "data", "corpus", "doctrine_ue", "unites.jsonl"),
+      "utf8",
+    );
+    assert.ok(apres.startsWith(avant), "les unités existantes restent inchangées");
+    const unites = apres
+      .split("\n")
+      .filter((ligne) => ligne.trim() !== "")
+      .map((ligne) => JSON.parse(ligne) as { document: string; statut: string; adoptee_par?: string });
+    const nouvelles = unites.filter((unite) => unite.document === "proposition-test");
+    assert.ok(nouvelles.length > 0);
+    assert.ok(nouvelles.every((unite) => unite.statut === "Proposition adoptée : 32023R1543"));
+    assert.ok(nouvelles.every((unite) => unite.adoptee_par === "32023R1543"));
+  });
+
+  it("le corpus réel porte les deux propositions adoptées avec leur acte adopté", () => {
+    const racine = fileURLToPath(new URL("..", import.meta.url));
+    const manifeste = JSON.parse(
+      readFileSync(join(racine, "data", "corpus", "doctrine_ue", "manifest.json"), "utf8"),
+    ) as ManifesteDoctrineUe;
+    const propositions = manifeste.documents_par_type.proposition_legislative;
+    assert.equal(propositions.length, 2);
+    const parCle = new Map(propositions.map((document) => [document.cle, document]));
+    assert.equal(parCle.get("proposition-reglement-preuves-electroniques")?.adoptee_par, "32023R1543");
+    assert.equal(parCle.get("proposition-directive-representants-legaux")?.adoptee_par, "32023L1544");
+    assert.equal(parCle.get("proposition-reglement-preuves-electroniques")?.fragments, 252);
+    assert.equal(parCle.get("proposition-directive-representants-legaux")?.fragments, 114);
+    const unites = readFileSync(
+      join(racine, "data", "corpus", "doctrine_ue", "unites.jsonl"),
+      "utf8",
+    )
+      .split("\n")
+      .filter((ligne) => ligne.trim() !== "")
+      .map((ligne) => JSON.parse(ligne) as { document: string; statut: string; adoptee_par?: string });
+    const proposition = unites.filter(
+      (unite) => unite.document === "proposition-reglement-preuves-electroniques",
+    );
+    assert.equal(proposition.length, 252);
+    assert.ok(proposition.every((unite) => unite.statut === "Proposition adoptée : 32023R1543"));
+    assert.ok(proposition.every((unite) => unite.adoptee_par === "32023R1543"));
+    assert.ok(proposition.some((unite) => /EXPOSÉ DES MOTIFS/.test(JSON.stringify(unite))));
   });
 
   it("lit le marquage CC BY 4.0 du corpus réel au rendu", () => {
