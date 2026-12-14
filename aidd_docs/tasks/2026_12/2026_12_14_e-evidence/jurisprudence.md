@@ -2,7 +2,9 @@
 
 Direct : décision qui cite le règlement (UE) 2023/1543 (`32023R1543`) ou la directive (UE) 2023/1544 (`32023L1544`). Connexe : réquisition de données de connexion par le procureur, contrôle préalable par une juridiction ou une autorité indépendante, conservation généralisée. Identifiants relus sur les sources, jamais de mémoire.
 
-Sources : CELLAR / EUR-Lex (CJUE), Judilibre (Cour de cassation), JADE (Conseil d'État), archive CONSTIT (Conseil constitutionnel). Comptes avant → après : `cjue` 307 décisions / 29 088 fragments → 308 / 29 223 ; `cc` 645 / 14 051 → 711 / 15 267. Index : 186 213 → 187 564 unités (incrémental, 1 351 ajoutées).
+Portée du « 0 » direct : pour la CJUE, il vaut sur la source CELLAR (SPARQL) ; pour la Cour de cassation, sur Judilibre relu le 2026-12-14, y compris par les requêtes d'instruments ; pour le Conseil d'État et le Conseil constitutionnel, sur le corpus à sa date (2026-11-26 et 2026-11-14), sans relance de la source. Le critère `cpp-requisitions` retient une citation des articles 60-1, 60-1-2, 77-1-1 ou 99-3 du code de procédure pénale : il couvre donc aussi des réquisitions, perquisitions, vidéosurveillances et fichiers sans lien direct avec les données de connexion ; les décisions ajoutées sont listées en annexe avec leur motif, sans prétendre qu'elles relèvent toutes du noyau e-evidence.
+
+Sources : CELLAR / EUR-Lex (CJUE), Judilibre (Cour de cassation), JADE (Conseil d'État), archive CONSTIT (Conseil constitutionnel). Comptes avant → après : `cjue` 307 décisions / 29 088 fragments → 308 / 29 223 ; `cc` 645 / 14 051 → 711 / 15 267. Index local (non versionné) : 186 213 → 187 564 unités (incrémental, 1 351 ajoutées).
 
 ## CJUE
 
@@ -13,7 +15,7 @@ Sources : CELLAR / EUR-Lex (CJUE), Judilibre (Cour de cassation), JADE (Conseil 
 
 ## Cour de cassation
 
-- **Direct — présentes : 0, ajoutées : 0.** Aucune décision de `cc` ne cite les instruments ; la phrase Judilibre « injonction européenne de production » ne rend aucun résultat (0 décision en cache).
+- **Direct — présentes : 0, ajoutées : 0.** Aucune décision de `cc` ne cite les instruments. Les recherches Judilibre sur « 2023/1543 », « 2023/1544 », « règlement (UE) 2023/1543 » et « directive (UE) 2023/1544 » rendent 0 résultat (2026-12-14) ; la phrase « injonction européenne de production » n'en rend aucun non plus (0 décision en cache).
 - **Connexe — présentes** : QPC 21-83.710 du 2021-12-07 (transmission de la QPC sur les art. 77-1-1 et 77-1-2 CPP) ; arrêts du 2022-07-12 n° 21-83.710 (ECLI:FR:CCASS:2022:CR00769), 21-83.820 (CR00771) et 21-84.096 (CR00772), déjà au corpus avant #194 ; jurisprudence ultérieure sur les réquisitions et le contrôle préalable, déjà présente : 2022-07-27 n° 22-80.363, 2022-10-11 n° 22-81.244, 2022-10-25 n° 21-87.397 et 21-87.446, 2022-11-15 n° 22-80.641, 2023-05-10 n° 19-80.900, 19-80.908, 19-82.221 à 19-82.223, 2023-05-23 n° 22-84.369, 22-84.370 et 22-86.738, 2024-01-16 n° 23-80.268 et 23-81.625, 2024-05-28 n° 23-85.848 (« les réquisitions effectuées en application de l'article 77-1-2… valent injonction de conservation rapide »), 2024-10-22 n° 24-81.322 (accès aux données de trafic pour vérifier le contrôle judiciaire), 2026-05-12 n° 25-87.813, 2026-10-20 n° 26-80.559 (primauté du droit de l'Union).
 - **Connexe — ajoutées** : 66 décisions, listées en annexe avec leur motif. Une seule est datée du 12 juillet 2022 : n° 21-83.805 (ECLI:FR:CCASS:2022:CR00774), publié au Bulletin ; les autres entrent par les nouveaux critères (réquisitions, L. 34-1, données de connexion) ou étaient déjà recevables par les filtres antérieurs.
 - **Manquante** : arrêt du 2022-07-12 n° 20-86.652 (ECLI:FR:CCASS:2022:CR00773). Motif : **défaut de la source**. La recherche Judilibre bornée à la chambre criminelle et au 2022-07-12 rend 33 décisions et la séquence ECLI saute CR00773 ; le seul enregistrement au numéro 20-86.652 est une QPC du 2021-06-09 sur la géolocalisation (art. 230-32 et 230-33 CPP), écartée par le filtre (ni visa ni expression de données à caractère personnel). La source n'a pas été contournée.
@@ -27,7 +29,7 @@ Sources : CELLAR / EUR-Lex (CJUE), Judilibre (Cour de cassation), JADE (Conseil 
 
 ## Conseil constitutionnel
 
-- **Direct — présentes : 0, ajoutées : 0.**
+- **Direct — présentes : 0, ajoutées : 0.** Constaté sur le corpus daté du 2026-11-14 (dernière décision du 2026-08-14), sans relance de la source.
 - **Connexe — présentes** : 2021-952 QPC du **2021-12-03** (art. 77-1-1 et 77-1-2 CPP — la date du 25 février 2022 portée au plan est inexacte) ; 2021-974 QPC du 2022-02-25 (art. 77-1-1 CPP) ; 2021-976/977 QPC du 2022-02-25 (art. L. 34-1, II et III, CPCE) ; 2022-1000 QPC du 2022-06-17 (art. 99-3 et 99-4 CPP). **Ajoutées : 0. Manquantes : 0** de la liste.
 - **Écartée comme non pertinente** : 2023-1066 QPC du 2023-10-27, qui porte sur le stockage géologique de déchets radioactifs (art. L. 542-10-1 du code de l'environnement) ; son absence du corpus est justifiée par son objet, pas par un défaut de sélection.
 
@@ -40,7 +42,7 @@ Sources : CELLAR / EUR-Lex (CJUE), Judilibre (Cour de cassation), JADE (Conseil 
 
 ## Annexe — décisions ajoutées au corpus `cc`
 
-Liste des 66 décisions que la synchronisation du 2026-12-14 a fait entrer, dans l'ordre des dates. « filtre historique » ou un critère de #143 marque les 2 décisions déjà recevables par les filtres antérieurs et simplement absentes du cache ; les autres tiennent d'un critère de #194.
+Liste des 66 décisions que la synchronisation du 2026-12-14 a fait entrer, dans l'ordre des dates. « filtre historique » ou un critère de #143 marque les 2 décisions déjà recevables par les filtres antérieurs et simplement absentes du cache ; ces 2 décisions ne relèvent pas du contentieux e-evidence et entrent parce que les filtres antérieurs les admettaient. Les autres tiennent d'un critère de #194.
 
 | Date | Pourvoi | Chambre | Motif de sélection |
 |---|---|---|---|
