@@ -248,7 +248,9 @@ export function classerDecisionCc(
   const visaPertinent = compterMotsCles(visa.join(" ; "), descripteur.mots_cles) > 0;
   const occurrences = compterMotsCles(texte, descripteur.mots_cles);
   const historique = visaPertinent || occurrences >= descripteur.occurrences_min;
-  const criteres = criteresTrouves(texte, descripteur.criteres_elargis ?? []);
+  // Le visa compte pour le filtre élargi : un arrêt qui vise l'article sans le
+  // reprendre dans ses motifs reste pertinent.
+  const criteres = criteresTrouves([...visa, texte].join("\n"), descripteur.criteres_elargis ?? []);
   if (!forcer && !historique && criteres.length === 0) {
     return { retenue: false, motif: "hors_sujet" };
   }

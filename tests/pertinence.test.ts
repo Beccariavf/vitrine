@@ -200,3 +200,55 @@ describe("les resserrements du filtre élargi (#143)", () => {
     );
   });
 });
+
+describe("le contentieux e-evidence au filtre élargi (#194)", () => {
+  const requisitions = critere("cc", "cpp-requisitions");
+  const cpce = critere("cc", "cpce-l34-1");
+  const connexion = critere("cc", "donnees-de-connexion");
+
+  it("retient une réquisition fondée sur un article du code de procédure pénale", () => {
+    assert.deepEqual(
+      cles(
+        "Vu l'article 77-1-1 du code de procédure pénale, le procureur de la République " +
+          "a requis la communication des données.",
+        requisitions,
+      ),
+      ["cpp-requisitions"],
+    );
+    assert.deepEqual(
+      cles(
+        "L'article 60-1-2 du code de procédure pénale autorise la réquisition aux fins " +
+          "d'identification d'un équipement terminal.",
+        requisitions,
+      ),
+      ["cpp-requisitions"],
+    );
+  });
+
+  it("n'ouvre le critère qu'à un article du code de procédure pénale", () => {
+    assert.deepEqual(
+      cles(
+        "L'article 60-1 du code des douanes réprime l'importation de marchandises " +
+          "prohibées.",
+        requisitions,
+      ),
+      [],
+      "un numéro d'article d'un autre code ne suffit pas",
+    );
+  });
+
+  it("retient L. 34-1 du code des postes et l'expression « données de connexion »", () => {
+    assert.deepEqual(
+      cles(
+        "L'article L. 34-1 du code des postes et des communications électroniques impose " +
+          "la conservation des données techniques.",
+        cpce,
+      ),
+      ["cpce-l34-1"],
+    );
+    assert.deepEqual(
+      cles("Les données de connexion ont été conservées onze mois.", connexion),
+      ["donnees-de-connexion"],
+    );
+  });
+});

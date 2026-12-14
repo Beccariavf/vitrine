@@ -9,7 +9,10 @@
         "Loi Informatique et Libertés",
         "Directive 2002/58/CE",
         "Code des postes et des communications électroniques",
-        "Code de la consommation"
+        "Code de la consommation",
+        "Règlement (UE) 2023/1543",
+        "Directive (UE) 2023/1544",
+        "Code de procédure pénale"
       ],
       "terms": [
         "protection des données",
@@ -45,7 +48,14 @@
         "vidéosurveillance",
         "géolocalisation",
         "PNR",
-        "dossiers passagers"
+        "dossiers passagers",
+        "e-evidence",
+        "preuves électroniques",
+        "injonction européenne de production",
+        "injonction européenne de conservation",
+        "représentant légal",
+        "données de connexion",
+        "réquisition"
       ],
       "sources": [
         "CNIL",
