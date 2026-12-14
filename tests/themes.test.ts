@@ -159,6 +159,15 @@ describe("le rattachement", () => {
     assert.equal(matchesTheme(JAUTIVA, dp), true);
   });
 
+  it("rattache une injonction européenne de production aux données personnelles", () => {
+    const eevidence = entry({
+      source: "cjeu",
+      title: "Injonction européenne de production adressée à un fournisseur",
+      officialTitle: "Injonction européenne de production adressée à un fournisseur",
+    });
+    assert.deepEqual(themesForEntry(eevidence, themes), ["donnees-personnelles"]);
+  });
+
   it("rattache le DSA et le DMA à plateformes", () => {
     const dsa = entry({
       source: "cjeu",

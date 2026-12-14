@@ -3,22 +3,22 @@
   "nom": "Cour de cassation",
   "titre": "Décisions de la Cour de cassation relatives aux données personnelles",
   "source": "PISTE — Judilibre /search et /decision",
-  "date_extraction": "2026-11-26",
+  "date_extraction": "2026-12-14",
   "licence": "Licence Ouverte 2.0 (Etalab), conditions générales d'utilisation Judilibre",
-  "documents": 645,
-  "fragments": 14051,
-  "documents_lus": 1827,
-  "doublons_recherche": 747,
+  "documents": 711,
+  "fragments": 15267,
+  "documents_lus": 1835,
+  "doublons_recherche": 748,
   "exclusions": {
     "date_invalide": 0,
-    "hors_sujet": 1182,
+    "hors_sujet": 1124,
     "texte_vide": 0
   },
   "couverture": {
     "source": "PISTE — Judilibre /search et /decision",
     "periode": {
       "date_min": "1986-07-21",
-      "date_max": "2026-11-24"
+      "date_max": "2026-12-03"
     },
     "champs": "text",
     "requetes": [
@@ -35,6 +35,7 @@
       "profilage",
       "données de santé",
       "données de connexion",
+      "injonction européenne de production",
       "vidéosurveillance",
       "géolocalisation",
       "cookies",
@@ -287,6 +288,27 @@
               "producteur"
             ],
             "toutes": true
+          },
+          {
+            "cle": "cpp-requisitions",
+            "libelle": "Code de procédure pénale, art. 60-1, 60-1-2, 77-1-1 et 99-3 (réquisitions de données)",
+            "articles": "\\b(?:60 1(?: 2)?|77 1 1|99 3)\\b",
+            "contexte": "\\bcode de procedure penale\\b",
+            "visa": true
+          },
+          {
+            "cle": "cpce-l34-1",
+            "libelle": "CPCE, article L. 34-1 (conservation des données de connexion)",
+            "articles": "\\bl 34 1\\b",
+            "contexte": "\\bcode des postes\\b",
+            "visa": true
+          },
+          {
+            "cle": "donnees-de-connexion",
+            "libelle": "données de connexion",
+            "expressions": [
+              "données de connexion"
+            ]
           }
         ]
       },
@@ -296,21 +318,27 @@
         "base-donnees-producteur": 17,
         "commerce-secret-affaires": 16,
         "communication-documents-administratifs": 4,
+        "cpce-l34-1": 10,
         "cpi-bases-donnees": 12,
+        "cpp-requisitions": 51,
         "crpa-livre-iii": 7,
         "csp-donnees-sante": 12,
         "directive-bases-donnees": 5,
         "directive-secret-affaires": 1,
+        "donnees-de-connexion": 9,
         "droit-sui-generis": 8,
         "intelligence-artificielle": 6,
         "loi-68-678": 3,
         "patrimoine-livre-ii": 15,
         "penal-226-13": 1,
-        "secret-des-affaires": 168
+        "secret-des-affaires": 169
       },
       "deja_presents_par_critere": {
         "base-donnees-producteur": 1,
+        "cpce-l34-1": 33,
         "cpi-bases-donnees": 1,
+        "cpp-requisitions": 44,
+        "donnees-de-connexion": 60,
         "droit-sui-generis": 1,
         "intelligence-artificielle": 1,
         "penal-226-13": 1,
@@ -324,12 +352,12 @@
     },
     "exclusions": {
       "date_invalide": 0,
-      "hors_sujet": 1182,
+      "hors_sujet": 1124,
       "texte_vide": 0
     },
     "introuvables": [],
     "reprise": {
-      "en_cache": 1827,
+      "en_cache": 1835,
       "en_attente": 0
     }
   }
