@@ -433,6 +433,8 @@ describe("l'identifiant du document visé", () => {
       ["l'article 6 de la directive 95/46/CE", "directive 95/46/CE", "31995L0046"],
       ["l'article 13 de la directive 2002/58/CE", "ePrivacy", "32002L0058"],
       ["l'article 5 de la directive (UE) 2016/680", "2016/680", "32016L0680"],
+      ["l'article 4 du règlement (UE) 2023/1543", "2023/1543", "32023R1543"],
+      ["l'article 3 de la directive (UE) 2023/1544", "2023/1544", "32023L1544"],
       ["l'article 5 du règlement (UE) 2018/1725", "2018/1725", "32018R1725"],
       ["l'article 82 de la loi n° 78-17", "loi 78-17", "LEGITEXT000006068624"],
       ["l'article L. 34-5 du CPCE", "CPCE", "LEGITEXT000006070987"],

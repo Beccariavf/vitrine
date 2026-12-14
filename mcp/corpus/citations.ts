@@ -143,6 +143,20 @@ const INSTRUMENTS: readonly Instrument[] = [
     alias: [`directive ${QUALIFICATIF}(?:n[o°] ?)?2016/680`],
   },
   {
+    libelle: "2023/1543",
+    identifiant: "32023R1543",
+    nature: "règlement",
+    url: "https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32023R1543",
+    alias: [`règlement ${QUALIFICATIF}(?:n[o°] ?)?2023/1543`, `Regulation ${QUALIFICATIF}(?:n[o°] ?)?2023/1543`],
+  },
+  {
+    libelle: "2023/1544",
+    identifiant: "32023L1544",
+    nature: "directive",
+    url: "https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32023L1544",
+    alias: [`directive ${QUALIFICATIF}(?:n[o°] ?)?2023/1544`, `Directive ${QUALIFICATIF}(?:n[o°] ?)?2023/1544`],
+  },
+  {
     libelle: "2018/1725",
     identifiant: "32018R1725",
     nature: "règlement",
