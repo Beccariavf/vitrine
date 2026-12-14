@@ -23,6 +23,14 @@ const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const EPRIVACY_URL = new URL("./fixtures/eurlex/eprivacy-consolide.xhtml", import.meta.url);
 const POLICE_URL = new URL("./fixtures/eurlex/police-consolide.xhtml", import.meta.url);
 const POLICE_ORIGINE_URL = new URL("./fixtures/eurlex/police-origine.xhtml", import.meta.url);
+const EVIDENCE_REGLEMENT_URL = new URL(
+  "./fixtures/eurlex/police-eevidence-reglement.xhtml",
+  import.meta.url,
+);
+const EVIDENCE_DIRECTIVE_URL = new URL(
+  "./fixtures/eurlex/police-eevidence-directive.xhtml",
+  import.meta.url,
+);
 const EPRIVACY_PATH = fileURLToPath(EPRIVACY_URL);
 
 /** Consolidation synthétique sans préambule : deux articles, aucun considérant. */
@@ -64,8 +72,11 @@ const DESCRIPTEUR_SYNTHETIQUE: Descripteur = {
   considerants_attendus: 2,
 };
 
-function descripteur(corpus: string): Descripteur {
-  const trouve = lireDescripteurs().find((candidat) => candidat.corpus === corpus);
+function descripteur(corpus: string, document?: string): Descripteur {
+  const trouve = lireDescripteurs().find(
+    (candidat) =>
+      candidat.corpus === corpus && (document === undefined || candidat.document === document),
+  );
   assert.ok(trouve, corpus);
   return trouve;
 }
@@ -85,7 +96,7 @@ describe("descripteurs des actes de l'Union", () => {
   it("rendent la version consolidée en vigueur ou, faute de consolidation, l'acte d'origine", () => {
     const versions = Object.fromEntries(
       ["eprivacy", "police", "eudpr", "rgpdproc"].map((corpus) => {
-        const lu = descripteur(corpus);
+        const lu = descripteur(corpus, corpus === "police" ? "32016L0680" : undefined);
         return [corpus, [lu.document, lu.version, lu.date_consolidation, estConsolide(lu)]];
       }),
     );
@@ -133,7 +144,7 @@ describe("parseConsolide", () => {
 
   it("suit les chapitres de la directive 2016/680 et n'y trouve aucun considérant", () => {
     const unites = parseConsolide(readFileSync(POLICE_URL, "utf8"), {
-      ...descripteur("police"),
+      ...descripteur("police", "32016L0680"),
       considerants_attendus: 0,
     });
 
@@ -200,35 +211,51 @@ describe("buildCorpusSet sur une version consolidée", () => {
       demandes.push(url);
       const contenu = url.endsWith("/02016L0680-20160504")
         ? readFileSync(POLICE_URL, "utf8")
-        : readFileSync(POLICE_ORIGINE_URL, "utf8");
+        : url.endsWith("/32016L0680")
+          ? readFileSync(POLICE_ORIGINE_URL, "utf8")
+          : url.endsWith("/32023R1543")
+            ? readFileSync(EVIDENCE_REGLEMENT_URL, "utf8")
+            : readFileSync(EVIDENCE_DIRECTIVE_URL, "utf8");
       return { ok: true, status: 200, text: async () => contenu };
     };
     try {
       const resultats = await buildCorpusSet({ rootDir: root, document: "police", fetchImpl });
       const manifeste = JSON.parse(
         readFileSync(join(root, "data", "corpus", "police", "manifest.json"), "utf8"),
-      ) as Record<string, unknown> & { couverture: Record<string, unknown> };
+      ) as Record<string, unknown> & {
+        couverture: Record<string, unknown>;
+        documents: Array<Record<string, unknown> & { couverture: Record<string, unknown> }>;
+      };
 
       assert.deepEqual(demandes, [
+        "https://publications.europa.eu/resource/celex/32023L1544",
+        "https://publications.europa.eu/resource/celex/32023R1543",
         "https://publications.europa.eu/resource/celex/02016L0680-20160504",
         "https://publications.europa.eu/resource/celex/32016L0680",
       ]);
-      assert.equal(resultats[0]?.unites.length, 172);
-      const considerant = resultats[0]?.unites.find((unite) => unite.ref === "32016L0680#rct_1");
+      assert.deepEqual(
+        resultats.map((resultat) => resultat.unites.length),
+        [34, 142, 172],
+      );
+      const police = resultats.find(
+        (resultat) => resultat.unites[0]?.document === "32016L0680",
+      );
+      const considerant = police?.unites.find((unite) => unite.ref === "32016L0680#rct_1");
       assert.equal(
         considerant?.url,
         "https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32016L0680#rct_1",
       );
-      assert.equal(manifeste.document, "32016L0680");
-      assert.equal(manifeste.version, "02016L0680-20160504");
-      assert.equal(manifeste.date_consolidation, "2016-05-04");
-      assert.equal(manifeste.considerants_source, "32016L0680");
-      assert.match(String(manifeste.snapshot_considerants), /^[0-9a-f]{64}\.xhtml$/);
-      assert.deepEqual(manifeste.couverture.exclusions, []);
-      assert.deepEqual(manifeste.couverture.types_retenus, ["article", "considérant"]);
-      assert.deepEqual(manifeste.couverture.comptes, { articles: 65, considerants: 107 });
-      assert.equal(manifeste.couverture.version, "02016L0680-20160504");
-      assert.equal(manifeste.couverture.date_consolidation, "2016-05-04");
+      const document = manifeste.documents.find((entree) => entree.document === "32016L0680");
+      assert.ok(document);
+      assert.equal(document.version, "02016L0680-20160504");
+      assert.equal(document.date_consolidation, "2016-05-04");
+      assert.equal(document.considerants_source, "32016L0680");
+      assert.match(String(document.snapshot_considerants), /^[0-9a-f]{64}\.xhtml$/);
+      assert.deepEqual(document.couverture.exclusions, []);
+      assert.deepEqual(document.couverture.types_retenus, ["article", "considérant"]);
+      assert.deepEqual(document.couverture.comptes, { articles: 65, considerants: 107 });
+      assert.equal(document.couverture.version, "02016L0680-20160504");
+      assert.equal(document.couverture.date_consolidation, "2016-05-04");
     } finally {
       rmSync(root, { recursive: true, force: true });
     }

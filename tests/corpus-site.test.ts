@@ -35,7 +35,7 @@ describe("sourcesCorpus", () => {
         "RGPD",
         "AI Act",
         "Directive ePrivacy",
-        "Directive police-justice",
+        "Directive police-justice et paquet e-evidence",
         "Règlement 2018/1725",
         "Règlement procédural RGPD",
         "Textes UE de l'économie des données",

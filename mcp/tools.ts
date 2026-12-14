@@ -798,6 +798,8 @@ const NOMS_DOCUMENTS: Record<string, string> = {
   LEGITEXT000006068624: "LIL",
   "32002L0058": "ePrivacy",
   "32016L0680": "directive police-justice",
+  "32023R1543": "règlement e-evidence",
+  "32023L1544": "directive e-evidence (représentants légaux)",
   "32018R1725": "règlement 2018/1725",
   "32025R2518": "règlement procédural RGPD",
   "32021D0914": "clauses contractuelles types (transfert)",

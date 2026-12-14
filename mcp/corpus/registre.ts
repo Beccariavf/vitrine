@@ -166,15 +166,19 @@ const DEFINITIONS = [
   },
   {
     nom: "police",
-    libelle: "Directive police-justice",
+    libelle: "Directive police-justice et paquet e-evidence",
+    nomManifeste: "Directive police-justice et paquet e-evidence",
     type: "texte",
     gouvernance: ["personnelles"],
     famille: "textes",
     regleStatut: "texte",
     commandeSync: "npm run corpus:build -- --document police",
-    descriptionServeur: "la directive police-justice (corpus `police`, CELEX 32016L0680)",
-    descriptionProvenance: "directive police-justice `32016L0680`",
-    descriptionRecherche: "la directive police-justice",
+    descriptionServeur:
+      "la directive police-justice et le paquet e-evidence (corpus `police`, CELEX 32016L0680, " +
+      "32023R1543 et 32023L1544)",
+    descriptionProvenance:
+      "directive police-justice `32016L0680` et paquet e-evidence `32023R1543`, `32023L1544`",
+    descriptionRecherche: "la directive police-justice et le paquet e-evidence",
     rangSite: 4,
     rangPerimetre: 4,
     libellePerimetre: "directive 2016/680",
@@ -182,7 +186,7 @@ const DEFINITIONS = [
     sources: ["eurlex"],
     acteUe: true,
     rangActeVise: 4,
-    actesSuivis: ["32016L0680"],
+    actesSuivis: ["32016L0680", "32023R1543", "32023L1544"],
   },
   {
     nom: "eudpr",

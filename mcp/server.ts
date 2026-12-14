@@ -231,7 +231,8 @@ export function createServer(deps: ServerDeps): McpServer {
       title: "Lire un article d'un texte du corpus",
       description:
         "Rend le texte exact d'un article du RGPD, de l'AI Act, de la directive ePrivacy, de la " +
-        "directive police-justice, du règlement 2018/1725, du règlement procédural RGPD, des " +
+        "directive police-justice et du paquet e-evidence, du règlement 2018/1725, du règlement " +
+        "procédural RGPD, des " +
         "décisions 2021/914 et 2021/915 sur les clauses contractuelles types, des textes UE de " +
         "l'économie des données (Data Act, DGA, directive Open Data, ensembles de forte valeur, " +
         "libre circulation, recommandation clauses types, logos DGA), de la " +
@@ -261,7 +262,8 @@ export function createServer(deps: ServerDeps): McpServer {
           .string()
           .describe(
             "Identifiant du document : 32016R0679 (RGPD), 32024R1689 (AI Act), 32002L0058 " +
-              "(ePrivacy), 32016L0680 (directive police-justice), 32018R1725 (règlement " +
+              "(ePrivacy), 32016L0680 (directive police-justice), 32023R1543 (règlement e-evidence), " +
+              "32023L1544 (directive e-evidence, représentants légaux), 32018R1725 (règlement " +
               "2018/1725), 32025R2518 (règlement procédural RGPD), 32021D0914 (clauses contractuelles " +
               "types, transfert), 32021D0915 (clauses contractuelles types, sous-traitance), " +
               "32023R2854 (Data Act), 32022R0868 (DGA), 32019L1024 (directive Open Data), " +
@@ -548,7 +550,9 @@ export function createServer(deps: ServerDeps): McpServer {
           .optional()
           .describe(
             "Restreint la recherche à un document : 32016R0679 (RGPD), 32024R1689 (AI Act), " +
-              "32002L0058 (ePrivacy), 32016L0680, 32018R1725, 32025R2518, 32021D0914 (clauses " +
+              "32002L0058 (ePrivacy), 32016L0680 (directive police-justice), 32023R1543 (règlement " +
+              "e-evidence), 32023L1544 (directive e-evidence), 32018R1725, 32025R2518, " +
+              "32021D0914 (clauses " +
               "contractuelles types, transfert), 32021D0915 (clauses contractuelles types, sous-traitance), " +
               "32023R2854 (Data Act), 32022R0868 (DGA), 32019L1024 (directive Open Data), " +
               "32023R0138 (ensembles de forte valeur), 32018R1807 (libre circulation), " +
