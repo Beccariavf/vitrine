@@ -248,7 +248,19 @@ export function classerDecisionCc(
   const visaPertinent = compterMotsCles(visa.join(" ; "), descripteur.mots_cles) > 0;
   const occurrences = compterMotsCles(texte, descripteur.mots_cles);
   const historique = visaPertinent || occurrences >= descripteur.occurrences_min;
-  const criteres = criteresTrouves(texte, descripteur.criteres_elargis ?? []);
+  const criteresElargis = descripteur.criteres_elargis ?? [];
+  const criteres = criteresTrouves(texte, criteresElargis);
+  // Le visa ne compte que pour les critères qui le déclarent : un arrêt qui
+  // vise l'article sans le reprendre dans ses motifs reste pertinent.
+  const vus = new Set(criteres.map((critere) => critere.cle));
+  for (const critere of criteresTrouves(
+    visa.join("\n"),
+    criteresElargis.filter((element) => element.visa === true),
+  )) {
+    if (vus.has(critere.cle)) continue;
+    criteres.push(critere);
+    vus.add(critere.cle);
+  }
   if (!forcer && !historique && criteres.length === 0) {
     return { retenue: false, motif: "hors_sujet" };
   }
