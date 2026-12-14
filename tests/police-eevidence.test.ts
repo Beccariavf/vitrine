@@ -98,6 +98,15 @@ describe("corpus police : paquet e-evidence", () => {
     assert.match(resultat.texte, /^Article 4 Autorité d’émission/);
   });
 
+  it("résout les noms courts du paquet e-evidence", () => {
+    const reglement = getArticle(ROOT, { document: "règlement e-evidence", numero: "4" });
+    assert.ok(reglement.trouve);
+    assert.equal(reglement.document, "32023R1543");
+    const directive = getArticle(ROOT, { document: "directive e-evidence", numero: "4" });
+    assert.ok(directive.trouve);
+    assert.equal(directive.document, "32023L1544");
+  });
+
   it("suit les trois CELEX à la veille et compte le paquet dans la préparation", () => {
     assert.deepEqual(
       actesSuivis()
@@ -121,10 +130,17 @@ describe("corpus police : paquet e-evidence", () => {
       nom: string;
       unites: number;
       documents: Array<{ document: string; unites: number }>;
+      couverture: { comptes: Record<string, number> };
     };
 
     assert.equal(manifeste.nom, "Directive police-justice et paquet e-evidence");
     assert.equal(manifeste.unites, 348);
+    assert.deepEqual(manifeste.couverture.comptes, {
+      documents: 3,
+      articles: 109,
+      considerants: 233,
+      annexes: 6,
+    });
     assert.deepEqual(
       manifeste.documents.map((document) => [document.document, document.unites]),
       [

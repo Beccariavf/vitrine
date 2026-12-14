@@ -167,7 +167,6 @@ const DEFINITIONS = [
   {
     nom: "police",
     libelle: "Directive police-justice et paquet e-evidence",
-    nomManifeste: "Directive police-justice et paquet e-evidence",
     type: "texte",
     gouvernance: ["personnelles"],
     famille: "textes",
@@ -181,7 +180,7 @@ const DEFINITIONS = [
     descriptionRecherche: "la directive police-justice et le paquet e-evidence",
     rangSite: 4,
     rangPerimetre: 4,
-    libellePerimetre: "directive 2016/680",
+    libellePerimetre: "directive 2016/680 et paquet e-evidence",
     ordreVeille: 14,
     sources: ["eurlex"],
     acteUe: true,

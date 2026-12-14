@@ -551,9 +551,9 @@ export function createServer(deps: ServerDeps): McpServer {
           .describe(
             "Restreint la recherche à un document : 32016R0679 (RGPD), 32024R1689 (AI Act), " +
               "32002L0058 (ePrivacy), 32016L0680 (directive police-justice), 32023R1543 (règlement " +
-              "e-evidence), 32023L1544 (directive e-evidence), 32018R1725, 32025R2518, " +
-              "32021D0914 (clauses " +
-              "contractuelles types, transfert), 32021D0915 (clauses contractuelles types, sous-traitance), " +
+              "e-evidence), 32023L1544 (directive e-evidence, représentants légaux), 32018R1725, " +
+              "32025R2518, 32021D0914 (clauses contractuelles types, transfert), 32021D0915 " +
+              "(clauses contractuelles types, sous-traitance), " +
               "32023R2854 (Data Act), 32022R0868 (DGA), 32019L1024 (directive Open Data), " +
               "32023R0138 (ensembles de forte valeur), 32018R1807 (libre circulation), " +
               "32026H2394 (recommandation clauses types), 32023R1622 (logos DGA), " +

@@ -438,6 +438,10 @@ describe("noms des actes de l'Union", () => {
     assert.deepEqual(documentsNommes("directive 2002/58/CE"), ["32002L0058"]);
     assert.deepEqual(documentsNommes("la directive police-justice"), ["32016L0680"]);
     assert.deepEqual(documentsNommes("directive (UE) 2016/680"), ["32016L0680"]);
+    assert.deepEqual(documentsNommes("le règlement e-evidence"), ["32023R1543"]);
+    assert.deepEqual(documentsNommes("règlement (UE) 2023/1543"), ["32023R1543"]);
+    assert.deepEqual(documentsNommes("la directive e-evidence"), ["32023L1544"]);
+    assert.deepEqual(documentsNommes("directive (UE) 2023/1544"), ["32023L1544"]);
     assert.deepEqual(documentsNommes("règlement (UE) 2018/1725"), ["32018R1725"]);
     assert.deepEqual(documentsNommes("le règlement procédural RGPD"), ["32025R2518"]);
     assert.deepEqual(documentsNommes("le RGPD et le règlement 2025/2518").sort(), ["32016R0679", "32025R2518"]);

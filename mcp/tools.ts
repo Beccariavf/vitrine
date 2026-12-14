@@ -487,6 +487,24 @@ const ALIAS_ACTES_UE: ReadonlyArray<{ document: string; texte: readonly RegExp[]
     compact: [/32016l0680/],
   },
   {
+    document: "32023R1543",
+    texte: [
+      /\breglement e ?evidence\b/,
+      /\breglement (?:ue )?(?:n )?2023 1543\b/,
+      /\b2023 1543\b/,
+    ],
+    compact: [/32023r1543/],
+  },
+  {
+    document: "32023L1544",
+    texte: [
+      /\bdirective e ?evidence\b/,
+      /\bdirective (?:ue )?(?:n )?2023 1544\b/,
+      /\b2023 1544\b/,
+    ],
+    compact: [/32023l1544/],
+  },
+  {
     document: "32018R1725",
     texte: [/\beudpr\b/, /\breglement (?:ue )?(?:n )?2018 1725\b/],
     compact: [/32018r1725/],
