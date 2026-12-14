@@ -245,13 +245,15 @@
       "cle": "cpp-requisitions",
       "libelle": "Code de procédure pénale, art. 60-1, 60-1-2, 77-1-1 et 99-3 (réquisitions de données)",
       "articles": "\\b(?:60 1(?: 2)?|77 1 1|99 3)\\b",
-      "contexte": "\\bcode de procedure penale\\b"
+      "contexte": "\\bcode de procedure penale\\b",
+      "visa": true
     },
     {
       "cle": "cpce-l34-1",
       "libelle": "CPCE, article L. 34-1 (conservation des données de connexion)",
       "articles": "\\bl 34 1\\b",
-      "contexte": "\\bcode des postes\\b"
+      "contexte": "\\bcode des postes\\b",
+      "visa": true
     },
     {
       "cle": "donnees-de-connexion",

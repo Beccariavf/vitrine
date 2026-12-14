@@ -178,6 +178,17 @@ describe("le filtre de pertinence de la Cour de cassation", () => {
       retenue: false,
       motif: "hors_sujet",
     });
+
+    const visaAncien = {
+      ...requisitions,
+      visa: [{ title: "Article L. 151-1 du code de commerce" }],
+      text: "La cour d'appel a condamné le prévenu pour vol simple.",
+    };
+    assert.deepEqual(
+      classerDecisionCc(visaAncien, DESCRIPTEUR),
+      { retenue: false, motif: "hors_sujet" },
+      "seuls les critères qui le déclarent lisent le visa",
+    );
   });
 
   it("rend le visa puis les fragments du texte, tous citables", () => {

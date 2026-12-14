@@ -3899,6 +3899,524 @@
       "status": 200,
       "durationMs": 70,
       "at": "2026-12-14T14:51:43.990Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 497,
+      "at": "2026-12-14T15:20:07.109Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 369,
+      "at": "2026-12-14T15:20:07.576Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 482,
+      "at": "2026-12-14T15:20:08.188Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 277,
+      "at": "2026-12-14T15:20:08.477Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 353,
+      "at": "2026-12-14T15:20:08.840Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 383,
+      "at": "2026-12-14T15:20:09.236Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 181,
+      "at": "2026-12-14T15:20:09.431Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 513,
+      "at": "2026-12-14T15:20:09.945Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 249,
+      "at": "2026-12-14T15:20:10.199Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 295,
+      "at": "2026-12-14T15:20:10.538Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 307,
+      "at": "2026-12-14T15:20:10.850Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 458,
+      "at": "2026-12-14T15:20:11.313Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 393,
+      "at": "2026-12-14T15:20:11.733Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 451,
+      "at": "2026-12-14T15:20:12.246Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 484,
+      "at": "2026-12-14T15:20:12.731Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 410,
+      "at": "2026-12-14T15:20:13.152Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 503,
+      "at": "2026-12-14T15:20:13.665Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 309,
+      "at": "2026-12-14T15:20:13.979Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 538,
+      "at": "2026-12-14T15:20:14.518Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 340,
+      "at": "2026-12-14T15:20:14.879Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 239,
+      "at": "2026-12-14T15:20:15.141Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 367,
+      "at": "2026-12-14T15:20:15.520Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 222,
+      "at": "2026-12-14T15:20:15.799Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 95,
+      "at": "2026-12-14T15:20:15.898Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 198,
+      "at": "2026-12-14T15:20:16.096Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 172,
+      "at": "2026-12-14T15:20:16.277Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 424,
+      "at": "2026-12-14T15:20:16.704Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 505,
+      "at": "2026-12-14T15:20:17.211Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 326,
+      "at": "2026-12-14T15:20:17.542Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 149,
+      "at": "2026-12-14T15:20:17.692Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 234,
+      "at": "2026-12-14T15:20:17.927Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 308,
+      "at": "2026-12-14T15:20:18.239Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 283,
+      "at": "2026-12-14T15:20:18.530Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 259,
+      "at": "2026-12-14T15:20:18.797Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 284,
+      "at": "2026-12-14T15:20:19.139Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 236,
+      "at": "2026-12-14T15:20:19.383Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 197,
+      "at": "2026-12-14T15:20:19.591Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 322,
+      "at": "2026-12-14T15:20:19.924Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 238,
+      "at": "2026-12-14T15:20:20.198Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 324,
+      "at": "2026-12-14T15:20:20.533Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 320,
+      "at": "2026-12-14T15:20:20.856Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 171,
+      "at": "2026-12-14T15:20:21.032Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 205,
+      "at": "2026-12-14T15:20:21.239Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 142,
+      "at": "2026-12-14T15:20:21.381Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 281,
+      "at": "2026-12-14T15:20:21.662Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 415,
+      "at": "2026-12-14T15:20:22.128Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 344,
+      "at": "2026-12-14T15:20:22.472Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 321,
+      "at": "2026-12-14T15:20:22.851Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 444,
+      "at": "2026-12-14T15:20:23.304Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 241,
+      "at": "2026-12-14T15:20:23.584Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 429,
+      "at": "2026-12-14T15:20:24.014Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 475,
+      "at": "2026-12-14T15:20:24.492Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 386,
+      "at": "2026-12-14T15:20:24.880Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 262,
+      "at": "2026-12-14T15:20:25.143Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 419,
+      "at": "2026-12-14T15:20:25.604Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 400,
+      "at": "2026-12-14T15:20:26.007Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 577,
+      "at": "2026-12-14T15:20:26.597Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 246,
+      "at": "2026-12-14T15:20:26.849Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 208,
+      "at": "2026-12-14T15:20:27.057Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 180,
+      "at": "2026-12-14T15:20:27.237Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 509,
+      "at": "2026-12-14T15:20:27.746Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 499,
+      "at": "2026-12-14T15:20:28.260Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 448,
+      "at": "2026-12-14T15:20:28.721Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 440,
+      "at": "2026-12-14T15:20:29.175Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 329,
+      "at": "2026-12-14T15:20:29.509Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 389,
+      "at": "2026-12-14T15:20:29.907Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 401,
+      "at": "2026-12-14T15:20:30.311Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 120,
+      "at": "2026-12-14T15:20:30.434Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 185,
+      "at": "2026-12-14T15:20:30.619Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 187,
+      "at": "2026-12-14T15:20:30.834Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 624,
+      "at": "2026-12-14T15:20:31.458Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 241,
+      "at": "2026-12-14T15:20:31.728Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 259,
+      "at": "2026-12-14T15:20:31.991Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 311,
+      "at": "2026-12-14T15:20:32.311Z"
     }
   ]
 }
