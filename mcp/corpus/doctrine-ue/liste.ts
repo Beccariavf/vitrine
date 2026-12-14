@@ -22,10 +22,14 @@ export type TypeDoctrineUe =
   | "projet_lignes_directrices"
   | "code_de_bonne_pratique"
   | "modele"
-  | "questions_reponses";
+  | "questions_reponses"
+  | "proposition_legislative";
 
-/** État du document : version finale adoptée, ou projet soumis à consultation. */
-export type StatutDoctrineUe = "final" | "projet";
+/**
+ * État du document : version finale adoptée, projet soumis à consultation, ou
+ * proposition législative adoptée par un acte nommé.
+ */
+export type StatutDoctrineUe = "final" | "projet" | "proposition_adoptee";
 
 /** D'où vient la date du document. */
 export type DateSourceDoctrineUe = "document" | "page" | "extraction";
@@ -63,6 +67,8 @@ export type DocumentDoctrineUe = {
   remplace?: string[];
   /** Version finale qui remplace ce projet. */
   remplace_par?: string;
+  /** CELEX de l'acte adopté issu de la proposition (`statut: proposition_adoptee`). */
+  adoptee_par?: string;
   /**
    * Page vivante : son contenu peut être réédité sous la même URL. Un contenu
    * inchangé garde sa date ; une réédition prend la date de la passe.
@@ -113,10 +119,11 @@ export const LIBELLES_TYPE: Record<TypeDoctrineUe, string> = {
   code_de_bonne_pratique: "Codes de bonne pratique",
   modele: "Modèles",
   questions_reponses: "Questions-réponses",
+  proposition_legislative: "Proposition législative",
 };
 
 const TYPES: readonly TypeDoctrineUe[] = Object.keys(LIBELLES_TYPE) as TypeDoctrineUe[];
-const STATUTS: readonly StatutDoctrineUe[] = ["final", "projet"];
+const STATUTS: readonly StatutDoctrineUe[] = ["final", "projet", "proposition_adoptee"];
 const SOURCES_DATE: readonly DateSourceDoctrineUe[] = ["document", "page", "extraction"];
 const FORMATS: readonly FormatDoctrineUe[] = ["pdf", "html", "cellar"];
 
@@ -212,6 +219,21 @@ export function validerDescripteur(descripteur: DescripteurDoctrineUe): void {
     }
     if (document.licence !== undefined && document.licence.trim() === "") {
       erreurs.push(`${nom} : licence vide`);
+    }
+    if (
+      document.statut === "proposition_adoptee" &&
+      (document.adoptee_par ?? "").trim() === ""
+    ) {
+      erreurs.push(`${nom} : statut proposition_adoptee sans adoptee_par`);
+    }
+    if (document.adoptee_par !== undefined && document.statut !== "proposition_adoptee") {
+      erreurs.push(`${nom} : adoptee_par hors statut proposition_adoptee`);
+    }
+    if (document.type === "proposition_legislative" && document.statut !== "proposition_adoptee") {
+      erreurs.push(`${nom} : proposition_legislative hors statut proposition_adoptee`);
+    }
+    if (document.statut === "proposition_adoptee" && document.type !== "proposition_legislative") {
+      erreurs.push(`${nom} : statut proposition_adoptee hors type proposition_legislative`);
     }
   }
 

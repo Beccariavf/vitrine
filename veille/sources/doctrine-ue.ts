@@ -1,6 +1,7 @@
 /**
  * Veille de la doctrine de la Commission : lignes directrices, codes de bonne
- * pratique, modèles et questions-réponses sur l'IA et les données.
+ * pratique, modèles, questions-réponses et propositions législatives sur l'IA
+ * et les données.
  *
  * Aucun flux de documents n'existe : les seuls fils de la Commission
  * (`digital-strategy.ec.europa.eu/en/rss.xml` et ses équivalents) ne portent que

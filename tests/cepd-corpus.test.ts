@@ -1062,19 +1062,23 @@ describe("la synchronisation CEPD", () => {
 
     // Planchers : une resynchronisation fait croître le corpus CEPD.
     assert.ok(
-      manifeste.documents >= 332,
-      `documents CEPD : ${manifeste.documents}, moins que les 332 du 09/12`,
+      manifeste.documents >= 333,
+      `documents CEPD : ${manifeste.documents}, moins que les 333 du 14/12`,
     );
     assert.ok(
-      manifeste.fragments >= 20542,
-      `fragments CEPD : ${manifeste.fragments}, moins que les 20 542 du 09/12`,
+      manifeste.fragments >= 20649,
+      `fragments CEPD : ${manifeste.fragments}, moins que les 20 649 du 14/12`,
+    );
+    assert.equal(
+      manifeste.documents_types["opinion-232018-on-commission-proposals-on-european-production-and"],
+      "avis_legislatif",
     );
 
     // Répartition par type : planchers et somme cohérente avec les totaux.
     const planchersParType: Readonly<Record<string, readonly [number, number]>> = {
       lignes_directrices: [43, 6914],
       avis_art64: [265, 7803],
-      avis_legislatif: [2, 222],
+      avis_legislatif: [3, 329],
       decision_art65: [12, 4571],
       recommandation: [9, 841],
       g29_repris: [1, 191],

@@ -1,6 +1,6 @@
 # Couverture des corpus
 
-Comptes lus dans les `manifest.json` du 14 novembre 2026 (13 novembre pour les corpus inchangés, 15 novembre pour `metadonnees`, 11 décembre pour `hal`, 14 décembre pour `police`, 25 novembre pour `aiact`, `donnees`, `sante_ue`, `frontieres`, `cnil`, `cepd`, `cada` et `doctrine_ue`, 14 décembre 2026 pour `cc` et `cjue` après #194), jamais recopiés depuis un autre rapport.
+Comptes lus dans les `manifest.json` du 14 novembre 2026 (13 novembre pour les corpus inchangés, 15 novembre pour `metadonnees`, 11 décembre pour `hal`, 14 décembre pour `police`, 25 novembre pour `aiact`, `donnees`, `sante_ue`, `frontieres`, `cnil` et `cada`, 14 décembre 2026 pour `cc` et `cjue` après #194 et pour `cepd` et `doctrine_ue` après #195), jamais recopiés depuis un autre rapport.
 
 | Corpus | Documents | Fragments | Période | Source | Licence |
 |---|---:|---:|---|---|---|
@@ -19,11 +19,11 @@ Comptes lus dans les `manifest.json` du 14 novembre 2026 (13 novembre pour les c
 | `preparation` | 12 propositions + 135 affaires pendantes | 147 (12 propositions, 135 affaires ; 37 affaires présumées) | propositions 2022-03-22 → 2026-11-11 ; affaires 2019-01-07 → 2026-10-02 | CELLAR / EUR-Lex, SPARQL et communications du Journal officiel en XHTML | Décision 2011/833/UE (CC BY 4.0) |
 | `ce` | 1 594 | 20 774 | 1982-03-12 → 2026-10-27 | DILA — JADE, fonds `publie` et `inedit` | Licence Ouverte 2.0 (Etalab) |
 | `constit` | 108 | 5 775 | 1982-12-14 → 2026-08-14 | DILA — CONSTIT, XML Légifrance | Licence Ouverte 2.0 (Etalab) |
-| `cepd` | 330 (dont 2 avis législatifs hors sitemap) | 20 509 (dont 222) | 2018-04-11 → 2026-11-10 | CEPD, sitemap des pages `_fr` et `_en` et PDF | Régime ouvert (notice de copyright du CEPD) |
+| `cepd` | 333 (dont 3 avis législatifs hors sitemap) | 20 649 (dont 329) | 2018-04-11 → 2026-11-10 | CEPD, sitemap des pages `_fr` et `_en` et PDF | Régime ouvert (notice de copyright du CEPD) |
 | `cc` | 711 | 15 267 | 1986-07-21 → 2026-12-03 | PISTE — Judilibre `/search` et `/decision` | Licence Ouverte 2.0 (Etalab) et CGU Judilibre |
 | `cjue` | 308 | 29 223 | 1999-10-14 → 2026-12-09 | CELLAR / EUR-Lex — SPARQL `PDON` + notions `4.11.01` et `2.04` + 9 CELEX (dont 2023/1543 et 2023/1544 dans les actes cités), XHTML français puis anglais, repli HTML patrimonial | Décision 2011/833/UE (CC BY 4.0) |
 | `metadonnees` | 1 595 identifiants (1 597 notices) | 1 597 notices, aucun texte | 2018-09-12 → 2026-08-10 | CEPD — registre des décisions définitives du guichet unique (art. 60 RGPD) ; source CEDH (HUDOC) arrêtée, motif au manifeste | Notice de copyright du CEPD |
-| `doctrine_ue` | 22 (5 lignes directrices, 5 projets, 4 codes de bonne pratique, 3 modèles, 5 questions-réponses) | 2 919 | actes du 2025-07-10 au 2026-11-12 ; liste de référence consultée le 2026-11-25 ; 2 formulaires DOCX non récupérés, 8 pages écartées | Commission (DG CNECT) — pages et PDF `digital-strategy.ec.europa.eu`, `ec.europa.eu`, guichet unique, CELLAR `52026XC06005` | CC BY 4.0 — décision 2011/833/UE, marquage par fragment |
+| `doctrine_ue` | 24 (5 lignes directrices, 5 projets, 4 codes de bonne pratique, 3 modèles, 5 questions-réponses, 2 propositions législatives) | 3 284 | propositions du 2018-04-17 ; autres actes du 2025-07-10 au 2026-11-12, pages vivantes datées au 2026-12-09 ; liste de référence consultée le 2026-11-25 ; 2 formulaires DOCX non récupérés, 9 pages écartées ; avis EDPS 7/2019 hors corpus (aucune source ne couvre l'EDPS) | Commission (DG CNECT) — pages et PDF `digital-strategy.ec.europa.eu`, `ec.europa.eu`, guichet unique, CELLAR `52026XC06005`, `52018PC0225`, `52018PC0226` | CC BY 4.0 — décision 2011/833/UE, marquage par fragment |
 
 ## Détail `ce`
 
@@ -113,7 +113,8 @@ Comptes lus dans les `manifest.json` du 14 novembre 2026 (13 novembre pour les c
 - 22 entrées écartées, toutes motivées (dont deux pages courtes, doublons de WP242 et WP260) : 7 sans PDF, 3 versions obsolètes (doublons anglais d'un même numéro), 2 où la page ne sert que l'annexe, 1 PDF sans rapport avec le document (WP242, dont la pièce jointe est une décision danoise) et 9 documents de la liste d'endossement du G29 (8 hébergés hors du site du CEPD, WP263 porté par un document EDPB hors des rubriques). 10 sont comptés `documents_sans_texte_ecartes`.
 - La page d'endossement du G29 (16 documents) est rapprochée du corpus : 6 retenus, dont WP260 et cinq WP (259, 250, 244, 264, 256) représentés par leur successeur EDPB (`successeurs: 5`) ; 10 écartés, dont 8 hébergés sur `ec.europa.eu`, hors de la notice de copyright du CEPD.
 - Licence : régime ouvert de la notice de copyright du CEPD ; chaque fragment porte son URL de page et son chemin `CEPD > <type> > <titre>`, et le serveur ne produit aucun résumé.
-- Ajout du 25 novembre 2026 (#135) : deux avis législatifs hors sitemap, opinion 3/2019 (essais cliniques, 23 janvier 2019) et avis conjoint CEPD-CEPS 03/2022 (EHDS, 12 juillet 2022), déclarés dans `documents_supplementaires` avec le type `avis_legislatif`. `npm run cepd:sync -- --supplementaires` les a ajoutés sans relire les 328 documents du sitemap : 222 fragments ajoutés, 0 unité modifiée ou supprimée. Les deux PDF servis sont français (156 `fr`, 174 `en`).
+- Ajout du 25 novembre 2026 (#135) : deux avis législatifs hors sitemap, opinion 3/2019 (essais cliniques, 23 janvier 2019) et avis conjoint CEPD-CEPS 03/2022 (EHDS, 12 juillet 2022), déclarés dans `documents_supplementaires` avec le type `avis_legislatif`. `npm run cepd:sync -- --supplementaires` les a ajoutés sans relire les 328 documents du sitemap : 222 fragments ajoutés, 0 unité modifiée ou supprimée. Les deux PDF servis sont français.
+- Ajout du 14 décembre 2026 (#195) : avis 23/2018 du CEPD sur les propositions e-evidence (26 septembre 2018), déclaré dans `documents_supplementaires` par sa page française `…/opinion-232018-on-commission-proposals-on-european-production-and_fr` et son PDF français. `npm run cepd:sync -- --supplementaires` a ajouté 1 document et 107 fragments (3 avis législatifs, 329 fragments ; 157 `fr`, 176 `en`) sans relire les 332 documents déjà présents (20 542 fragments inchangés).
 
 ## Détail `cnil`
 

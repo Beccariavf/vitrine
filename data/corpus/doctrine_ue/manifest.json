@@ -1,9 +1,9 @@
 {
   "corpus": "doctrine_ue",
   "nom": "Doctrine de la Commission",
-  "titre": "Lignes directrices, codes de bonne pratique, modèles et questions-réponses de la Commission européenne sur l'IA et les données",
-  "consulte_le": "2026-12-09",
-  "date_extraction": "2026-12-09",
+  "titre": "Lignes directrices, codes de bonne pratique, modèles, questions-réponses et propositions législatives de la Commission européenne sur l'IA et les données",
+  "consulte_le": "2026-12-14",
+  "date_extraction": "2026-12-14",
   "liste_reference": [
     {
       "titre": "AI Act — cadre réglementaire et lignes directrices",
@@ -26,15 +26,16 @@
       "consulte_le": "2026-11-25"
     }
   ],
-  "documents_liste": 24,
-  "documents": 22,
-  "fragments": 2918,
+  "documents_liste": 26,
+  "documents": 24,
+  "fragments": 3284,
   "types": {
     "lignes_directrices": 5,
     "projet_lignes_directrices": 5,
     "code_de_bonne_pratique": 4,
     "modele": 3,
-    "questions_reponses": 5
+    "questions_reponses": 5,
+    "proposition_legislative": 2
   },
   "documents_par_type": {
     "lignes_directrices": [
@@ -556,6 +557,56 @@
         "licence_url": "https://creativecommons.org/licenses/by/4.0/deed.fr",
         "source": "Source : Commission européenne"
       }
+    ],
+    "proposition_legislative": [
+      {
+        "cle": "proposition-reglement-preuves-electroniques",
+        "slug": "proposition-reglement-preuves-electroniques",
+        "type": "proposition_legislative",
+        "type_libelle": "Proposition législative",
+        "titre": "Proposition de règlement du Parlement européen et du Conseil relatif aux injonctions européennes de production et de conservation de preuves électroniques en matière pénale",
+        "titre_source": "COM(2018) 225 final",
+        "statut": "proposition_adoptee",
+        "date_acte": "2018-04-17",
+        "date_source": "document",
+        "date_publication": "2018-04-17",
+        "version": "COM(2018) 225 final",
+        "langue": "fr",
+        "format": "cellar",
+        "url": "https://publications.europa.eu/resource/celex/52018PC0225",
+        "url_texte": "https://publications.europa.eu/resource/celex/52018PC0225",
+        "snapshot": "2a4dfd2312dfa857116c555693bac1073bb10759e8a1f9644c2ef4b6d2ee2419",
+        "date_extraction": "2026-12-14",
+        "fragments": 252,
+        "licence": "CC BY 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by/4.0/deed.fr",
+        "source": "Source : Commission européenne",
+        "adoptee_par": "32023R1543"
+      },
+      {
+        "cle": "proposition-directive-representants-legaux",
+        "slug": "proposition-directive-representants-legaux",
+        "type": "proposition_legislative",
+        "type_libelle": "Proposition législative",
+        "titre": "Proposition de directive du Parlement européen et du Conseil établissant des règles harmonisées concernant la désignation de représentants légaux aux fins de la collecte de preuves en matière pénale",
+        "titre_source": "COM(2018) 226 final",
+        "statut": "proposition_adoptee",
+        "date_acte": "2018-04-17",
+        "date_source": "document",
+        "date_publication": "2018-04-17",
+        "version": "COM(2018) 226 final",
+        "langue": "fr",
+        "format": "cellar",
+        "url": "https://publications.europa.eu/resource/celex/52018PC0226",
+        "url_texte": "https://publications.europa.eu/resource/celex/52018PC0226",
+        "snapshot": "3d18bcb81cc5b051c506a8ae86fa3d8272ddd20ff09bcdd7c063d837d7eed202",
+        "date_extraction": "2026-12-14",
+        "fragments": 114,
+        "licence": "CC BY 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by/4.0/deed.fr",
+        "source": "Source : Commission européenne",
+        "adoptee_par": "32023L1544"
+      }
     ]
   },
   "non_recuperes": [
@@ -630,16 +681,16 @@
   "source": "Source : Commission européenne",
   "couverture": {
     "source": "Commission européenne — Bureau de l'IA (DG CNECT) et DG CNECT pour le Data Act",
-    "date_liste": "2026-12-09",
-    "date_extraction": "2026-12-09",
+    "date_liste": "2026-12-14",
+    "date_extraction": "2026-12-14",
     "pages_reference": [
       "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai",
       "https://digital-strategy.ec.europa.eu/en/news/supporting-implementation-ai-act-clear-guidelines",
       "https://ai-act-service-desk.ec.europa.eu/en",
       "https://digital-strategy.ec.europa.eu/en/policies/data-act"
     ],
-    "documents_liste": 24,
-    "documents": 22,
+    "documents_liste": 26,
+    "documents": 24,
     "non_recuperes": 2,
     "documents_ecartes": 9,
     "remplacements": 1,

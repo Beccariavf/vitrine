@@ -1,7 +1,7 @@
 /**
  * Synchronise le corpus `doctrine_ue` : lignes directrices, codes de bonne
- * pratique, modèles et questions-réponses de la Commission européenne sur l'IA
- * et les données.
+ * pratique, modèles, questions-réponses et propositions législatives de la
+ * Commission européenne sur l'IA et les données.
  *
  * La liste est explicite (descripteur `descripteur.json`) : aucun document
  * n'entre par découverte automatique. Chaque document est récupéré depuis sa
@@ -79,6 +79,7 @@ export type DocumentManifeste = {
   source: string;
   remplace?: string[];
   remplace_par?: string;
+  adoptee_par?: string;
 };
 
 export type Remplacement = { projet: string; finale: string };
@@ -134,6 +135,11 @@ export type SyncDoctrineUeOptions = {
   pauseEntreMs?: number;
   /** Force la relecture de toutes les sources, sans attendre l'expiration du cache. */
   rafraichir?: boolean;
+  /**
+   * N'ajoute que les documents absents du corpus existant, sans relire ni
+   * remplacer les documents déjà présents.
+   */
+  incremental?: boolean;
   /** Durée de validité du cache, en jours ; par défaut celle du descripteur. */
   validite_jours?: number;
   /** Extraction injectable : les tests la remplacent par un texte de fixture. */
@@ -212,15 +218,30 @@ export async function extraireTextePdf(octets: Uint8Array, url: string): Promise
   return texte;
 }
 
-/** Rend le XHTML français d'un acte du Journal officiel depuis CELLAR. */
+/**
+ * Rend le XHTML français d'un acte du Journal officiel depuis CELLAR. Une
+ * réponse 300 liste les manifestations du même dossier : le premier flux
+ * documentaire (DOC_1, partie acte avec son exposé des motifs) est suivi.
+ */
 async function lireCellarCellar(celex: string): Promise<string> {
-  const reponse = await fetch(`https://publications.europa.eu/resource/celex/${celex}`, {
-    headers: {
-      Accept: "application/xhtml+xml",
-      "Accept-Language": "fra",
-      "user-agent": AGENT,
-    },
-  });
+  const entetes = {
+    Accept: "application/xhtml+xml",
+    "Accept-Language": "fra",
+    "user-agent": AGENT,
+  };
+  const url = `https://publications.europa.eu/resource/celex/${celex}`;
+  let reponse = await fetch(url, { headers: entetes });
+  if (reponse.status === 300) {
+    const choix = await reponse.text();
+    const liens = [...choix.matchAll(/href="(https?:\/\/[^"]+\/DOC_\d+)"/g)].map(
+      (trouve) => trouve[1] ?? "",
+    );
+    const cible = liens.find((lien) => lien !== "");
+    if (cible === undefined) {
+      throw new Error(`CELLAR ${celex} : réponse 300 sans manifestation`);
+    }
+    reponse = await fetch(cible.replace(/^http:\/\//, "https://"), { headers: entetes });
+  }
   if (!reponse.ok) throw new Error(`CELLAR ${celex} : HTTP ${reponse.status}`);
   return reponse.text();
 }
@@ -348,6 +369,16 @@ function lireDocumentsPrecedents(rootDir: string): Map<string, DocumentPrecedent
   return documents;
 }
 
+/** Unités déjà écrites ; absentes, elles valent une liste vide. */
+function lireUnitesExistantes(rootDir: string): Unite[] {
+  const cheminUnites = join(rootDir, DOSSIER_CORPUS, "unites.jsonl");
+  if (!existsSync(cheminUnites)) return [];
+  return readFileSync(cheminUnites, "utf8")
+    .split("\n")
+    .filter((ligne) => ligne.trim() !== "")
+    .map((ligne) => JSON.parse(ligne) as Unite);
+}
+
 /** Une ressource lue : son texte, son empreinte et la source effective. */
 type Ressource = { texte: string; snapshot: string; source: string };
 
@@ -415,6 +446,14 @@ export async function syncDoctrineUe(
   );
   const extraireTexte = options.extraireTexte ?? extraireTextePdf;
   const precedents = lireDocumentsPrecedents(rootDir);
+  const incremental = options.incremental === true && options.rafraichir !== true;
+  const existantesCorpus = incremental ? lireUnitesExistantes(rootDir) : [];
+  const unitesExistantes = new Map<string, Unite[]>();
+  for (const unite of existantesCorpus) {
+    const liste = unitesExistantes.get(unite.document) ?? [];
+    liste.push(unite);
+    unitesExistantes.set(unite.document, liste);
+  }
 
   const documentsParType: Record<TypeDoctrineUe, DocumentManifeste[]> = {
     lignes_directrices: [],
@@ -422,12 +461,21 @@ export async function syncDoctrineUe(
     code_de_bonne_pratique: [],
     modele: [],
     questions_reponses: [],
+    proposition_legislative: [],
   };
   const nonRecuperes: NonRecupere[] = [...(descripteur.non_recuperes ?? [])];
   const unites: Unite[] = [];
-  const remplacements: Remplacement[] = [];
 
   for (const document of descripteur.documents) {
+    const existantes = incremental ? unitesExistantes.get(document.cle) : undefined;
+    const precedentCorpus = incremental ? precedents.get(document.cle) : undefined;
+    if (existantes !== undefined && existantes.length > 0 && precedentCorpus !== undefined) {
+      unites.push(...existantes);
+      const typePrecedent =
+        precedentCorpus.type in documentsParType ? precedentCorpus.type : document.type;
+      documentsParType[typePrecedent].push(precedentCorpus);
+      continue;
+    }
     let ressource: Ressource;
     try {
       ressource = await lireDocument(document, telechargeur, extraireTexte);
@@ -488,10 +536,20 @@ export async function syncDoctrineUe(
       source: descripteur.source,
       ...(document.remplace === undefined ? {} : { remplace: [...document.remplace] }),
       ...(document.remplace_par === undefined ? {} : { remplace_par: document.remplace_par }),
+      ...(document.adoptee_par === undefined ? {} : { adoptee_par: document.adoptee_par }),
     };
     documentsParType[document.type].push(entree);
-    if (document.remplace_par !== undefined) {
-      remplacements.push({ projet: document.cle, finale: document.remplace_par });
+  }
+
+  const entreesRetenues = new Map<string, DocumentManifeste>();
+  for (const liste of Object.values(documentsParType)) {
+    for (const entree of liste) entreesRetenues.set(entree.cle, entree);
+  }
+  const remplacements: Remplacement[] = [];
+  for (const document of descripteur.documents) {
+    const entree = entreesRetenues.get(document.cle);
+    if (entree?.remplace_par !== undefined) {
+      remplacements.push({ projet: entree.cle, finale: entree.remplace_par });
     }
   }
 
@@ -590,6 +648,7 @@ function valeurDe(nom: string, argv: string[]): string | undefined {
 async function main(argv: string[]): Promise<void> {
   const dryRun = argv.includes("--dry-run");
   const rafraichir = argv.includes("--refresh");
+  const incremental = argv.includes("--incremental");
   const rootDir = valeurDe("--root", argv);
   const descripteur = valeurDe("--descripteur", argv);
   const date = valeurDe("--date", argv);
@@ -601,6 +660,7 @@ async function main(argv: string[]): Promise<void> {
       ...(date === undefined ? {} : { date }),
       dryRun,
       rafraichir,
+      incremental,
     });
     process.stderr.write(
       `${resultat.documents} document(s), ${resultat.fragments} fragment(s), ` +
