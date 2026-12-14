@@ -26,6 +26,12 @@ const DESCRIPTEUR_AIAct = JSON.parse(
 
 const FIXTURE_POLICE_PATH = fileURLToPath(new URL("./fixtures/eurlex/police-consolide.xhtml", import.meta.url));
 const FIXTURE_POLICE_ORIGINE_PATH = fileURLToPath(new URL("./fixtures/eurlex/police-origine.xhtml", import.meta.url));
+const FIXTURE_EVIDENCE_REGLEMENT_PATH = fileURLToPath(
+  new URL("./fixtures/eurlex/police-eevidence-reglement.xhtml", import.meta.url),
+);
+const FIXTURE_EVIDENCE_DIRECTIVE_PATH = fileURLToPath(
+  new URL("./fixtures/eurlex/police-eevidence-directive.xhtml", import.meta.url),
+);
 
 function tempRoot(): string {
   return mkdtempSync(join(tmpdir(), "vitrine-corpus-"));
@@ -231,7 +237,7 @@ describe("les descripteurs", () => {
         "eprivacy", "eudpr",
         "frontieres", "frontieres", "frontieres", "frontieres", "frontieres", "frontieres",
         "frontieres", "frontieres", "frontieres", "frontieres",
-        "police", "rgpd", "rgpdproc",
+        "police", "police", "police", "rgpd", "rgpdproc",
         "sante_ue", "sante_ue", "sante_ue", "sante_ue", "sante_ue",
       ],
     );
@@ -340,12 +346,19 @@ describe("buildCorpusSet", () => {
       const resultats = await buildCorpusSet({
         rootDir: root,
         document: "police",
-        fixturePath: FIXTURE_POLICE_PATH,
+        fixtures: {
+          "32016L0680": FIXTURE_POLICE_PATH,
+          "32023R1543": FIXTURE_EVIDENCE_REGLEMENT_PATH,
+          "32023L1544": FIXTURE_EVIDENCE_DIRECTIVE_PATH,
+        },
         origineFixturePath: FIXTURE_POLICE_ORIGINE_PATH,
       });
 
-      assert.equal(resultats.length, 1);
-      assert.equal(resultats[0]?.unites.length, 172);
+      assert.equal(resultats.length, 3);
+      assert.equal(
+        resultats.reduce((total, resultat) => total + resultat.unites.length, 0),
+        348,
+      );
       assert.ok(existsSync(join(root, "data", "corpus", "police", "unites.jsonl")));
       assert.equal(existsSync(join(root, "data", "corpus", "rgpd")), false);
     } finally {

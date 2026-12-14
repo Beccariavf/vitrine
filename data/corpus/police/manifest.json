@@ -1,38 +1,134 @@
 {
-  "document": "32016L0680",
-  "titre": "Directive (UE) 2016/680 du Parlement européen et du Conseil du 27 avril 2016 relative à la protection des personnes physiques à l'égard du traitement des données à caractère personnel par les autorités compétentes à des fins de prévention et de détection des infractions pénales, d'enquêtes et de poursuites en la matière ou d'exécution de sanctions pénales, et à la libre circulation de ces données, et abrogeant la décision-cadre 2008/977/JAI du Conseil",
-  "langue": "fra",
-  "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:02016L0680-20160504",
-  "licence": "Réutilisation autorisée par la décision 2011/833/UE (CC BY 4.0)",
-  "date_acte": "2016-04-27",
-  "date_publication": "2016-05-04",
-  "date_debut": "2016-05-05",
-  "date_fin": null,
-  "statut": "en_vigueur",
-  "version": "02016L0680-20160504",
-  "date_consolidation": "2016-05-04",
-  "snapshot": "1d47f325e999f17c2c2e756ccd37cb980c55e0553ec1c63f8db691b4c937dd3c.xhtml",
-  "considerants_source": "32016L0680",
-  "snapshot_considerants": "1d8d35ed9d35bc00198f392bc67c71f751cead9cd19e70c2a8f386b61989dc47.xhtml",
-  "unites": 172,
-  "couverture": {
-    "source": "CELLAR — publications.europa.eu/resource/celex/02016L0680-20160504",
-    "date_publication": "2016-05-04",
-    "bornes": {
-      "debut": "2016-05-05",
-      "fin": null
+  "corpus": "police",
+  "nom": "Directive police-justice et paquet e-evidence",
+  "documents": [
+    {
+      "document": "32016L0680",
+      "titre": "Directive (UE) 2016/680 du Parlement européen et du Conseil du 27 avril 2016 relative à la protection des personnes physiques à l'égard du traitement des données à caractère personnel par les autorités compétentes à des fins de prévention et de détection des infractions pénales, d'enquêtes et de poursuites en la matière ou d'exécution de sanctions pénales, et à la libre circulation de ces données, et abrogeant la décision-cadre 2008/977/JAI du Conseil",
+      "langue": "fra",
+      "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:02016L0680-20160504",
+      "licence": "Réutilisation autorisée par la décision 2011/833/UE (CC BY 4.0)",
+      "date_acte": "2016-04-27",
+      "date_publication": "2016-05-04",
+      "date_debut": "2016-05-05",
+      "date_fin": null,
+      "statut": "en_vigueur",
+      "version": "02016L0680-20160504",
+      "date_consolidation": "2016-05-04",
+      "snapshot": "1d47f325e999f17c2c2e756ccd37cb980c55e0553ec1c63f8db691b4c937dd3c.xhtml",
+      "considerants_source": "32016L0680",
+      "snapshot_considerants": "1d8d35ed9d35bc00198f392bc67c71f751cead9cd19e70c2a8f386b61989dc47.xhtml",
+      "unites": 172,
+      "couverture": {
+        "source": "CELLAR — publications.europa.eu/resource/celex/02016L0680-20160504",
+        "date_publication": "2016-05-04",
+        "bornes": {
+          "debut": "2016-05-05",
+          "fin": null
+        },
+        "statut": "en_vigueur",
+        "types_retenus": [
+          "article",
+          "considérant"
+        ],
+        "exclusions": [],
+        "comptes": {
+          "articles": 65,
+          "considerants": 107
+        },
+        "version": "02016L0680-20160504",
+        "date_consolidation": "2016-05-04"
+      }
     },
-    "statut": "en_vigueur",
+    {
+      "document": "32023L1544",
+      "titre": "Directive (UE) 2023/1544 du Parlement européen et du Conseil du 12 juillet 2023 établissant des règles harmonisées concernant la désignation d'établissements désignés et de représentants légaux aux fins de l'obtention de preuves électroniques dans le cadre des procédures pénales",
+      "langue": "fra",
+      "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32023L1544",
+      "licence": "Réutilisation autorisée par la décision 2011/833/UE (CC BY 4.0)",
+      "date_acte": "2023-07-12",
+      "date_publication": "2023-07-28",
+      "date_debut": "2023-08-17",
+      "date_fin": null,
+      "statut": "en_vigueur",
+      "version": "32023L1544",
+      "date_consolidation": null,
+      "snapshot": "6a039580e35483747716a654811dd9bf506e542095adf56f55b76ddfd4c58065.xhtml",
+      "unites": 34,
+      "couverture": {
+        "source": "CELLAR — publications.europa.eu/resource/celex/32023L1544",
+        "date_publication": "2023-07-28",
+        "bornes": {
+          "debut": "2023-08-17",
+          "fin": null
+        },
+        "statut": "en_vigueur",
+        "types_retenus": [
+          "article",
+          "considérant"
+        ],
+        "exclusions": [],
+        "comptes": {
+          "articles": 10,
+          "considerants": 24
+        },
+        "version": "32023L1544",
+        "date_consolidation": null
+      }
+    },
+    {
+      "document": "32023R1543",
+      "titre": "Règlement (UE) 2023/1543 du Parlement européen et du Conseil du 12 juillet 2023 relatif aux injonctions européennes de production et aux injonctions européennes de conservation concernant les preuves électroniques dans le cadre des procédures pénales et aux fins de l'exécution de peines privatives de liberté prononcées à l'issue d'une procédure pénale",
+      "langue": "fra",
+      "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32023R1543",
+      "licence": "Réutilisation autorisée par la décision 2011/833/UE (CC BY 4.0)",
+      "date_acte": "2023-07-12",
+      "date_publication": "2023-07-28",
+      "date_debut": "2026-08-18",
+      "date_fin": null,
+      "statut": "en_vigueur",
+      "version": "32023R1543",
+      "date_consolidation": null,
+      "snapshot": "618cf37335d80f01e101697df7b255b2fb16ac631bc73d7870d16a27ee4212eb.xhtml",
+      "unites": 142,
+      "couverture": {
+        "source": "CELLAR — publications.europa.eu/resource/celex/32023R1543",
+        "date_publication": "2023-07-28",
+        "bornes": {
+          "debut": "2026-08-18",
+          "fin": null
+        },
+        "statut": "en_vigueur",
+        "types_retenus": [
+          "article",
+          "considérant",
+          "annexe"
+        ],
+        "exclusions": [],
+        "comptes": {
+          "articles": 34,
+          "considerants": 102,
+          "annexes": 6
+        },
+        "version": "32023R1543",
+        "date_consolidation": null
+      }
+    }
+  ],
+  "unites": 348,
+  "couverture": {
+    "source": "CELLAR — publications.europa.eu/resource/celex/02016L0680-20160504, 32023L1544, 32023R1543",
     "types_retenus": [
       "article",
-      "considérant"
+      "considérant",
+      "annexe"
     ],
     "exclusions": [],
     "comptes": {
-      "articles": 65,
-      "considerants": 107
-    },
-    "version": "02016L0680-20160504",
-    "date_consolidation": "2016-05-04"
+      "documents": 3,
+      "articles": 109,
+      "considerants": 233,
+      "annexes": 6
+    }
   }
 }
