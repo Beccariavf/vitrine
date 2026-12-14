@@ -453,6 +453,9 @@ describe("noms des actes de l'Union", () => {
     assert.deepEqual(documentsNommes("le règlement procédural de la Cour de justice"), []);
     assert.deepEqual(documentsNommes("la loi n° 2002-58"), []);
     assert.deepEqual(documentsNommes("en 2016, 680 dossiers"), []);
+    assert.deepEqual(documentsNommes("la délibération n° 2023-1543 de la CNIL"), []);
+    assert.deepEqual(documentsNommes("en 2023, 1543 dossiers"), []);
+    assert.deepEqual(documentsNommes("l'affaire 2023-1544"), []);
   });
 
   it("referenceExacte garde le suffixe latin", () => {

@@ -491,7 +491,6 @@ const ALIAS_ACTES_UE: ReadonlyArray<{ document: string; texte: readonly RegExp[]
     texte: [
       /\breglement e ?evidence\b/,
       /\breglement (?:ue )?(?:n )?2023 1543\b/,
-      /\b2023 1543\b/,
     ],
     compact: [/32023r1543/],
   },
@@ -500,7 +499,6 @@ const ALIAS_ACTES_UE: ReadonlyArray<{ document: string; texte: readonly RegExp[]
     texte: [
       /\bdirective e ?evidence\b/,
       /\bdirective (?:ue )?(?:n )?2023 1544\b/,
-      /\b2023 1544\b/,
     ],
     compact: [/32023l1544/],
   },
