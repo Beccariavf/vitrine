@@ -509,6 +509,33 @@ describe("correspondance veille → corpus", () => {
       rmSync(root, { recursive: true, force: true });
     }
   });
+
+  it("nomme les écarts de la doctrine de la Commission comme la veille", () => {
+    const root = racine();
+    try {
+      mkdirSync(join(root, "data", "corpus", "doctrine_ue"), { recursive: true });
+      writeFileSync(
+        join(root, "data", "corpus", "doctrine_ue", "manifest.json"),
+        JSON.stringify({
+          documents_ecartes: [
+            {
+              url: "https://digital-strategy.ec.europa.eu/en/policies/guidelines-ai-high-risk-systems",
+              raison: "page de présentation",
+            },
+            { url: "https://digital-strategy.ec.europa.eu/en/policies/sans-raison" },
+            { url: "pas une url", raison: "illisible" },
+          ],
+        }),
+        "utf8",
+      );
+
+      const ecartes = documentsEcartes(root, "doctrine_ue");
+      assert.deepEqual([...ecartes.keys()], ["guidelines-ai-high-risk-systems"]);
+      assert.equal(ecartes.get("guidelines-ai-high-risk-systems"), "page de présentation");
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
 });
 
 describe("rapport de synchronisation", () => {
@@ -1662,6 +1689,11 @@ describe("synchronisation du corpus", () => {
       assert.equal(seconde.entrees_lues, 0);
       assert.equal(seconde.comptes.manquants, 1);
       assert.equal(etatCorpus(root).manquants.length, 1);
+      assert.equal(
+        seconde.sources.find((source) => source.source === "cnil")?.statut,
+        "ok",
+        "un manquant sorti de la fenêtre relance encore sa source",
+      );
 
       ajouterUnite(root, "cnil", uniteCnil("CNILTEXT000000000002"));
       const troisieme = await syncCorpus({

@@ -447,10 +447,19 @@ export function indexerVersionsCorpus(rootDir: string): Map<string, Set<string>>
   return versions;
 }
 
+/** Dernier segment décodé du chemin d'une URL, comme la veille `doctrine_ue` nomme un document. */
+function nomDePage(url: string): string {
+  try {
+    return decodeURIComponent(new URL(url).pathname.split("/").filter(Boolean).at(-1) ?? "");
+  } catch {
+    return "";
+  }
+}
+
 /**
  * Documents explicitement écartés par un corpus, avec leur motif. La CJUE publie
- * une liste par CELEX, le CEPD une liste par slug, la doctrine CNIL une liste
- * par URL, la préparation une liste par CELEX de proposition ou d'affaire ;
+ * une liste par CELEX, le CEPD une liste par slug, la doctrine CNIL et la
+ * doctrine de la Commission une liste par URL, la préparation une liste par CELEX de proposition ou d'affaire ;
  * seuls les motifs durables écartent pour de bon, un échec transitoire laisse le
  * document manquant pour qu'une passe le rejoue. Les comptes des autres corpus
  * ne disent pas quel document a été écarté.
@@ -492,6 +501,17 @@ export function documentsEcartes(rootDir: string, corpus: string): Map<string, s
         } catch {
           // Une URL sans slug exploitable ne désigne aucun document.
         }
+      }
+      return ecartes;
+    }
+    if (corpus === "doctrine_ue") {
+      // Les écarts viennent de la liste explicite du descripteur : ils sont
+      // durables. L'entrée de veille désigne le document par le dernier segment
+      // de l'URL de sa page.
+      for (const document of manifeste.documents_ecartes ?? []) {
+        if (typeof document.url !== "string" || typeof document.raison !== "string") continue;
+        const nom = nomDePage(document.url);
+        if (nom !== "") ecartes.set(nom, document.raison);
       }
       return ecartes;
     }

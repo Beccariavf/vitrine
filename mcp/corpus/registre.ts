@@ -705,6 +705,7 @@ const DEFINITIONS = [
     libellePerimetre: "doctrine de la Commission",
     sources: ["doctrine_ue"],
     marquageDoctrine: true,
+    publieEcartes: true,
   },
   {
     nom: "hal",
