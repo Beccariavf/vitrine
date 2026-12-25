@@ -53,6 +53,15 @@ function parseEntry(text: string, file: string): Entry {
   if (record.publishedAt !== null && typeof record.publishedAt !== "string") {
     throw new Error(`Invalid entry ${file}: field "publishedAt" must be an ISO 8601 string or null`);
   }
+  let parsedUrl: URL;
+  try {
+    parsedUrl = new URL(record.url as string);
+  } catch (error) {
+    throw new Error(`Invalid entry ${file}: field "url" must be a valid http or https URL`, { cause: error });
+  }
+  if (parsedUrl.protocol !== "http:" && parsedUrl.protocol !== "https:") {
+    throw new Error(`Invalid entry ${file}: field "url" must use http or https`);
+  }
   if (record.summary !== null && (typeof record.summary !== "string" || record.summary.length === 0)) {
     throw new Error(`Invalid entry ${file}: field "summary" must be a non-empty string or null`);
   }
