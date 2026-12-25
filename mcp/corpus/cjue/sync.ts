@@ -16,6 +16,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { resolve } from "node:path";
 import type { FetchLike } from "../../../veille/fetch.ts";
+import { fetchReseau } from "../reseau.ts";
 import { validerUnitesCorpus } from "../parse.ts";
 import type { Unite } from "../parse.ts";
 import {
@@ -299,7 +300,7 @@ export function compterCache(rootDir: string): number {
 export async function telechargerCjue(
   celex: string,
   langues: readonly string[],
-  fetchImpl: FetchLike = fetch,
+  fetchImpl: FetchLike = fetchReseau(),
 ): Promise<
   | { texte: string; langue: string }
   | { motif: "xhtml_absent" | "echec_telechargement" }
@@ -354,7 +355,7 @@ export async function syncCjue(options: SyncCjueOptions = {}): Promise<ResultatC
   let reponseListe = options.reponseListe;
   let appelsListe = 0;
   if (reponseListe === undefined) {
-    reponseListe = await fetchListe(descripteur, options.fetchImpl ?? fetch);
+    reponseListe = await fetchListe(descripteur, options.fetchImpl ?? fetchReseau());
     appelsListe = 1;
   }
   const entrees = lireListe(reponseListe);
@@ -486,7 +487,7 @@ export async function syncCjue(options: SyncCjueOptions = {}): Promise<ResultatC
       const resultat = await telechargerCjue(
         entree.celex,
         descripteur.langues,
-        options.fetchImpl ?? fetch,
+        options.fetchImpl ?? fetchReseau(),
       );
       appelsDocuments += 1;
       if ("motif" in resultat) {

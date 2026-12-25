@@ -62,6 +62,7 @@ import type {
 } from "./sync-rapport.ts";
 import { commandesLaunchctl, installerPlanificateur } from "./sync-planificateur.ts";
 import { CORPUS_A_ECARTES } from "./registre.ts";
+import { acquerirVerrou } from "./verrou.ts";
 
 /** Racine du dépôt, résolue depuis ce fichier et non depuis le répertoire courant. */
 export const RACINE = fileURLToPath(new URL("../..", import.meta.url));
@@ -753,20 +754,26 @@ async function main(argv: string[]): Promise<void> {
     return;
   }
 
-  const depuis = valeurDe("--depuis", argv);
-  const date = valeurDe("--date", argv);
-  const rapport = await syncCorpus({
-    rootDir,
-    ...(depuis === undefined ? {} : { depuis }),
-    ...(date === undefined ? {} : { date }),
-    dryRun: argv.includes("--dry-run"),
-  });
+  const dryRun = argv.includes("--dry-run");
+  const liberer = dryRun ? null : acquerirVerrou(rootDir);
+  try {
+    const depuis = valeurDe("--depuis", argv);
+    const date = valeurDe("--date", argv);
+    const rapport = await syncCorpus({
+      rootDir,
+      ...(depuis === undefined ? {} : { depuis }),
+      ...(date === undefined ? {} : { date }),
+      dryRun,
+    });
 
-  process.stdout.write(
-    argv.includes("--json") ? `${JSON.stringify(rapport, null, 2)}\n` : formaterRapport(rapport),
-  );
-  if (rapport.sources.some((source) => source.statut === "panne") || rapport.index.statut === "panne") {
-    process.exitCode = 1;
+    process.stdout.write(
+      argv.includes("--json") ? `${JSON.stringify(rapport, null, 2)}\n` : formaterRapport(rapport),
+    );
+    if (rapport.sources.some((source) => source.statut === "panne") || rapport.index.statut === "panne") {
+      process.exitCode = 1;
+    }
+  } finally {
+    liberer?.();
   }
 }
 

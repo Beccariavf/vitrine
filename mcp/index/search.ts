@@ -22,6 +22,9 @@ export type Index = {
  */
 export const BANDE_ARTICLE = 0.02;
 
+/** Délai d'attente d'une connexion en lecture sur l'index, en millisecondes. */
+export const DELAI_LECTURE_MS = 5_000;
+
 export type ResultatRecherche = {
   ref: string;
   document: string;
@@ -84,7 +87,11 @@ export function openIndex(chemin: string): Index {
     throw new Error(`Index introuvable : ${chemin}. Lancez « npm run corpus:index ».`);
   }
 
-  const db = new DatabaseSync(chemin, { allowExtension: true, readOnly: true });
+  const db = new DatabaseSync(chemin, {
+    allowExtension: true,
+    readOnly: true,
+    timeout: DELAI_LECTURE_MS,
+  });
   try {
     sqliteVec.load(db);
     const colonnes = db.prepare("PRAGMA table_info(unites)").all() as { name: string }[];

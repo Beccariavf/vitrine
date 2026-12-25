@@ -21,6 +21,7 @@ import type { FetchLike } from "../../../veille/fetch.ts";
 import { lireRefus, syncCjue } from "./sync.ts";
 import type { SyncCjueOptions } from "./sync.ts";
 import type { DescripteurCjue, MotifEcartCjue } from "./liste.ts";
+import { fetchReseau } from "../reseau.ts";
 
 const ICI = dirname(fileURLToPath(import.meta.url));
 
@@ -136,7 +137,7 @@ export function extraireAffaires(texte: string): AffaireFiche[] {
 }
 
 /** Télécharge la fiche en PDF. */
-export async function telechargerFiche(fetchImpl: FetchBinaire = fetch): Promise<Uint8Array> {
+export async function telechargerFiche(fetchImpl: FetchBinaire = fetchReseau()): Promise<Uint8Array> {
   const reponse = await fetchImpl(FICHE.url);
   if (!reponse.ok) {
     throw new Error(`Curia : la fiche thématique répond HTTP ${reponse.status}`);
@@ -181,7 +182,7 @@ type Binding = { value?: unknown };
  */
 export async function resoudreArret(
   numero: string,
-  fetchImpl: FetchLike = fetch,
+  fetchImpl: FetchLike = fetchReseau(),
 ): Promise<{ celex: string; via: "cellar" | "jonction" } | null> {
   const deduit = celexArret(numero);
   const requete = `PREFIX cdm: <http://publications.europa.eu/ontology/cdm#>
@@ -420,14 +421,14 @@ export async function controleCuria(options: ControleOptions = {}): Promise<Resu
   let snapshot: string | null = null;
   let texte = options.texteFiche;
   if (texte === undefined) {
-    const pdf = await telechargerFiche(options.fetchImpl ?? fetch);
+    const pdf = await telechargerFiche(options.fetchImpl ?? fetchReseau());
     snapshot = relative(rootDir, writeRaw(rootDir, pdf, "pdf"));
     texte = await extraireTexteFiche(pdf);
   }
   const affaires = extraireAffaires(texte);
   const edition = extraireEdition(texte);
   const fetchSparql =
-    options.fetchSparql ?? (options.texteFiche === undefined ? fetch : null);
+    options.fetchSparql ?? (options.texteFiche === undefined ? fetchReseau() : null);
   const descripteur = JSON.parse(readFileSync(descripteurPath, "utf8")) as DescripteurCjue;
   const complementaires = descripteur.celex_complementaires ?? [];
 

@@ -9,11 +9,15 @@ import { dateIndex, montantIndex, numeroIndex } from "../corpus/cnil/meta.ts";
 import { createOllamaEmbedder } from "../embed/embedder.ts";
 import type { Embedder } from "../embed/embedder.ts";
 import { createOpenAIEmbedder } from "../embed/openai.ts";
+import { acquerirVerrou } from "../corpus/verrou.ts";
 
 const RACINE = fileURLToPath(new URL("../..", import.meta.url));
 
 /** Chemin de l'index, relatif à la racine du dépôt. */
 export const INDEX_RELATIF = join("data", "corpus", "index", "index.db");
+
+/** Délai d'attente d'une connexion en écriture sur l'index, en millisecondes. */
+export const DELAI_ECRITURE_MS = 30_000;
 
 /** Nombre de passages envoyés par requête d'embedding. */
 const LOT = 32;
@@ -75,6 +79,28 @@ export function lireUnites(rootDir: string): Unite[] {
   return unites;
 }
 
+/** Vrai quand SQLite a refusé d'attendre : base verrouillée par une autre connexion. */
+function estVerrouSqlite(error: unknown): boolean {
+  if (typeof error !== "object" || error === null) return false;
+  const { errcode, message } = error as { errcode?: unknown; message?: unknown };
+  if (typeof errcode === "number") {
+    const code = errcode & 0xff;
+    if (code === 5 || code === 6) return true;
+  }
+  return (
+    typeof message === "string" &&
+    /SQLITE_BUSY|SQLITE_LOCKED|database (?:table )?is locked/i.test(message)
+  );
+}
+
+function erreurIndexVerrouille(chemin: string, cause?: unknown): Error {
+  return new Error(
+    `Index verrouillé : ${chemin}. Une autre connexion le tient ; ` +
+      "aucune reconstruction n'est lancée. Réessayez quand la passe en cours sera terminée.",
+    cause === undefined ? undefined : { cause },
+  );
+}
+
 function lireMeta(db: DatabaseSync): Partial<MetaIndex> {
   try {
     const lignes = db.prepare("SELECT cle, valeur FROM meta").all() as { cle: string; valeur: string }[];
@@ -85,7 +111,8 @@ function lireMeta(db: DatabaseSync): Partial<MetaIndex> {
       ...(meta.dim === undefined ? {} : { dim: Number(meta.dim) }),
       ...(meta.unites === undefined ? {} : { unites: Number(meta.unites) }),
     };
-  } catch {
+  } catch (error) {
+    if (estVerrouSqlite(error)) throw error;
     return {};
   }
 }
@@ -214,13 +241,18 @@ type Existant =
  * même dimension, et s'il porte l'empreinte. Sinon, la construction complète
  * reprend, avec une raison explicite.
  */
-function ouvrirExistant(chemin: string, embedder: Embedder): Existant {
+function ouvrirExistant(
+  chemin: string,
+  embedder: Embedder,
+  delaiMs: number = DELAI_ECRITURE_MS,
+): Existant {
   if (!existsSync(chemin)) return { compatible: false, raison: "index absent" };
 
   let db: DatabaseSync;
   try {
-    db = new DatabaseSync(chemin, { allowExtension: true });
-  } catch {
+    db = new DatabaseSync(chemin, { allowExtension: true, timeout: delaiMs });
+  } catch (error) {
+    if (estVerrouSqlite(error)) throw erreurIndexVerrouille(chemin, error);
     return { compatible: false, raison: "index illisible" };
   }
 
@@ -294,12 +326,13 @@ function ouvrirExistant(chemin: string, embedder: Embedder): Existant {
       })),
       maxRowid: maximum.maximum === null ? 0 : Number(maximum.maximum),
     };
-  } catch {
+  } catch (error) {
     try {
       db.close();
     } catch {
       // La base reste inutilisable ; la construction complète la remplacera.
     }
+    if (estVerrouSqlite(error)) throw erreurIndexVerrouille(chemin, error);
     return { compatible: false, raison: "index illisible" };
   }
 }
@@ -385,6 +418,7 @@ async function construireComplet(
   unites: Unite[],
   empreintes: Map<string, string>,
   embedder: Embedder,
+  delaiMs: number = DELAI_ECRITURE_MS,
 ): Promise<void> {
   const vecteurs = await embarquer(unites, embedder);
 
@@ -392,7 +426,7 @@ async function construireComplet(
   const temporaire = `${chemin}.tmp`;
   rmSync(temporaire, { force: true });
 
-  const db = new DatabaseSync(temporaire, { allowExtension: true });
+  const db = new DatabaseSync(temporaire, { allowExtension: true, timeout: delaiMs });
   let transaction = false;
   try {
     sqliteVec.load(db);
@@ -785,18 +819,23 @@ export function migrerVecteurs(db: DatabaseSync, dim: number, unites: Unite[]): 
  * puis se renomme ; un delta s'écrit dans une transaction et s'annule en cas
  * d'erreur.
  */
-export async function buildIndex(rootDir: string, embedder: Embedder): Promise<ResultatBuild> {
+export async function buildIndex(
+  rootDir: string,
+  embedder: Embedder,
+  options: { delaiEcritureMs?: number } = {},
+): Promise<ResultatBuild> {
   const unites = lireUnites(rootDir);
   if (unites.length === 0) {
     throw new Error("Aucune unité à indexer. Lancez « npm run corpus:build ».");
   }
 
   const chemin = cheminIndex(rootDir);
+  const delaiMs = options.delaiEcritureMs ?? DELAI_ECRITURE_MS;
   const empreintes = new Map(unites.map((unite) => [unite.ref, empreinteUnite(unite, embedder)]));
-  const existant = ouvrirExistant(chemin, embedder);
+  const existant = ouvrirExistant(chemin, embedder, delaiMs);
 
   if (!existant.compatible) {
-    await construireComplet(chemin, unites, empreintes, embedder);
+    await construireComplet(chemin, unites, empreintes, embedder, delaiMs);
     return {
       chemin,
       unites: unites.length,
@@ -840,6 +879,9 @@ export async function buildIndex(rootDir: string, embedder: Embedder): Promise<R
       },
       mode: "incremental",
     };
+  } catch (error) {
+    if (estVerrouSqlite(error)) throw erreurIndexVerrouille(chemin, error);
+    throw error;
   } finally {
     existant.db.close();
   }
@@ -909,16 +951,22 @@ export function creerEmbedder(
 }
 
 async function main(argv: string[]): Promise<void> {
-  const modele = valeurDe("--modele", argv);
-  const dim = valeurDe("--dim", argv);
-  const url = valeurDe("--embed-url", argv);
-  const embedder = creerEmbedder(lireFournisseur(valeurDe("--fournisseur", argv)), {
-    ...(modele === undefined ? {} : { modele }),
-    ...(dim === undefined ? {} : { dim }),
-    ...(url === undefined ? {} : { url }),
-  });
-  const resultat = await buildIndex(valeurDe("--root", argv) ?? RACINE, embedder);
-  process.stderr.write(formaterJournal(resultat, embedder));
+  const rootDir = valeurDe("--root", argv) ?? RACINE;
+  const liberer = acquerirVerrou(rootDir);
+  try {
+    const modele = valeurDe("--modele", argv);
+    const dim = valeurDe("--dim", argv);
+    const url = valeurDe("--embed-url", argv);
+    const embedder = creerEmbedder(lireFournisseur(valeurDe("--fournisseur", argv)), {
+      ...(modele === undefined ? {} : { modele }),
+      ...(dim === undefined ? {} : { dim }),
+      ...(url === undefined ? {} : { url }),
+    });
+    const resultat = await buildIndex(rootDir, embedder);
+    process.stderr.write(formaterJournal(resultat, embedder));
+  } finally {
+    liberer();
+  }
 }
 
 const entre = process.argv[1];

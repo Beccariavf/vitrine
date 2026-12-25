@@ -24,6 +24,7 @@ import { estPdf, normaliserTextePdf } from "../cepd/pdf.ts";
 import type { Unite } from "../parse.ts";
 import { chargerPdf, chargerTexte } from "../cnil-doctrine/liste.ts";
 import type { FetchHtml, FetchPdf, OptionsHttp } from "../cnil-doctrine/liste.ts";
+import { fetchReseau } from "../reseau.ts";
 import { LIBELLES_TYPE, lireDescripteur } from "./liste.ts";
 import type {
   DescripteurDoctrineUe,
@@ -230,7 +231,7 @@ async function lireCellarCellar(celex: string): Promise<string> {
     "user-agent": AGENT,
   };
   const url = `https://publications.europa.eu/resource/celex/${celex}`;
-  let reponse = await fetch(url, { headers: entetes });
+  let reponse = await fetchReseau()(url, { headers: entetes });
   if (reponse.status === 300) {
     const choix = await reponse.text();
     const liens = [...choix.matchAll(/href="(https?:\/\/[^"]+\/DOC_\d+)"/g)].map(
@@ -240,7 +241,7 @@ async function lireCellarCellar(celex: string): Promise<string> {
     if (cible === undefined) {
       throw new Error(`CELLAR ${celex} : réponse 300 sans manifestation`);
     }
-    reponse = await fetch(cible.replace(/^http:\/\//, "https://"), { headers: entetes });
+    reponse = await fetchReseau()(cible.replace(/^http:\/\//, "https://"), { headers: entetes });
   }
   if (!reponse.ok) throw new Error(`CELLAR ${celex} : HTTP ${reponse.status}`);
   return reponse.text();

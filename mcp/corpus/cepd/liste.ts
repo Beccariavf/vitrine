@@ -10,13 +10,14 @@
  */
 
 import { texteVisible } from "../parse.ts";
+import { fetchReseau } from "../reseau.ts";
 
 /** User-agent générique des requêtes du corpus, sans identité personnelle. */
 export const AGENT = "vitrine/1.0 (+https://github.com/Beccariavf/vitrine)";
 
 /** `fetch` par défaut, avec le user-agent du corpus. */
 function fetchAgent(url: string, accept: string): ReturnType<typeof fetch> {
-  return fetch(url, { headers: { "user-agent": AGENT, accept } });
+  return fetchReseau()(url, { headers: { "user-agent": AGENT, accept } });
 }
 
 /** Type de document retenu, tel qu'il paraît au manifeste et dans le chemin. */
