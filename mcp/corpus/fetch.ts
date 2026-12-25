@@ -1,4 +1,5 @@
 import type { FetchLike } from "../../veille/fetch.ts";
+import { fetchReseau } from "./reseau.ts";
 
 /** Résout un identifiant CELEX vers son rendu XHTML par la cellule CELLAR. */
 const CELLAR = "https://publications.europa.eu/resource/celex";
@@ -11,7 +12,7 @@ const CELLAR = "https://publications.europa.eu/resource/celex";
 export async function fetchCellar(
   document: string,
   langue: string,
-  fetchImpl: FetchLike = fetch,
+  fetchImpl: FetchLike = fetchReseau(),
 ): Promise<string> {
   const reponse = await fetchImpl(`${CELLAR}/${document}`, {
     headers: {

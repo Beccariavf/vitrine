@@ -4,6 +4,7 @@ import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { writeRaw } from "../../../veille/write.ts";
 import type { FetchLike } from "../../../veille/fetch.ts";
+import { fetchReseau } from "../reseau.ts";
 import { validerUnitesCorpus } from "../parse.ts";
 import type { Unite } from "../parse.ts";
 import { descripteurDepuisDecision, parseArticlesDecision } from "./parse.ts";
@@ -36,7 +37,7 @@ type Capture = { contenu: string; extension: "xhtml" | "html" };
  * Récupère la décision : XHTML CELLAR quand il existe, HTML sinon (les actes
  * antérieurs à 2004 n'ont pas de datastream XHTML).
  */
-export async function fetchDecision(celex: string, fetchImpl: FetchLike = fetch): Promise<Capture> {
+export async function fetchDecision(celex: string, fetchImpl: FetchLike = fetchReseau()): Promise<Capture> {
   const xhtml = await fetchImpl(`${CELLAR}/${celex}`, {
     headers: { Accept: "application/xhtml+xml", "Accept-Language": "fra" },
   });
@@ -87,7 +88,7 @@ export function lireDescripteurAdequation(
 export async function buildAdequation(options: BuildAdequationOptions = {}): Promise<ResultatAdequation> {
   const rootDir = options.rootDir ?? RACINE;
   const descripteur = lireDescripteurAdequation(options.descripteurPath);
-  const fetchImpl = options.fetchImpl ?? fetch;
+  const fetchImpl = options.fetchImpl ?? fetchReseau();
 
   const lues: Array<{ decision: DecisionAdequation; capture: Capture; unites: Unite[] }> = [];
   for (const decision of descripteur.decisions) {

@@ -12,6 +12,7 @@
  */
 
 import type { FetchLike } from "../../../veille/fetch.ts";
+import { fetchReseau } from "../reseau.ts";
 
 /** Métadonnées du corpus CJUE, lues depuis `mcp/corpus/cjue/descripteur.json`. */
 export type DescripteurCjue = {
@@ -183,7 +184,7 @@ export function classerEntree(
 /** Lit la liste des décisions de la matière par SPARQL. */
 export async function fetchListe(
   descripteur: DescripteurCjue,
-  fetchImpl: FetchLike = fetch,
+  fetchImpl: FetchLike = fetchReseau(),
 ): Promise<unknown> {
   const reponse = await fetchImpl(descripteur.endpoint_sparql, {
     method: "POST",

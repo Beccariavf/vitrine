@@ -12,6 +12,7 @@ import { extractText } from "unpdf";
 import { MAX_FRAGMENT } from "../cnil/parse.ts";
 import { AGENT, ErreurHttp, normaliserUrlWayback } from "./liste.ts";
 import type { OptionsHttp } from "./liste.ts";
+import { fetchReseau } from "../reseau.ts";
 
 /** Réponse binaire minimale d'un `fetch`, injectable en test. */
 export type FetchPdf = (url: string) => Promise<{
@@ -161,7 +162,7 @@ export async function telechargerPdf(
   const fetchImpl =
     options.fetchPdf ??
     ((adresse: string) =>
-      fetch(adresse, {
+      fetchReseau()(adresse, {
         headers: { "user-agent": AGENT, accept: "application/pdf" },
       }) as unknown as ReturnType<FetchPdf>);
   const tentatives = options.tentatives ?? 3;

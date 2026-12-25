@@ -11,6 +11,7 @@ import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync 
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import type { Unite } from "../parse.ts";
+import { fetchReseau } from "../reseau.ts";
 import {
   lireDescripteur,
   lireLignes,
@@ -528,7 +529,7 @@ export async function syncIncrements(
 
   const lister =
     options.lister ??
-    ((url: string) => listerArchives(url, options.fetchTexte ?? (fetch as unknown as FetchTexte)));
+    ((url: string) => listerArchives(url, options.fetchTexte ?? (fetchReseau() as unknown as FetchTexte)));
   const lire =
     options.lireArchive ??
     ((nom: string) => lireArchiveDepuis(nom, descripteur, options.fetchImpl, natures));

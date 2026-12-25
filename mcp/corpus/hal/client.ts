@@ -13,6 +13,8 @@
  * construction de requête et la même lecture typée.
  */
 
+import { fetchReseau } from "../reseau.ts";
+
 /** Hôte de l'API de recherche de HAL ; aucune clé n'est nécessaire. */
 export const BASE_HAL = "https://api.archives-ouvertes.fr/search/";
 
@@ -178,7 +180,7 @@ export async function interrogerHal(
   const fetchImpl =
     options.fetchHal ??
     ((adresse: string, init?: RequestInit) =>
-      fetch(adresse, init) as unknown as ReturnType<FetchHal>);
+      fetchReseau()(adresse, init) as unknown as ReturnType<FetchHal>);
   const reponse = await fetchImpl(url, {
     headers: { "user-agent": AGENT, accept: "application/json" },
   });
