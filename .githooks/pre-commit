@@ -8,7 +8,7 @@ if printf '%s\n' "$staged" | grep -E '(^|/)\.env($|\.)' | grep -qv '\.env\.examp
   exit 1
 fi
 
-if git diff --cached -U0 -- . ':!.env.example' | awk '/^\+/ && !/^\+\+\+ / { print substr($0, 2) }' | grep -qE '(PISTE_(CLIENT_SECRET|KEY_ID)=[^[:space:]]|PISTE_(CLIENT_SECRET|KEY_ID):[[:space:]]+[^[:space:]"]|"PISTE_(CLIENT_SECRET|KEY_ID)"[[:space:]]*:[[:space:]]*"[^"]+")'; then
-  echo "pre-commit: secret PISTE détecté dans les lignes ajoutées." >&2
+if git grep --cached -qE '(PISTE_(CLIENT_SECRET|KEY_ID)=[^[:space:]]|PISTE_(CLIENT_SECRET|KEY_ID):[[:space:]]+[^[:space:]"]|"PISTE_(CLIENT_SECRET|KEY_ID)"[[:space:]]*:[[:space:]]*"[^"]+")' -- ':!.env.example'; then
+  echo "pre-commit: secret PISTE détecté dans l'index." >&2
   exit 1
 fi
