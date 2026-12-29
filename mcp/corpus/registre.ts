@@ -41,7 +41,8 @@ export type RegleStatut =
   | "cada"
   | "preparation"
   | "metadonnees"
-  | "doctrine_ue";
+  | "doctrine_ue"
+  | "hal";
 
 type DefinitionCorpus = {
   nom: string;
@@ -83,6 +84,8 @@ type DefinitionCorpus = {
   acteUe?: true;
   /** Vrai quand le corpus publie la liste de ses documents écartés. */
   publieEcartes?: true;
+  /** Vrai quand chaque extrait du corpus porte une licence à mentionner au rendu. */
+  marquageDoctrine?: true;
   /** Vrai quand le corpus porte des décisions citant des textes. */
   citationsDecisions?: true;
   /** Rang dans `CORPUS_DECISIONS`, l'ordre historique des citations. */
@@ -163,23 +166,26 @@ const DEFINITIONS = [
   },
   {
     nom: "police",
-    libelle: "Directive police-justice",
+    libelle: "Directive police-justice et paquet e-evidence",
     type: "texte",
     gouvernance: ["personnelles"],
     famille: "textes",
     regleStatut: "texte",
     commandeSync: "npm run corpus:build -- --document police",
-    descriptionServeur: "la directive police-justice (corpus `police`, CELEX 32016L0680)",
-    descriptionProvenance: "directive police-justice `32016L0680`",
-    descriptionRecherche: "la directive police-justice",
+    descriptionServeur:
+      "la directive police-justice et le paquet e-evidence (corpus `police`, CELEX 32016L0680, " +
+      "32023R1543 et 32023L1544)",
+    descriptionProvenance:
+      "directive police-justice `32016L0680` et paquet e-evidence `32023R1543`, `32023L1544`",
+    descriptionRecherche: "la directive police-justice et le paquet e-evidence",
     rangSite: 4,
     rangPerimetre: 4,
-    libellePerimetre: "directive 2016/680",
+    libellePerimetre: "directive 2016/680 et paquet e-evidence",
     ordreVeille: 14,
     sources: ["eurlex"],
     acteUe: true,
     rangActeVise: 4,
-    actesSuivis: ["32016L0680"],
+    actesSuivis: ["32016L0680", "32023R1543", "32023L1544"],
   },
   {
     nom: "eudpr",
@@ -416,7 +422,8 @@ const DEFINITIONS = [
       "LEGITEXT000006073984 L113-2 et L133-1 ; CGCT LEGITEXT000006070633 L2223-42 ; Code de la " +
       "sécurité intérieure LEGITEXT000025503132 titre V du livre II " +
       "(vidéoprotection) ; Code monétaire et financier LEGITEXT000006072026 L561-45 ; CRPA " +
-      "LEGITEXT000031366350 L311-3-1 ; Code civil LEGITEXT000006070721 article 9)",
+      "LEGITEXT000031366350 L311-3-1 ; Code civil LEGITEXT000006070721 article 9 ; Code de procédure " +
+      "pénale LEGITEXT000006071154 articles 60-1, 60-1-2, 60-2, 77-1-1, 77-1-2, 99-3 et 99-4)",
     descriptionProvenance:
       "textes français d'application `textes_fr` (accès aux documents administratifs, réutilisation, " +
       "archives, secret statistique et des affaires, bases de données)",
@@ -444,6 +451,7 @@ const DEFINITIONS = [
       "LEGITEXT000006068104",
       "LEGITEXT000006068321",
       "LEGITEXT000049565770",
+      "LEGITEXT000006071154",
     ],
   },
   {
@@ -535,6 +543,7 @@ const DEFINITIONS = [
     ordreVeille: 2,
     sources: ["cnil_doctrine"],
     publieEcartes: true,
+    marquageDoctrine: true,
   },
   {
     nom: "ce",
@@ -685,15 +694,38 @@ const DEFINITIONS = [
     commandeSync: "npm run corpus:sync:doctrine-ue",
     descriptionServeur:
       "la doctrine de la Commission sur l'IA et les données (corpus `doctrine_ue` : lignes directrices, " +
-      "codes de bonne pratique, modèles et questions-réponses, extraits non modifiés sous CC BY 4.0)",
+      "codes de bonne pratique, modèles, questions-réponses et propositions législatives, extraits non " +
+      "modifiés sous CC BY 4.0)",
     descriptionProvenance: "doctrine de la Commission `doctrine_ue`",
     descriptionRecherche:
       "la doctrine de la Commission sur l'IA et les données (lignes directrices, codes de bonne pratique, " +
-      "modèles et questions-réponses)",
+      "modèles, questions-réponses et propositions législatives)",
     rangSite: 23,
     rangPerimetre: 22,
     libellePerimetre: "doctrine de la Commission",
     sources: ["doctrine_ue"],
+    marquageDoctrine: true,
+  },
+  {
+    nom: "hal",
+    libelle: "Doctrine universitaire (HAL)",
+    type: "doctrine",
+    // La sélection SHS/droit couvre les quatre champs : les articles de doctrine
+    // portent sur les données personnelles, les données non personnelles, l'IA et la santé.
+    gouvernance: ["personnelles", "non_personnelles", "ia", "sante"],
+    famille: "autre",
+    regleStatut: "hal",
+    commandeSync: "npm run hal:sync",
+    descriptionServeur:
+      "la doctrine universitaire en accès ouvert de HAL (corpus `hal`, SHS/droit : articles, ouvrages " +
+      "et chapitres d'ouvrage, textes intégraux sous licence CC ou notices de métadonnées)",
+    descriptionProvenance: "doctrine universitaire HAL `hal`",
+    descriptionRecherche:
+      "la doctrine universitaire en accès ouvert de HAL (SHS/droit, opinion d'auteur)",
+    rangSite: 24,
+    ordreVeille: 23,
+    sources: ["hal"],
+    marquageDoctrine: true,
   },
 ] as const satisfies readonly DefinitionCorpus[];
 
@@ -711,6 +743,11 @@ export const CORPUS: readonly CorpusDeclare[] = DEFINITIONS;
 
 /** Tous les noms, dans l'ordre du registre. */
 export const NOMS_CORPUS: readonly NomCorpus[] = DEFINITIONS.map((definition) => definition.nom);
+
+/** Corpus dont chaque extrait porte une licence à mentionner au rendu, dans l'ordre du registre. */
+export const CORPUS_MARQUES: readonly NomCorpus[] = CORPUS.filter(
+  (corpus) => corpus.marquageDoctrine === true,
+).map((corpus) => corpus.nom);
 
 /** Nombre de corpus déclarés : la seule source des comptes en toutes lettres. */
 export const NOMBRE_CORPUS = CORPUS.length;

@@ -33,6 +33,9 @@ export const DESCRIPTEUR_TEXTES_FR = join(ICI, "..", "..", "mcp", "corpus", "tex
 /** Identifiant de la source de veille. */
 export const SOURCE_ID = "legi";
 
+/** Hôte canonique des entrées, lu par le test du contrat des entrées. */
+export const HOTE_ENTREES = "www.legifrance.gouv.fr";
+
 /**
  * Budget d'une passe : un jeton, un appel par entrée, un par numéro d'une liste
  * d'articles, plus la marge de reprise. Le plafond de 16 de `npm run veille` n'est

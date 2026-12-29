@@ -880,6 +880,45 @@
       "attendus": {
         "articles": 1
       }
+    },
+    {
+      "cle": "cpp-requisitions",
+      "nom": "Code de procédure pénale",
+      "titre": "Code de procédure pénale, articles 60-1, 60-1-2, 60-2, 77-1-1, 77-1-2, 99-3 et 99-4 (réquisitions de données)",
+      "textId": "LEGITEXT000006071154",
+      "url": "https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006071154",
+      "url_article": "https://www.legifrance.gouv.fr/codes/article_lc/{id}",
+      "perimetre": "articles 60-1, 60-1-2, 60-2, 77-1-1, 77-1-2, 99-3 et 99-4",
+      "route": {
+        "type": "codeArticles",
+        "sections": [
+          {
+            "sctCid": "LEGISCTA000006151876",
+            "nums": [
+              "60-1",
+              "60-1-2",
+              "60-2"
+            ]
+          },
+          {
+            "sctCid": "LEGISCTA000006151877",
+            "nums": [
+              "77-1-1",
+              "77-1-2"
+            ]
+          },
+          {
+            "sctCid": "LEGISCTA000006182886",
+            "nums": [
+              "99-3",
+              "99-4"
+            ]
+          }
+        ]
+      },
+      "attendus": {
+        "articles": 7
+      }
     }
   ]
 }

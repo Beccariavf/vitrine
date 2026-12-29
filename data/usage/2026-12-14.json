@@ -1,0 +1,6130 @@
+{
+  "date": "2026-12-14",
+  "calls": [
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 833,
+      "at": "2026-12-14T14:49:16.654Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 348,
+      "at": "2026-12-14T14:49:17.075Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 358,
+      "at": "2026-12-14T14:49:17.626Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 440,
+      "at": "2026-12-14T14:49:18.077Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 392,
+      "at": "2026-12-14T14:49:18.527Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 510,
+      "at": "2026-12-14T14:49:19.040Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 194,
+      "at": "2026-12-14T14:49:19.284Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 416,
+      "at": "2026-12-14T14:49:19.700Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 404,
+      "at": "2026-12-14T14:49:20.123Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 688,
+      "at": "2026-12-14T14:49:20.830Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 316,
+      "at": "2026-12-14T14:49:21.164Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 466,
+      "at": "2026-12-14T14:49:21.669Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 428,
+      "at": "2026-12-14T14:49:22.099Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 193,
+      "at": "2026-12-14T14:49:22.301Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 418,
+      "at": "2026-12-14T14:49:22.721Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 531,
+      "at": "2026-12-14T14:49:23.301Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 1052,
+      "at": "2026-12-14T14:49:24.355Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 175,
+      "at": "2026-12-14T14:49:24.536Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 634,
+      "at": "2026-12-14T14:49:25.170Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 316,
+      "at": "2026-12-14T14:49:25.506Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 244,
+      "at": "2026-12-14T14:49:25.791Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 511,
+      "at": "2026-12-14T14:49:26.306Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 314,
+      "at": "2026-12-14T14:49:26.704Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 127,
+      "at": "2026-12-14T14:49:26.834Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 275,
+      "at": "2026-12-14T14:49:27.109Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 404,
+      "at": "2026-12-14T14:49:27.516Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 322,
+      "at": "2026-12-14T14:49:27.840Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 375,
+      "at": "2026-12-14T14:49:28.219Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 280,
+      "at": "2026-12-14T14:49:28.534Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 214,
+      "at": "2026-12-14T14:49:28.749Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 521,
+      "at": "2026-12-14T14:49:29.270Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 377,
+      "at": "2026-12-14T14:49:29.650Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 422,
+      "at": "2026-12-14T14:49:30.173Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 492,
+      "at": "2026-12-14T14:49:30.672Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 338,
+      "at": "2026-12-14T14:49:31.134Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 283,
+      "at": "2026-12-14T14:49:31.430Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 277,
+      "at": "2026-12-14T14:49:31.724Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 502,
+      "at": "2026-12-14T14:49:32.245Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 357,
+      "at": "2026-12-14T14:49:32.604Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 647,
+      "at": "2026-12-14T14:49:33.260Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 763,
+      "at": "2026-12-14T14:49:34.024Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 238,
+      "at": "2026-12-14T14:49:34.315Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 494,
+      "at": "2026-12-14T14:49:34.810Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 194,
+      "at": "2026-12-14T14:49:35.007Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 448,
+      "at": "2026-12-14T14:49:35.455Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 922,
+      "at": "2026-12-14T14:49:36.401Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 460,
+      "at": "2026-12-14T14:49:36.862Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 303,
+      "at": "2026-12-14T14:49:37.276Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 590,
+      "at": "2026-12-14T14:49:37.874Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 900,
+      "at": "2026-12-14T14:49:38.802Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 579,
+      "at": "2026-12-14T14:49:39.383Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 428,
+      "at": "2026-12-14T14:49:39.836Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 511,
+      "at": "2026-12-14T14:49:40.348Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 265,
+      "at": "2026-12-14T14:49:40.621Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 172,
+      "at": "2026-12-14T14:49:40.807Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 710,
+      "at": "2026-12-14T14:49:41.520Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 628,
+      "at": "2026-12-14T14:49:42.600Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 427,
+      "at": "2026-12-14T14:49:43.219Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 260,
+      "at": "2026-12-14T14:49:43.486Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 218,
+      "at": "2026-12-14T14:49:43.704Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 415,
+      "at": "2026-12-14T14:49:44.119Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 697,
+      "at": "2026-12-14T14:49:44.838Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 591,
+      "at": "2026-12-14T14:49:45.432Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 391,
+      "at": "2026-12-14T14:49:45.864Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 522,
+      "at": "2026-12-14T14:49:46.386Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 184,
+      "at": "2026-12-14T14:49:46.573Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 320,
+      "at": "2026-12-14T14:49:46.895Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 1115,
+      "at": "2026-12-14T14:49:48.013Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 504,
+      "at": "2026-12-14T14:49:48.517Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 241,
+      "at": "2026-12-14T14:49:48.760Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 462,
+      "at": "2026-12-14T14:49:49.222Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 904,
+      "at": "2026-12-14T14:49:50.137Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 432,
+      "at": "2026-12-14T14:49:50.569Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 327,
+      "at": "2026-12-14T14:49:50.898Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 2644,
+      "at": "2026-12-14T14:49:53.545Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 405,
+      "at": "2026-12-14T14:49:53.966Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 1277,
+      "at": "2026-12-14T14:49:55.246Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 133,
+      "at": "2026-12-14T14:49:55.386Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 2605,
+      "at": "2026-12-14T14:49:57.993Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 283,
+      "at": "2026-12-14T14:49:58.280Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 406,
+      "at": "2026-12-14T14:49:58.689Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 1416,
+      "at": "2026-12-14T14:50:00.110Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 1004,
+      "at": "2026-12-14T14:50:01.117Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 607,
+      "at": "2026-12-14T14:50:01.727Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 209,
+      "at": "2026-12-14T14:50:01.938Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 2493,
+      "at": "2026-12-14T14:50:04.438Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 330,
+      "at": "2026-12-14T14:50:04.774Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 451,
+      "at": "2026-12-14T14:50:05.231Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 200,
+      "at": "2026-12-14T14:50:05.435Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 94,
+      "at": "2026-12-14T14:50:05.532Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 312,
+      "at": "2026-12-14T14:50:05.847Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 2078,
+      "at": "2026-12-14T14:50:07.927Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 165,
+      "at": "2026-12-14T14:50:08.100Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 2420,
+      "at": "2026-12-14T14:50:10.523Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 561,
+      "at": "2026-12-14T14:50:11.433Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 432,
+      "at": "2026-12-14T14:50:11.866Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 120,
+      "at": "2026-12-14T14:50:11.987Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 172,
+      "at": "2026-12-14T14:50:12.160Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 128,
+      "at": "2026-12-14T14:50:12.289Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 156,
+      "at": "2026-12-14T14:50:12.446Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 121,
+      "at": "2026-12-14T14:50:12.591Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 178,
+      "at": "2026-12-14T14:50:12.772Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 109,
+      "at": "2026-12-14T14:50:12.883Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 211,
+      "at": "2026-12-14T14:50:13.095Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 241,
+      "at": "2026-12-14T14:50:13.339Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 161,
+      "at": "2026-12-14T14:50:13.515Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 187,
+      "at": "2026-12-14T14:50:13.710Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 257,
+      "at": "2026-12-14T14:50:13.969Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 893,
+      "at": "2026-12-14T14:50:14.866Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 309,
+      "at": "2026-12-14T14:50:15.187Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 246,
+      "at": "2026-12-14T14:50:15.435Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 195,
+      "at": "2026-12-14T14:50:15.632Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 159,
+      "at": "2026-12-14T14:50:15.828Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 109,
+      "at": "2026-12-14T14:50:15.940Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 412,
+      "at": "2026-12-14T14:50:16.355Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 555,
+      "at": "2026-12-14T14:50:16.911Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 501,
+      "at": "2026-12-14T14:50:17.420Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 196,
+      "at": "2026-12-14T14:50:17.618Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 923,
+      "at": "2026-12-14T14:50:18.543Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 496,
+      "at": "2026-12-14T14:50:19.091Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 475,
+      "at": "2026-12-14T14:50:19.567Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 99,
+      "at": "2026-12-14T14:50:19.667Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 83,
+      "at": "2026-12-14T14:50:19.756Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 874,
+      "at": "2026-12-14T14:50:20.634Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 621,
+      "at": "2026-12-14T14:50:21.256Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 609,
+      "at": "2026-12-14T14:50:21.875Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 862,
+      "at": "2026-12-14T14:50:22.737Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 90,
+      "at": "2026-12-14T14:50:22.830Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 81,
+      "at": "2026-12-14T14:50:22.915Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 239,
+      "at": "2026-12-14T14:50:23.348Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 149,
+      "at": "2026-12-14T14:50:23.862Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 250,
+      "at": "2026-12-14T14:50:24.112Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 101,
+      "at": "2026-12-14T14:50:24.214Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 156,
+      "at": "2026-12-14T14:50:24.373Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 185,
+      "at": "2026-12-14T14:50:24.558Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 2694,
+      "at": "2026-12-14T14:50:27.330Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 285,
+      "at": "2026-12-14T14:50:27.629Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 586,
+      "at": "2026-12-14T14:50:28.218Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 440,
+      "at": "2026-12-14T14:50:28.660Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 410,
+      "at": "2026-12-14T14:50:29.073Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 199,
+      "at": "2026-12-14T14:50:29.275Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 406,
+      "at": "2026-12-14T14:50:29.683Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 110,
+      "at": "2026-12-14T14:50:29.797Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 193,
+      "at": "2026-12-14T14:50:30.728Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 314,
+      "at": "2026-12-14T14:50:31.044Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 261,
+      "at": "2026-12-14T14:50:31.308Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 734,
+      "at": "2026-12-14T14:50:32.254Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 478,
+      "at": "2026-12-14T14:50:32.734Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 144,
+      "at": "2026-12-14T14:50:32.880Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 153,
+      "at": "2026-12-14T14:50:33.034Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 142,
+      "at": "2026-12-14T14:50:33.178Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 479,
+      "at": "2026-12-14T14:50:33.660Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 172,
+      "at": "2026-12-14T14:50:33.838Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 547,
+      "at": "2026-12-14T14:50:34.401Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 165,
+      "at": "2026-12-14T14:50:34.572Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 733,
+      "at": "2026-12-14T14:50:35.308Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 208,
+      "at": "2026-12-14T14:50:35.521Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 123,
+      "at": "2026-12-14T14:50:35.653Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 449,
+      "at": "2026-12-14T14:50:36.107Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 516,
+      "at": "2026-12-14T14:50:36.626Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 497,
+      "at": "2026-12-14T14:50:37.128Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 126,
+      "at": "2026-12-14T14:50:37.256Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 91,
+      "at": "2026-12-14T14:50:37.349Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 91,
+      "at": "2026-12-14T14:50:37.442Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 104,
+      "at": "2026-12-14T14:50:37.548Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 212,
+      "at": "2026-12-14T14:50:37.762Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 120,
+      "at": "2026-12-14T14:50:37.885Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 106,
+      "at": "2026-12-14T14:50:38.008Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 385,
+      "at": "2026-12-14T14:50:38.398Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 199,
+      "at": "2026-12-14T14:50:38.599Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 202,
+      "at": "2026-12-14T14:50:38.804Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 80,
+      "at": "2026-12-14T14:50:38.891Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 98,
+      "at": "2026-12-14T14:50:38.991Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 92,
+      "at": "2026-12-14T14:50:39.085Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 285,
+      "at": "2026-12-14T14:50:39.372Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 227,
+      "at": "2026-12-14T14:50:39.600Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 119,
+      "at": "2026-12-14T14:50:39.721Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 197,
+      "at": "2026-12-14T14:50:39.930Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 446,
+      "at": "2026-12-14T14:50:40.397Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 117,
+      "at": "2026-12-14T14:50:40.517Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 120,
+      "at": "2026-12-14T14:50:40.639Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 126,
+      "at": "2026-12-14T14:50:40.767Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 195,
+      "at": "2026-12-14T14:50:41.141Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 97,
+      "at": "2026-12-14T14:50:41.243Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 173,
+      "at": "2026-12-14T14:50:41.433Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 93,
+      "at": "2026-12-14T14:50:41.532Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 107,
+      "at": "2026-12-14T14:50:41.644Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 128,
+      "at": "2026-12-14T14:50:41.774Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 87,
+      "at": "2026-12-14T14:50:41.864Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 92,
+      "at": "2026-12-14T14:50:41.957Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 104,
+      "at": "2026-12-14T14:50:42.072Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 83,
+      "at": "2026-12-14T14:50:42.157Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 115,
+      "at": "2026-12-14T14:50:42.276Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 100,
+      "at": "2026-12-14T14:50:42.388Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 91,
+      "at": "2026-12-14T14:50:42.480Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 360,
+      "at": "2026-12-14T14:50:42.842Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 152,
+      "at": "2026-12-14T14:50:43.005Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 161,
+      "at": "2026-12-14T14:50:43.168Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 114,
+      "at": "2026-12-14T14:50:43.286Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 135,
+      "at": "2026-12-14T14:50:43.423Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 157,
+      "at": "2026-12-14T14:50:43.584Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 193,
+      "at": "2026-12-14T14:50:43.779Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 113,
+      "at": "2026-12-14T14:50:43.894Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 285,
+      "at": "2026-12-14T14:50:44.208Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 203,
+      "at": "2026-12-14T14:50:44.428Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 315,
+      "at": "2026-12-14T14:50:44.745Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 112,
+      "at": "2026-12-14T14:50:44.869Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 199,
+      "at": "2026-12-14T14:50:45.123Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 185,
+      "at": "2026-12-14T14:50:45.310Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 86,
+      "at": "2026-12-14T14:50:45.400Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 134,
+      "at": "2026-12-14T14:50:45.537Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 197,
+      "at": "2026-12-14T14:50:45.739Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 99,
+      "at": "2026-12-14T14:50:45.840Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 123,
+      "at": "2026-12-14T14:50:45.969Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 215,
+      "at": "2026-12-14T14:50:46.186Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 100,
+      "at": "2026-12-14T14:50:46.301Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 137,
+      "at": "2026-12-14T14:50:46.482Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 207,
+      "at": "2026-12-14T14:50:46.702Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 93,
+      "at": "2026-12-14T14:50:46.802Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 202,
+      "at": "2026-12-14T14:50:47.006Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 193,
+      "at": "2026-12-14T14:50:47.201Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 77,
+      "at": "2026-12-14T14:50:47.280Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 439,
+      "at": "2026-12-14T14:50:47.726Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 82,
+      "at": "2026-12-14T14:50:47.811Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 196,
+      "at": "2026-12-14T14:50:48.011Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 250,
+      "at": "2026-12-14T14:50:48.265Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 136,
+      "at": "2026-12-14T14:50:48.404Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 89,
+      "at": "2026-12-14T14:50:48.496Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 139,
+      "at": "2026-12-14T14:50:48.641Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 159,
+      "at": "2026-12-14T14:50:48.808Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 200,
+      "at": "2026-12-14T14:50:49.010Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 126,
+      "at": "2026-12-14T14:50:49.141Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 301,
+      "at": "2026-12-14T14:50:49.450Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 85,
+      "at": "2026-12-14T14:50:49.546Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 106,
+      "at": "2026-12-14T14:50:49.656Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 80,
+      "at": "2026-12-14T14:50:49.752Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 107,
+      "at": "2026-12-14T14:50:49.934Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 105,
+      "at": "2026-12-14T14:50:50.055Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 714,
+      "at": "2026-12-14T14:50:50.770Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 106,
+      "at": "2026-12-14T14:50:50.879Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 103,
+      "at": "2026-12-14T14:50:50.983Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 95,
+      "at": "2026-12-14T14:50:51.082Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 95,
+      "at": "2026-12-14T14:50:51.180Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 94,
+      "at": "2026-12-14T14:50:51.277Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 119,
+      "at": "2026-12-14T14:50:51.399Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 110,
+      "at": "2026-12-14T14:50:51.510Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 152,
+      "at": "2026-12-14T14:50:51.663Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 512,
+      "at": "2026-12-14T14:50:52.179Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 96,
+      "at": "2026-12-14T14:50:52.277Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 116,
+      "at": "2026-12-14T14:50:52.400Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 95,
+      "at": "2026-12-14T14:50:52.498Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 517,
+      "at": "2026-12-14T14:50:53.023Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 109,
+      "at": "2026-12-14T14:50:53.140Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 495,
+      "at": "2026-12-14T14:50:53.636Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 111,
+      "at": "2026-12-14T14:50:53.749Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 90,
+      "at": "2026-12-14T14:50:53.845Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 170,
+      "at": "2026-12-14T14:50:54.026Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 120,
+      "at": "2026-12-14T14:50:54.148Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 185,
+      "at": "2026-12-14T14:50:54.345Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 244,
+      "at": "2026-12-14T14:50:54.593Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 89,
+      "at": "2026-12-14T14:50:54.684Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 84,
+      "at": "2026-12-14T14:50:54.774Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 108,
+      "at": "2026-12-14T14:50:54.889Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 184,
+      "at": "2026-12-14T14:50:55.077Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 79,
+      "at": "2026-12-14T14:50:55.159Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 201,
+      "at": "2026-12-14T14:50:55.362Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 392,
+      "at": "2026-12-14T14:50:55.756Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 105,
+      "at": "2026-12-14T14:50:55.863Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 92,
+      "at": "2026-12-14T14:50:55.957Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 164,
+      "at": "2026-12-14T14:50:56.123Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 139,
+      "at": "2026-12-14T14:50:56.264Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 128,
+      "at": "2026-12-14T14:50:56.394Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 317,
+      "at": "2026-12-14T14:50:56.715Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 98,
+      "at": "2026-12-14T14:50:56.825Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 116,
+      "at": "2026-12-14T14:50:56.948Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 167,
+      "at": "2026-12-14T14:50:57.197Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 175,
+      "at": "2026-12-14T14:50:57.380Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 126,
+      "at": "2026-12-14T14:50:57.510Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 345,
+      "at": "2026-12-14T14:50:57.857Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 151,
+      "at": "2026-12-14T14:50:58.014Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 383,
+      "at": "2026-12-14T14:50:58.401Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 129,
+      "at": "2026-12-14T14:50:58.541Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 194,
+      "at": "2026-12-14T14:50:58.748Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 103,
+      "at": "2026-12-14T14:50:58.852Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 107,
+      "at": "2026-12-14T14:50:58.966Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 98,
+      "at": "2026-12-14T14:50:59.065Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 361,
+      "at": "2026-12-14T14:50:59.428Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 75,
+      "at": "2026-12-14T14:50:59.509Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 135,
+      "at": "2026-12-14T14:50:59.645Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 245,
+      "at": "2026-12-14T14:50:59.894Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 115,
+      "at": "2026-12-14T14:51:00.011Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 368,
+      "at": "2026-12-14T14:51:00.381Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 337,
+      "at": "2026-12-14T14:51:00.720Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 909,
+      "at": "2026-12-14T14:51:01.631Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 88,
+      "at": "2026-12-14T14:51:01.721Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 424,
+      "at": "2026-12-14T14:51:02.146Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 282,
+      "at": "2026-12-14T14:51:02.430Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 106,
+      "at": "2026-12-14T14:51:02.539Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 99,
+      "at": "2026-12-14T14:51:02.649Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 101,
+      "at": "2026-12-14T14:51:02.752Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 409,
+      "at": "2026-12-14T14:51:03.170Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 655,
+      "at": "2026-12-14T14:51:03.839Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 368,
+      "at": "2026-12-14T14:51:04.209Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 80,
+      "at": "2026-12-14T14:51:04.291Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 261,
+      "at": "2026-12-14T14:51:04.562Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 120,
+      "at": "2026-12-14T14:51:04.689Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 410,
+      "at": "2026-12-14T14:51:05.104Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 116,
+      "at": "2026-12-14T14:51:05.222Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 84,
+      "at": "2026-12-14T14:51:05.308Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 149,
+      "at": "2026-12-14T14:51:05.469Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 171,
+      "at": "2026-12-14T14:51:05.640Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 134,
+      "at": "2026-12-14T14:51:05.775Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 323,
+      "at": "2026-12-14T14:51:06.099Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 275,
+      "at": "2026-12-14T14:51:06.413Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 227,
+      "at": "2026-12-14T14:51:06.641Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 102,
+      "at": "2026-12-14T14:51:06.744Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 91,
+      "at": "2026-12-14T14:51:06.836Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 117,
+      "at": "2026-12-14T14:51:06.954Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 111,
+      "at": "2026-12-14T14:51:07.069Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 99,
+      "at": "2026-12-14T14:51:07.169Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 180,
+      "at": "2026-12-14T14:51:07.350Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 382,
+      "at": "2026-12-14T14:51:07.733Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 153,
+      "at": "2026-12-14T14:51:07.888Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 88,
+      "at": "2026-12-14T14:51:07.976Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 81,
+      "at": "2026-12-14T14:51:08.061Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 252,
+      "at": "2026-12-14T14:51:08.321Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 420,
+      "at": "2026-12-14T14:51:08.803Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 99,
+      "at": "2026-12-14T14:51:08.903Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 175,
+      "at": "2026-12-14T14:51:09.078Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 407,
+      "at": "2026-12-14T14:51:09.487Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 88,
+      "at": "2026-12-14T14:51:09.576Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 102,
+      "at": "2026-12-14T14:51:09.679Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 128,
+      "at": "2026-12-14T14:51:09.808Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 125,
+      "at": "2026-12-14T14:51:09.934Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 224,
+      "at": "2026-12-14T14:51:10.158Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 139,
+      "at": "2026-12-14T14:51:10.298Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 422,
+      "at": "2026-12-14T14:51:10.721Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 98,
+      "at": "2026-12-14T14:51:10.823Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 206,
+      "at": "2026-12-14T14:51:11.074Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 168,
+      "at": "2026-12-14T14:51:11.249Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 116,
+      "at": "2026-12-14T14:51:11.367Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 122,
+      "at": "2026-12-14T14:51:11.491Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 434,
+      "at": "2026-12-14T14:51:11.961Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 79,
+      "at": "2026-12-14T14:51:12.051Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 85,
+      "at": "2026-12-14T14:51:12.145Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 137,
+      "at": "2026-12-14T14:51:12.283Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 186,
+      "at": "2026-12-14T14:51:12.477Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 406,
+      "at": "2026-12-14T14:51:12.908Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 176,
+      "at": "2026-12-14T14:51:13.088Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 112,
+      "at": "2026-12-14T14:51:13.207Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 219,
+      "at": "2026-12-14T14:51:13.431Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 89,
+      "at": "2026-12-14T14:51:13.522Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 118,
+      "at": "2026-12-14T14:51:13.642Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 119,
+      "at": "2026-12-14T14:51:13.816Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 134,
+      "at": "2026-12-14T14:51:13.951Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 127,
+      "at": "2026-12-14T14:51:14.080Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 222,
+      "at": "2026-12-14T14:51:14.313Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 87,
+      "at": "2026-12-14T14:51:14.412Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 109,
+      "at": "2026-12-14T14:51:14.526Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 114,
+      "at": "2026-12-14T14:51:14.644Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 98,
+      "at": "2026-12-14T14:51:14.746Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 78,
+      "at": "2026-12-14T14:51:14.828Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 123,
+      "at": "2026-12-14T14:51:14.954Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 78,
+      "at": "2026-12-14T14:51:15.052Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 107,
+      "at": "2026-12-14T14:51:15.161Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 173,
+      "at": "2026-12-14T14:51:15.349Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 121,
+      "at": "2026-12-14T14:51:15.518Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 97,
+      "at": "2026-12-14T14:51:15.620Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 106,
+      "at": "2026-12-14T14:51:15.730Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 119,
+      "at": "2026-12-14T14:51:15.857Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 82,
+      "at": "2026-12-14T14:51:15.959Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 86,
+      "at": "2026-12-14T14:51:16.049Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 102,
+      "at": "2026-12-14T14:51:16.155Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 101,
+      "at": "2026-12-14T14:51:16.259Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 76,
+      "at": "2026-12-14T14:51:16.342Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 152,
+      "at": "2026-12-14T14:51:16.497Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 84,
+      "at": "2026-12-14T14:51:16.595Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 111,
+      "at": "2026-12-14T14:51:16.711Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 191,
+      "at": "2026-12-14T14:51:16.905Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 105,
+      "at": "2026-12-14T14:51:17.012Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 149,
+      "at": "2026-12-14T14:51:17.167Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 120,
+      "at": "2026-12-14T14:51:17.291Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 108,
+      "at": "2026-12-14T14:51:17.403Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 109,
+      "at": "2026-12-14T14:51:17.574Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 275,
+      "at": "2026-12-14T14:51:17.853Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 244,
+      "at": "2026-12-14T14:51:18.098Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 125,
+      "at": "2026-12-14T14:51:18.235Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 113,
+      "at": "2026-12-14T14:51:18.352Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 109,
+      "at": "2026-12-14T14:51:18.507Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 94,
+      "at": "2026-12-14T14:51:18.641Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 101,
+      "at": "2026-12-14T14:51:18.821Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 215,
+      "at": "2026-12-14T14:51:19.040Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 172,
+      "at": "2026-12-14T14:51:19.216Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 101,
+      "at": "2026-12-14T14:51:19.319Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 87,
+      "at": "2026-12-14T14:51:19.417Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 133,
+      "at": "2026-12-14T14:51:19.553Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 94,
+      "at": "2026-12-14T14:51:19.649Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 112,
+      "at": "2026-12-14T14:51:19.767Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 71,
+      "at": "2026-12-14T14:51:19.849Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 117,
+      "at": "2026-12-14T14:51:19.966Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 94,
+      "at": "2026-12-14T14:51:20.060Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 579,
+      "at": "2026-12-14T14:51:20.645Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 111,
+      "at": "2026-12-14T14:51:20.757Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 95,
+      "at": "2026-12-14T14:51:20.854Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 107,
+      "at": "2026-12-14T14:51:20.969Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 102,
+      "at": "2026-12-14T14:51:21.077Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 105,
+      "at": "2026-12-14T14:51:21.185Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 98,
+      "at": "2026-12-14T14:51:21.284Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 73,
+      "at": "2026-12-14T14:51:21.357Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 117,
+      "at": "2026-12-14T14:51:21.476Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 99,
+      "at": "2026-12-14T14:51:21.579Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 95,
+      "at": "2026-12-14T14:51:21.676Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 103,
+      "at": "2026-12-14T14:51:21.781Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 110,
+      "at": "2026-12-14T14:51:21.894Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 82,
+      "at": "2026-12-14T14:51:21.989Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 82,
+      "at": "2026-12-14T14:51:22.072Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 91,
+      "at": "2026-12-14T14:51:22.163Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 119,
+      "at": "2026-12-14T14:51:22.285Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 86,
+      "at": "2026-12-14T14:51:22.374Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 151,
+      "at": "2026-12-14T14:51:22.526Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 71,
+      "at": "2026-12-14T14:51:22.642Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 143,
+      "at": "2026-12-14T14:51:22.788Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 126,
+      "at": "2026-12-14T14:51:22.916Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 210,
+      "at": "2026-12-14T14:51:23.127Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 461,
+      "at": "2026-12-14T14:51:23.588Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 119,
+      "at": "2026-12-14T14:51:23.708Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 130,
+      "at": "2026-12-14T14:51:23.841Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 130,
+      "at": "2026-12-14T14:51:23.972Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 84,
+      "at": "2026-12-14T14:51:24.121Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 112,
+      "at": "2026-12-14T14:51:24.237Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 119,
+      "at": "2026-12-14T14:51:24.356Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 112,
+      "at": "2026-12-14T14:51:24.474Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 172,
+      "at": "2026-12-14T14:51:24.659Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 93,
+      "at": "2026-12-14T14:51:24.752Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 85,
+      "at": "2026-12-14T14:51:24.837Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 94,
+      "at": "2026-12-14T14:51:24.931Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 128,
+      "at": "2026-12-14T14:51:25.060Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 110,
+      "at": "2026-12-14T14:51:25.170Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 130,
+      "at": "2026-12-14T14:51:25.301Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 203,
+      "at": "2026-12-14T14:51:25.504Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 583,
+      "at": "2026-12-14T14:51:26.088Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 132,
+      "at": "2026-12-14T14:51:26.220Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 239,
+      "at": "2026-12-14T14:51:26.463Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 148,
+      "at": "2026-12-14T14:51:26.612Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 194,
+      "at": "2026-12-14T14:51:26.807Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 115,
+      "at": "2026-12-14T14:51:26.923Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 94,
+      "at": "2026-12-14T14:51:27.020Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 174,
+      "at": "2026-12-14T14:51:27.197Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 158,
+      "at": "2026-12-14T14:51:27.363Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 164,
+      "at": "2026-12-14T14:51:27.528Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 119,
+      "at": "2026-12-14T14:51:27.649Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 107,
+      "at": "2026-12-14T14:51:27.757Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 107,
+      "at": "2026-12-14T14:51:27.865Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 146,
+      "at": "2026-12-14T14:51:28.016Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 93,
+      "at": "2026-12-14T14:51:28.111Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 116,
+      "at": "2026-12-14T14:51:28.228Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 93,
+      "at": "2026-12-14T14:51:28.324Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 100,
+      "at": "2026-12-14T14:51:28.426Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 88,
+      "at": "2026-12-14T14:51:28.515Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 113,
+      "at": "2026-12-14T14:51:28.632Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 105,
+      "at": "2026-12-14T14:51:28.739Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 94,
+      "at": "2026-12-14T14:51:28.839Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 101,
+      "at": "2026-12-14T14:51:28.953Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 250,
+      "at": "2026-12-14T14:51:29.205Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 97,
+      "at": "2026-12-14T14:51:29.306Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 101,
+      "at": "2026-12-14T14:51:29.409Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 229,
+      "at": "2026-12-14T14:51:29.638Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 129,
+      "at": "2026-12-14T14:51:29.767Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 198,
+      "at": "2026-12-14T14:51:29.966Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 120,
+      "at": "2026-12-14T14:51:30.099Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 106,
+      "at": "2026-12-14T14:51:30.263Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 107,
+      "at": "2026-12-14T14:51:30.373Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 157,
+      "at": "2026-12-14T14:51:30.532Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 139,
+      "at": "2026-12-14T14:51:30.676Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 116,
+      "at": "2026-12-14T14:51:30.795Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 86,
+      "at": "2026-12-14T14:51:30.883Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 325,
+      "at": "2026-12-14T14:51:31.210Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 86,
+      "at": "2026-12-14T14:51:31.298Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 100,
+      "at": "2026-12-14T14:51:31.400Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 87,
+      "at": "2026-12-14T14:51:31.488Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 70,
+      "at": "2026-12-14T14:51:31.559Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 202,
+      "at": "2026-12-14T14:51:31.763Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 150,
+      "at": "2026-12-14T14:51:31.917Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 106,
+      "at": "2026-12-14T14:51:32.027Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 167,
+      "at": "2026-12-14T14:51:32.197Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 461,
+      "at": "2026-12-14T14:51:32.659Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 83,
+      "at": "2026-12-14T14:51:32.813Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 127,
+      "at": "2026-12-14T14:51:32.944Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 202,
+      "at": "2026-12-14T14:51:33.151Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 120,
+      "at": "2026-12-14T14:51:33.280Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 182,
+      "at": "2026-12-14T14:51:33.464Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 295,
+      "at": "2026-12-14T14:51:33.760Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 338,
+      "at": "2026-12-14T14:51:34.100Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 326,
+      "at": "2026-12-14T14:51:34.428Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 191,
+      "at": "2026-12-14T14:51:34.621Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 698,
+      "at": "2026-12-14T14:51:35.321Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 103,
+      "at": "2026-12-14T14:51:35.426Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 103,
+      "at": "2026-12-14T14:51:35.530Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 97,
+      "at": "2026-12-14T14:51:35.628Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 70,
+      "at": "2026-12-14T14:51:35.699Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 142,
+      "at": "2026-12-14T14:51:35.842Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 113,
+      "at": "2026-12-14T14:51:35.956Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 171,
+      "at": "2026-12-14T14:51:36.130Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 140,
+      "at": "2026-12-14T14:51:36.273Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 158,
+      "at": "2026-12-14T14:51:36.511Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 155,
+      "at": "2026-12-14T14:51:36.668Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 92,
+      "at": "2026-12-14T14:51:36.761Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 389,
+      "at": "2026-12-14T14:51:37.151Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 94,
+      "at": "2026-12-14T14:51:37.249Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 88,
+      "at": "2026-12-14T14:51:37.339Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 100,
+      "at": "2026-12-14T14:51:37.441Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 89,
+      "at": "2026-12-14T14:51:37.536Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 230,
+      "at": "2026-12-14T14:51:37.767Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 92,
+      "at": "2026-12-14T14:51:37.876Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 122,
+      "at": "2026-12-14T14:51:37.998Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 301,
+      "at": "2026-12-14T14:51:38.302Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 107,
+      "at": "2026-12-14T14:51:38.412Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 138,
+      "at": "2026-12-14T14:51:38.551Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 227,
+      "at": "2026-12-14T14:51:38.794Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 386,
+      "at": "2026-12-14T14:51:39.185Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 113,
+      "at": "2026-12-14T14:51:39.319Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 169,
+      "at": "2026-12-14T14:51:39.490Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 92,
+      "at": "2026-12-14T14:51:39.584Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 102,
+      "at": "2026-12-14T14:51:39.688Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 99,
+      "at": "2026-12-14T14:51:39.789Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 111,
+      "at": "2026-12-14T14:51:39.900Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 97,
+      "at": "2026-12-14T14:51:39.998Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 120,
+      "at": "2026-12-14T14:51:40.119Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 89,
+      "at": "2026-12-14T14:51:40.208Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 92,
+      "at": "2026-12-14T14:51:40.300Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 95,
+      "at": "2026-12-14T14:51:40.396Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 175,
+      "at": "2026-12-14T14:51:40.572Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 158,
+      "at": "2026-12-14T14:51:40.757Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 103,
+      "at": "2026-12-14T14:51:40.931Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 127,
+      "at": "2026-12-14T14:51:41.058Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 122,
+      "at": "2026-12-14T14:51:41.185Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 88,
+      "at": "2026-12-14T14:51:41.279Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 80,
+      "at": "2026-12-14T14:51:41.360Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 70,
+      "at": "2026-12-14T14:51:41.432Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 112,
+      "at": "2026-12-14T14:51:41.547Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 127,
+      "at": "2026-12-14T14:51:41.675Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 183,
+      "at": "2026-12-14T14:51:41.860Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 289,
+      "at": "2026-12-14T14:51:42.150Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 217,
+      "at": "2026-12-14T14:51:42.369Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 104,
+      "at": "2026-12-14T14:51:42.475Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 103,
+      "at": "2026-12-14T14:51:42.579Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 98,
+      "at": "2026-12-14T14:51:42.679Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 188,
+      "at": "2026-12-14T14:51:42.869Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 91,
+      "at": "2026-12-14T14:51:42.963Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 121,
+      "at": "2026-12-14T14:51:43.086Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 321,
+      "at": "2026-12-14T14:51:43.408Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 88,
+      "at": "2026-12-14T14:51:43.497Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 84,
+      "at": "2026-12-14T14:51:43.582Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 102,
+      "at": "2026-12-14T14:51:43.685Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 157,
+      "at": "2026-12-14T14:51:43.845Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 72,
+      "at": "2026-12-14T14:51:43.918Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "decision",
+      "status": 200,
+      "durationMs": 70,
+      "at": "2026-12-14T14:51:43.990Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 497,
+      "at": "2026-12-14T15:20:07.109Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 369,
+      "at": "2026-12-14T15:20:07.576Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 482,
+      "at": "2026-12-14T15:20:08.188Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 277,
+      "at": "2026-12-14T15:20:08.477Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 353,
+      "at": "2026-12-14T15:20:08.840Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 383,
+      "at": "2026-12-14T15:20:09.236Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 181,
+      "at": "2026-12-14T15:20:09.431Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 513,
+      "at": "2026-12-14T15:20:09.945Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 249,
+      "at": "2026-12-14T15:20:10.199Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 295,
+      "at": "2026-12-14T15:20:10.538Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 307,
+      "at": "2026-12-14T15:20:10.850Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 458,
+      "at": "2026-12-14T15:20:11.313Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 393,
+      "at": "2026-12-14T15:20:11.733Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 451,
+      "at": "2026-12-14T15:20:12.246Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 484,
+      "at": "2026-12-14T15:20:12.731Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 410,
+      "at": "2026-12-14T15:20:13.152Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 503,
+      "at": "2026-12-14T15:20:13.665Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 309,
+      "at": "2026-12-14T15:20:13.979Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 538,
+      "at": "2026-12-14T15:20:14.518Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 340,
+      "at": "2026-12-14T15:20:14.879Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 239,
+      "at": "2026-12-14T15:20:15.141Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 367,
+      "at": "2026-12-14T15:20:15.520Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 222,
+      "at": "2026-12-14T15:20:15.799Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 95,
+      "at": "2026-12-14T15:20:15.898Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 198,
+      "at": "2026-12-14T15:20:16.096Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 172,
+      "at": "2026-12-14T15:20:16.277Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 424,
+      "at": "2026-12-14T15:20:16.704Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 505,
+      "at": "2026-12-14T15:20:17.211Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 326,
+      "at": "2026-12-14T15:20:17.542Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 149,
+      "at": "2026-12-14T15:20:17.692Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 234,
+      "at": "2026-12-14T15:20:17.927Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 308,
+      "at": "2026-12-14T15:20:18.239Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 283,
+      "at": "2026-12-14T15:20:18.530Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 259,
+      "at": "2026-12-14T15:20:18.797Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 284,
+      "at": "2026-12-14T15:20:19.139Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 236,
+      "at": "2026-12-14T15:20:19.383Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 197,
+      "at": "2026-12-14T15:20:19.591Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 322,
+      "at": "2026-12-14T15:20:19.924Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 238,
+      "at": "2026-12-14T15:20:20.198Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 324,
+      "at": "2026-12-14T15:20:20.533Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 320,
+      "at": "2026-12-14T15:20:20.856Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 171,
+      "at": "2026-12-14T15:20:21.032Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 205,
+      "at": "2026-12-14T15:20:21.239Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 142,
+      "at": "2026-12-14T15:20:21.381Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 281,
+      "at": "2026-12-14T15:20:21.662Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 415,
+      "at": "2026-12-14T15:20:22.128Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 344,
+      "at": "2026-12-14T15:20:22.472Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 321,
+      "at": "2026-12-14T15:20:22.851Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 444,
+      "at": "2026-12-14T15:20:23.304Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 241,
+      "at": "2026-12-14T15:20:23.584Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 429,
+      "at": "2026-12-14T15:20:24.014Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 475,
+      "at": "2026-12-14T15:20:24.492Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 386,
+      "at": "2026-12-14T15:20:24.880Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 262,
+      "at": "2026-12-14T15:20:25.143Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 419,
+      "at": "2026-12-14T15:20:25.604Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 400,
+      "at": "2026-12-14T15:20:26.007Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 577,
+      "at": "2026-12-14T15:20:26.597Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 246,
+      "at": "2026-12-14T15:20:26.849Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 208,
+      "at": "2026-12-14T15:20:27.057Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 180,
+      "at": "2026-12-14T15:20:27.237Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 509,
+      "at": "2026-12-14T15:20:27.746Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 499,
+      "at": "2026-12-14T15:20:28.260Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 448,
+      "at": "2026-12-14T15:20:28.721Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 440,
+      "at": "2026-12-14T15:20:29.175Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 329,
+      "at": "2026-12-14T15:20:29.509Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 389,
+      "at": "2026-12-14T15:20:29.907Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 401,
+      "at": "2026-12-14T15:20:30.311Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 120,
+      "at": "2026-12-14T15:20:30.434Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 185,
+      "at": "2026-12-14T15:20:30.619Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 187,
+      "at": "2026-12-14T15:20:30.834Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 624,
+      "at": "2026-12-14T15:20:31.458Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 241,
+      "at": "2026-12-14T15:20:31.728Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 259,
+      "at": "2026-12-14T15:20:31.991Z"
+    },
+    {
+      "source": "judilibre",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 311,
+      "at": "2026-12-14T15:20:32.311Z"
+    },
+    {
+      "source": "piste",
+      "endpoint": "oauth",
+      "status": 200,
+      "durationMs": 347,
+      "at": "2026-12-14T15:35:58.474Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "legiPart",
+      "status": 200,
+      "durationMs": 764,
+      "at": "2026-12-14T15:35:59.241Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 974,
+      "at": "2026-12-14T15:36:00.547Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "getArticleWithIdAndNum",
+      "status": 200,
+      "durationMs": 674,
+      "at": "2026-12-14T15:36:01.815Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "getArticleWithIdAndNum",
+      "status": 200,
+      "durationMs": 548,
+      "at": "2026-12-14T15:36:02.380Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "getArticleWithIdAndNum",
+      "status": 200,
+      "durationMs": 625,
+      "at": "2026-12-14T15:36:03.009Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "getArticleWithIdAndNum",
+      "status": 200,
+      "durationMs": 573,
+      "at": "2026-12-14T15:36:03.582Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "getArticleWithIdAndNum",
+      "status": 200,
+      "durationMs": 404,
+      "at": "2026-12-14T15:36:04.000Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "getArticleWithIdAndNum",
+      "status": 200,
+      "durationMs": 574,
+      "at": "2026-12-14T15:36:04.575Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 1052,
+      "at": "2026-12-14T15:36:05.650Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 3914,
+      "at": "2026-12-14T15:36:12.879Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 949,
+      "at": "2026-12-14T15:36:16.016Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 928,
+      "at": "2026-12-14T15:36:20.534Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 2189,
+      "at": "2026-12-14T15:36:25.223Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 1329,
+      "at": "2026-12-14T15:36:29.031Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 758,
+      "at": "2026-12-14T15:36:32.692Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 698,
+      "at": "2026-12-14T15:36:35.576Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 670,
+      "at": "2026-12-14T15:36:38.592Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 1031,
+      "at": "2026-12-14T15:36:41.700Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "getArticleWithIdAndNum",
+      "status": 200,
+      "durationMs": 483,
+      "at": "2026-12-14T15:36:44.174Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 677,
+      "at": "2026-12-14T15:36:44.864Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 831,
+      "at": "2026-12-14T15:36:47.829Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 1085,
+      "at": "2026-12-14T15:36:51.058Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 1049,
+      "at": "2026-12-14T15:36:54.226Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 834,
+      "at": "2026-12-14T15:36:57.163Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 741,
+      "at": "2026-12-14T15:37:00.691Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 702,
+      "at": "2026-12-14T15:37:03.620Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 665,
+      "at": "2026-12-14T15:37:06.413Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "getArticleWithIdAndNum",
+      "status": 200,
+      "durationMs": 475,
+      "at": "2026-12-14T15:37:09.491Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "getArticleWithIdAndNum",
+      "status": 200,
+      "durationMs": 522,
+      "at": "2026-12-14T15:37:10.019Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "getArticleWithIdAndNum",
+      "status": 200,
+      "durationMs": 548,
+      "at": "2026-12-14T15:37:10.576Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 646,
+      "at": "2026-12-14T15:37:11.228Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 744,
+      "at": "2026-12-14T15:37:13.858Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 2679,
+      "at": "2026-12-14T15:37:18.711Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 810,
+      "at": "2026-12-14T15:37:21.451Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 681,
+      "at": "2026-12-14T15:37:25.052Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "getArticleWithIdAndNum",
+      "status": 200,
+      "durationMs": 577,
+      "at": "2026-12-14T15:37:27.718Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "getArticleWithIdAndNum",
+      "status": 200,
+      "durationMs": 498,
+      "at": "2026-12-14T15:37:28.224Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "getArticleWithIdAndNum",
+      "status": 200,
+      "durationMs": 567,
+      "at": "2026-12-14T15:37:28.815Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "getArticleWithIdAndNum",
+      "status": 200,
+      "durationMs": 570,
+      "at": "2026-12-14T15:37:29.408Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "getArticleWithIdAndNum",
+      "status": 200,
+      "durationMs": 490,
+      "at": "2026-12-14T15:37:29.898Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "getArticleWithIdAndNum",
+      "status": 200,
+      "durationMs": 504,
+      "at": "2026-12-14T15:37:30.405Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 554,
+      "at": "2026-12-14T15:37:30.987Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "getArticleWithIdAndNum",
+      "status": 200,
+      "durationMs": 866,
+      "at": "2026-12-14T15:37:32.336Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "getArticleWithIdAndNum",
+      "status": 200,
+      "durationMs": 508,
+      "at": "2026-12-14T15:37:32.846Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "getArticleWithIdAndNum",
+      "status": 200,
+      "durationMs": 481,
+      "at": "2026-12-14T15:37:33.330Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "getArticleWithIdAndNum",
+      "status": 200,
+      "durationMs": 487,
+      "at": "2026-12-14T15:37:33.818Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "getArticleWithIdAndNum",
+      "status": 200,
+      "durationMs": 450,
+      "at": "2026-12-14T15:37:34.299Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "getArticleWithIdAndNum",
+      "status": 200,
+      "durationMs": 559,
+      "at": "2026-12-14T15:37:34.859Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 905,
+      "at": "2026-12-14T15:37:35.880Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "getArticleWithIdAndNum",
+      "status": 200,
+      "durationMs": 723,
+      "at": "2026-12-14T15:37:36.873Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "getArticleWithIdAndNum",
+      "status": 200,
+      "durationMs": 495,
+      "at": "2026-12-14T15:37:37.370Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 646,
+      "at": "2026-12-14T15:37:38.076Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "legiPart",
+      "status": 200,
+      "durationMs": 571,
+      "at": "2026-12-14T15:37:38.829Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 815,
+      "at": "2026-12-14T15:37:39.778Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 971,
+      "at": "2026-12-14T15:37:41.374Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "legiPart",
+      "status": 200,
+      "durationMs": 559,
+      "at": "2026-12-14T15:37:42.214Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "legiPart",
+      "status": 200,
+      "durationMs": 533,
+      "at": "2026-12-14T15:37:42.767Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 564,
+      "at": "2026-12-14T15:37:43.332Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 573,
+      "at": "2026-12-14T15:37:44.756Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "getArticleWithIdAndNum",
+      "status": 200,
+      "durationMs": 573,
+      "at": "2026-12-14T15:37:45.694Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "getArticleWithIdAndNum",
+      "status": 200,
+      "durationMs": 584,
+      "at": "2026-12-14T15:37:46.281Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "getArticleWithIdAndNum",
+      "status": 200,
+      "durationMs": 515,
+      "at": "2026-12-14T15:37:46.796Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "getArticleWithIdAndNum",
+      "status": 200,
+      "durationMs": 607,
+      "at": "2026-12-14T15:37:47.403Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "getArticleWithIdAndNum",
+      "status": 200,
+      "durationMs": 557,
+      "at": "2026-12-14T15:37:47.960Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "getArticleWithIdAndNum",
+      "status": 200,
+      "durationMs": 557,
+      "at": "2026-12-14T15:37:48.517Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "getArticleWithIdAndNum",
+      "status": 200,
+      "durationMs": 560,
+      "at": "2026-12-14T15:37:49.077Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "getArticleWithIdAndNum",
+      "status": 200,
+      "durationMs": 618,
+      "at": "2026-12-14T15:37:49.695Z"
+    },
+    {
+      "source": "piste",
+      "endpoint": "oauth",
+      "status": 200,
+      "durationMs": 319,
+      "at": "2026-12-14T15:38:28.721Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "getArticleWithIdAndNum",
+      "status": 200,
+      "durationMs": 1235,
+      "at": "2026-12-14T15:38:29.957Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "getArticleWithIdAndNum",
+      "status": 200,
+      "durationMs": 901,
+      "at": "2026-12-14T15:38:30.859Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "getArticleWithIdAndNum",
+      "status": 200,
+      "durationMs": 949,
+      "at": "2026-12-14T15:38:31.809Z"
+    },
+    {
+      "source": "piste",
+      "endpoint": "oauth",
+      "status": 200,
+      "durationMs": 244,
+      "at": "2026-12-14T15:38:52.142Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "search",
+      "status": 500,
+      "durationMs": 833,
+      "at": "2026-12-14T15:38:52.978Z"
+    },
+    {
+      "source": "piste",
+      "endpoint": "oauth",
+      "status": 200,
+      "durationMs": 226,
+      "at": "2026-12-14T15:39:07.429Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "getArticleWithIdAndNum",
+      "status": 200,
+      "durationMs": 602,
+      "at": "2026-12-14T15:39:08.033Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "getArticleWithIdAndNum",
+      "status": 200,
+      "durationMs": 550,
+      "at": "2026-12-14T15:39:08.584Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "getArticleWithIdAndNum",
+      "status": 200,
+      "durationMs": 495,
+      "at": "2026-12-14T15:39:09.080Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "getArticleWithIdAndNum",
+      "status": 200,
+      "durationMs": 508,
+      "at": "2026-12-14T15:39:09.589Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "getArticleWithIdAndNum",
+      "status": 200,
+      "durationMs": 452,
+      "at": "2026-12-14T15:39:10.042Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "getArticleWithIdAndNum",
+      "status": 200,
+      "durationMs": 486,
+      "at": "2026-12-14T15:39:10.528Z"
+    },
+    {
+      "source": "piste",
+      "endpoint": "oauth",
+      "status": 200,
+      "durationMs": 409,
+      "at": "2026-12-14T15:39:28.782Z"
+    },
+    {
+      "source": "piste",
+      "endpoint": "oauth",
+      "status": 200,
+      "durationMs": 417,
+      "at": "2026-12-14T15:39:28.787Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 928,
+      "at": "2026-12-14T15:39:29.719Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 2516,
+      "at": "2026-12-14T15:39:31.301Z"
+    },
+    {
+      "source": "piste",
+      "endpoint": "oauth",
+      "status": 200,
+      "durationMs": 432,
+      "at": "2026-12-14T15:39:41.766Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "getArticleWithIdAndNum",
+      "status": 200,
+      "durationMs": 668,
+      "at": "2026-12-14T15:39:42.437Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "getArticleWithIdAndNum",
+      "status": 200,
+      "durationMs": 582,
+      "at": "2026-12-14T15:39:43.019Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "getArticleWithIdAndNum",
+      "status": 200,
+      "durationMs": 560,
+      "at": "2026-12-14T15:39:43.579Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "getArticleWithIdAndNum",
+      "status": 200,
+      "durationMs": 466,
+      "at": "2026-12-14T15:39:44.046Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "getArticleWithIdAndNum",
+      "status": 200,
+      "durationMs": 598,
+      "at": "2026-12-14T15:39:44.645Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "getArticleWithIdAndNum",
+      "status": 200,
+      "durationMs": 529,
+      "at": "2026-12-14T15:39:45.175Z"
+    },
+    {
+      "source": "piste",
+      "endpoint": "oauth",
+      "status": 200,
+      "durationMs": 280,
+      "at": "2026-12-14T15:39:57.743Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "getArticleWithIdAndNum",
+      "status": 200,
+      "durationMs": 664,
+      "at": "2026-12-14T15:39:58.411Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "getArticleWithIdAndNum",
+      "status": 200,
+      "durationMs": 721,
+      "at": "2026-12-14T15:39:59.133Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "getArticleWithIdAndNum",
+      "status": 200,
+      "durationMs": 812,
+      "at": "2026-12-14T15:39:59.945Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "getArticleWithIdAndNum",
+      "status": 200,
+      "durationMs": 617,
+      "at": "2026-12-14T15:40:00.563Z"
+    },
+    {
+      "source": "piste",
+      "endpoint": "oauth",
+      "status": 200,
+      "durationMs": 247,
+      "at": "2026-12-14T15:40:29.482Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "getArticleWithIdAndNum",
+      "status": 200,
+      "durationMs": 636,
+      "at": "2026-12-14T15:40:30.120Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "getArticleWithIdAndNum",
+      "status": 200,
+      "durationMs": 852,
+      "at": "2026-12-14T15:40:30.975Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "getArticleWithIdAndNum",
+      "status": 200,
+      "durationMs": 614,
+      "at": "2026-12-14T15:40:31.590Z"
+    },
+    {
+      "source": "piste",
+      "endpoint": "oauth",
+      "status": 200,
+      "durationMs": 301,
+      "at": "2026-12-14T15:40:45.502Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 1137,
+      "at": "2026-12-14T15:40:46.642Z"
+    },
+    {
+      "source": "piste",
+      "endpoint": "oauth",
+      "status": 200,
+      "durationMs": 265,
+      "at": "2026-12-14T15:42:30.234Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 707,
+      "at": "2026-12-14T15:42:30.944Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 1055,
+      "at": "2026-12-14T15:42:32.626Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 584,
+      "at": "2026-12-14T15:42:33.994Z"
+    },
+    {
+      "source": "piste",
+      "endpoint": "oauth",
+      "status": 200,
+      "durationMs": 244,
+      "at": "2026-12-14T15:43:03.784Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 755,
+      "at": "2026-12-14T15:43:04.542Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 698,
+      "at": "2026-12-14T15:43:06.306Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 514,
+      "at": "2026-12-14T15:43:07.753Z"
+    },
+    {
+      "source": "piste",
+      "endpoint": "oauth",
+      "status": 200,
+      "durationMs": 299,
+      "at": "2026-12-14T15:43:45.695Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 770,
+      "at": "2026-12-14T15:43:46.466Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 674,
+      "at": "2026-12-14T15:43:47.890Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 518,
+      "at": "2026-12-14T15:43:50.138Z"
+    },
+    {
+      "source": "piste",
+      "endpoint": "oauth",
+      "status": 200,
+      "durationMs": 296,
+      "at": "2026-12-14T15:45:00.796Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "legiPart",
+      "status": 200,
+      "durationMs": 1431,
+      "at": "2026-12-14T15:45:02.231Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 975,
+      "at": "2026-12-14T15:45:03.460Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "getArticleWithIdAndNum",
+      "status": 200,
+      "durationMs": 584,
+      "at": "2026-12-14T15:45:04.384Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "getArticleWithIdAndNum",
+      "status": 200,
+      "durationMs": 609,
+      "at": "2026-12-14T15:45:04.997Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "getArticleWithIdAndNum",
+      "status": 200,
+      "durationMs": 614,
+      "at": "2026-12-14T15:45:05.612Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "getArticleWithIdAndNum",
+      "status": 200,
+      "durationMs": 625,
+      "at": "2026-12-14T15:45:06.237Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "getArticleWithIdAndNum",
+      "status": 200,
+      "durationMs": 593,
+      "at": "2026-12-14T15:45:06.840Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "getArticleWithIdAndNum",
+      "status": 200,
+      "durationMs": 680,
+      "at": "2026-12-14T15:45:07.521Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 848,
+      "at": "2026-12-14T15:45:08.380Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 1155,
+      "at": "2026-12-14T15:45:12.370Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 832,
+      "at": "2026-12-14T15:45:15.228Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 1186,
+      "at": "2026-12-14T15:45:18.512Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 960,
+      "at": "2026-12-14T15:45:21.278Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 809,
+      "at": "2026-12-14T15:45:23.595Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 697,
+      "at": "2026-12-14T15:45:26.402Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 748,
+      "at": "2026-12-14T15:45:29.266Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 709,
+      "at": "2026-12-14T15:45:32.031Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 919,
+      "at": "2026-12-14T15:45:35.040Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "getArticleWithIdAndNum",
+      "status": 200,
+      "durationMs": 553,
+      "at": "2026-12-14T15:45:37.604Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 863,
+      "at": "2026-12-14T15:45:38.481Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 1024,
+      "at": "2026-12-14T15:45:41.557Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 766,
+      "at": "2026-12-14T15:45:44.328Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 1275,
+      "at": "2026-12-14T15:45:47.697Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 1099,
+      "at": "2026-12-14T15:45:50.769Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 962,
+      "at": "2026-12-14T15:45:53.533Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 1089,
+      "at": "2026-12-14T15:45:56.606Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 745,
+      "at": "2026-12-14T15:45:59.704Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "getArticleWithIdAndNum",
+      "status": 200,
+      "durationMs": 976,
+      "at": "2026-12-14T15:46:03.058Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "getArticleWithIdAndNum",
+      "status": 200,
+      "durationMs": 457,
+      "at": "2026-12-14T15:46:03.516Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "getArticleWithIdAndNum",
+      "status": 200,
+      "durationMs": 462,
+      "at": "2026-12-14T15:46:03.980Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 2759,
+      "at": "2026-12-14T15:46:06.744Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 906,
+      "at": "2026-12-14T15:46:09.509Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 827,
+      "at": "2026-12-14T15:46:12.363Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 672,
+      "at": "2026-12-14T15:46:15.036Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 1167,
+      "at": "2026-12-14T15:46:18.151Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "getArticleWithIdAndNum",
+      "status": 200,
+      "durationMs": 654,
+      "at": "2026-12-14T15:46:20.818Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "getArticleWithIdAndNum",
+      "status": 200,
+      "durationMs": 672,
+      "at": "2026-12-14T15:46:21.491Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "getArticleWithIdAndNum",
+      "status": 200,
+      "durationMs": 530,
+      "at": "2026-12-14T15:46:22.023Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "getArticleWithIdAndNum",
+      "status": 200,
+      "durationMs": 705,
+      "at": "2026-12-14T15:46:22.748Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "getArticleWithIdAndNum",
+      "status": 200,
+      "durationMs": 435,
+      "at": "2026-12-14T15:46:23.184Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "getArticleWithIdAndNum",
+      "status": 200,
+      "durationMs": 479,
+      "at": "2026-12-14T15:46:23.668Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 836,
+      "at": "2026-12-14T15:46:24.512Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "getArticleWithIdAndNum",
+      "status": 200,
+      "durationMs": 640,
+      "at": "2026-12-14T15:46:25.482Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "getArticleWithIdAndNum",
+      "status": 200,
+      "durationMs": 618,
+      "at": "2026-12-14T15:46:26.103Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "getArticleWithIdAndNum",
+      "status": 200,
+      "durationMs": 593,
+      "at": "2026-12-14T15:46:26.699Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "getArticleWithIdAndNum",
+      "status": 200,
+      "durationMs": 621,
+      "at": "2026-12-14T15:46:27.325Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "getArticleWithIdAndNum",
+      "status": 200,
+      "durationMs": 582,
+      "at": "2026-12-14T15:46:27.909Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "getArticleWithIdAndNum",
+      "status": 200,
+      "durationMs": 507,
+      "at": "2026-12-14T15:46:28.416Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 607,
+      "at": "2026-12-14T15:46:29.095Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "getArticleWithIdAndNum",
+      "status": 200,
+      "durationMs": 456,
+      "at": "2026-12-14T15:46:29.840Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "getArticleWithIdAndNum",
+      "status": 200,
+      "durationMs": 864,
+      "at": "2026-12-14T15:46:30.706Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 653,
+      "at": "2026-12-14T15:46:31.365Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "legiPart",
+      "status": 200,
+      "durationMs": 815,
+      "at": "2026-12-14T15:46:32.239Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 602,
+      "at": "2026-12-14T15:46:32.861Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 721,
+      "at": "2026-12-14T15:46:33.765Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "legiPart",
+      "status": 200,
+      "durationMs": 529,
+      "at": "2026-12-14T15:46:34.584Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "legiPart",
+      "status": 200,
+      "durationMs": 541,
+      "at": "2026-12-14T15:46:35.143Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 556,
+      "at": "2026-12-14T15:46:35.702Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 569,
+      "at": "2026-12-14T15:46:37.144Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "getArticleWithIdAndNum",
+      "status": 200,
+      "durationMs": 603,
+      "at": "2026-12-14T15:46:38.081Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 1512,
+      "at": "2026-12-14T15:46:39.595Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 992,
+      "at": "2026-12-14T15:46:40.996Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 569,
+      "at": "2026-12-14T15:46:42.350Z"
+    },
+    {
+      "source": "piste",
+      "endpoint": "oauth",
+      "status": 200,
+      "durationMs": 244,
+      "at": "2026-12-14T15:52:37.127Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "legiPart",
+      "status": 200,
+      "durationMs": 701,
+      "at": "2026-12-14T15:52:37.829Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "search",
+      "status": 200,
+      "durationMs": 1072,
+      "at": "2026-12-14T15:52:39.140Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 691,
+      "at": "2026-12-14T15:52:39.834Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "getArticleWithIdAndNum",
+      "status": 200,
+      "durationMs": 486,
+      "at": "2026-12-14T15:52:41.332Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "getArticleWithIdAndNum",
+      "status": 200,
+      "durationMs": 505,
+      "at": "2026-12-14T15:52:41.844Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "getArticleWithIdAndNum",
+      "status": 200,
+      "durationMs": 521,
+      "at": "2026-12-14T15:52:42.366Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "getArticleWithIdAndNum",
+      "status": 200,
+      "durationMs": 636,
+      "at": "2026-12-14T15:52:43.002Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "getArticleWithIdAndNum",
+      "status": 200,
+      "durationMs": 609,
+      "at": "2026-12-14T15:52:43.616Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "getArticleWithIdAndNum",
+      "status": 200,
+      "durationMs": 539,
+      "at": "2026-12-14T15:52:44.155Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 744,
+      "at": "2026-12-14T15:52:44.903Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 704,
+      "at": "2026-12-14T15:52:52.361Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 847,
+      "at": "2026-12-14T15:53:06.920Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 883,
+      "at": "2026-12-14T15:53:14.826Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 2685,
+      "at": "2026-12-14T15:53:24.724Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 709,
+      "at": "2026-12-14T15:53:32.710Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 2623,
+      "at": "2026-12-14T15:53:42.651Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 631,
+      "at": "2026-12-14T15:53:50.538Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 799,
+      "at": "2026-12-14T15:53:58.783Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 733,
+      "at": "2026-12-14T15:54:06.807Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "getArticleWithIdAndNum",
+      "status": 200,
+      "durationMs": 543,
+      "at": "2026-12-14T15:54:14.687Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 680,
+      "at": "2026-12-14T15:54:15.375Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 713,
+      "at": "2026-12-14T15:54:23.246Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 855,
+      "at": "2026-12-14T15:54:31.488Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 800,
+      "at": "2026-12-14T15:54:39.601Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 781,
+      "at": "2026-12-14T15:54:47.659Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 937,
+      "at": "2026-12-14T15:54:55.893Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 826,
+      "at": "2026-12-14T15:55:04.257Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 764,
+      "at": "2026-12-14T15:55:15.608Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "getArticleWithIdAndNum",
+      "status": 200,
+      "durationMs": 489,
+      "at": "2026-12-14T15:55:23.411Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "getArticleWithIdAndNum",
+      "status": 200,
+      "durationMs": 371,
+      "at": "2026-12-14T15:55:23.803Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "getArticleWithIdAndNum",
+      "status": 200,
+      "durationMs": 401,
+      "at": "2026-12-14T15:55:24.206Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 6006,
+      "at": "2026-12-14T15:55:30.213Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 881,
+      "at": "2026-12-14T15:55:38.066Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 759,
+      "at": "2026-12-14T15:55:46.313Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 741,
+      "at": "2026-12-14T15:55:59.319Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 750,
+      "at": "2026-12-14T15:56:11.209Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "getArticleWithIdAndNum",
+      "status": 200,
+      "durationMs": 532,
+      "at": "2026-12-14T15:56:25.525Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "getArticleWithIdAndNum",
+      "status": 200,
+      "durationMs": 426,
+      "at": "2026-12-14T15:56:25.989Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "getArticleWithIdAndNum",
+      "status": 200,
+      "durationMs": 550,
+      "at": "2026-12-14T15:56:26.557Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "getArticleWithIdAndNum",
+      "status": 200,
+      "durationMs": 542,
+      "at": "2026-12-14T15:56:27.121Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "getArticleWithIdAndNum",
+      "status": 200,
+      "durationMs": 586,
+      "at": "2026-12-14T15:56:27.708Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "getArticleWithIdAndNum",
+      "status": 200,
+      "durationMs": 511,
+      "at": "2026-12-14T15:56:28.220Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 800,
+      "at": "2026-12-14T15:56:29.024Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "getArticleWithIdAndNum",
+      "status": 200,
+      "durationMs": 467,
+      "at": "2026-12-14T15:56:30.568Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "getArticleWithIdAndNum",
+      "status": 200,
+      "durationMs": 789,
+      "at": "2026-12-14T15:56:31.358Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "getArticleWithIdAndNum",
+      "status": 200,
+      "durationMs": 469,
+      "at": "2026-12-14T15:56:31.827Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "getArticleWithIdAndNum",
+      "status": 200,
+      "durationMs": 566,
+      "at": "2026-12-14T15:56:32.394Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "getArticleWithIdAndNum",
+      "status": 200,
+      "durationMs": 830,
+      "at": "2026-12-14T15:56:33.228Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "getArticleWithIdAndNum",
+      "status": 200,
+      "durationMs": 613,
+      "at": "2026-12-14T15:56:33.842Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 489,
+      "at": "2026-12-14T15:56:34.365Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "getArticleWithIdAndNum",
+      "status": 200,
+      "durationMs": 545,
+      "at": "2026-12-14T15:56:35.666Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "getArticleWithIdAndNum",
+      "status": 200,
+      "durationMs": 519,
+      "at": "2026-12-14T15:56:36.185Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 591,
+      "at": "2026-12-14T15:56:36.865Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "legiPart",
+      "status": 200,
+      "durationMs": 596,
+      "at": "2026-12-14T15:56:37.626Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 539,
+      "at": "2026-12-14T15:56:38.382Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 531,
+      "at": "2026-12-14T15:56:39.300Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "legiPart",
+      "status": 200,
+      "durationMs": 710,
+      "at": "2026-12-14T15:56:41.091Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "legiPart",
+      "status": 200,
+      "durationMs": 537,
+      "at": "2026-12-14T15:56:41.629Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 519,
+      "at": "2026-12-14T15:56:42.148Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 888,
+      "at": "2026-12-14T15:56:45.093Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "getArticleWithIdAndNum",
+      "status": 200,
+      "durationMs": 517,
+      "at": "2026-12-14T15:56:46.136Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 3167,
+      "at": "2026-12-14T15:56:49.304Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 666,
+      "at": "2026-12-14T15:56:51.316Z"
+    },
+    {
+      "source": "legifrance",
+      "endpoint": "code",
+      "status": 200,
+      "durationMs": 581,
+      "at": "2026-12-14T15:56:53.678Z"
+    }
+  ]
+}

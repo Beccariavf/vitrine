@@ -130,7 +130,7 @@ describe("la liste des textes en préparation", () => {
     for (const acte of DESCRIPTEUR.actes_suivis) {
       assert.ok(requete.includes(`"${acte.celex}"`), acte.celex);
     }
-    assert.equal(DESCRIPTEUR.actes_suivis.length, 23);
+    assert.equal(DESCRIPTEUR.actes_suivis.length, 25);
     for (const celex of [
       "32023R2854",
       "32025R0327",
@@ -485,7 +485,7 @@ describe("la passe de préparation", () => {
     assert.equal(manifeste.couverture.comptes.affaires, 2);
     assert.equal(manifeste.couverture.comptes.affaires_presumees, 1);
     assert.equal(manifeste.couverture.presomption_annees, 3);
-    assert.equal(manifeste.couverture.actes_suivis.length, 23);
+    assert.equal(manifeste.couverture.actes_suivis.length, 25);
     assert.ok(manifeste.couverture.actes_suivis.includes("32023R2854"));
     assert.deepEqual(manifeste.couverture.propositions_ajoutees, ["52026PC0502"]);
     assert.match(manifeste.couverture.selection, /proposition modifiant un acte suivi/);

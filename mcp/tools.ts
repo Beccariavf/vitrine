@@ -40,7 +40,7 @@ import type {
 import type { ClassementHorsCorpus } from "./corpus/hors-corpus.ts";
 import { lireLectures } from "./corpus/lectures.ts";
 import { CORPUS_SANS_VEILLE, SOURCES_PAR_CORPUS } from "./corpus/veille.ts";
-import { champsGouvernance, gouvernanceDuCorpus } from "./corpus/registre.ts";
+import { CORPUS_MARQUES, champsGouvernance, gouvernanceDuCorpus } from "./corpus/registre.ts";
 import type { ChampGouvernance, NomCorpus } from "./corpus/registre.ts";
 import { normaliserIdentifiant } from "./corpus/citations.ts";
 import type { ArticlesCouverts } from "./corpus/citations.ts";
@@ -388,7 +388,7 @@ function avecCitations(rootDir: string, passages: Passage[]): Passage[] {
  */
 export function avecMarquageDoctrine(rootDir: string, passages: Passage[]): Passage[] {
   // Les corpus dont chaque extrait porte une licence à mentionner au rendu.
-  const corpusMarques: readonly string[] = ["cnil_doctrine", "doctrine_ue"];
+  const corpusMarques: readonly string[] = CORPUS_MARQUES;
   const concernes = passages.filter((passage) => corpusMarques.includes(passage.corpus));
   if (concernes.length === 0) return passages;
   const mentions = new Map<string, MentionDoctrine>();
@@ -485,6 +485,22 @@ const ALIAS_ACTES_UE: ReadonlyArray<{ document: string; texte: readonly RegExp[]
     document: "32016L0680",
     texte: [/\bdirective police(?: justice)?\b/, /\bdirective (?:ue )?(?:n )?2016 680\b/],
     compact: [/32016l0680/],
+  },
+  {
+    document: "32023R1543",
+    texte: [
+      /\breglement e ?evidence\b/,
+      /\breglement (?:ue )?(?:n )?2023 1543\b/,
+    ],
+    compact: [/32023r1543/],
+  },
+  {
+    document: "32023L1544",
+    texte: [
+      /\bdirective e ?evidence\b/,
+      /\bdirective (?:ue )?(?:n )?2023 1544\b/,
+    ],
+    compact: [/32023l1544/],
   },
   {
     document: "32018R1725",
@@ -786,6 +802,10 @@ const ALIAS_CODES_FRANCAIS: ReadonlyArray<{ document: string; texte: readonly Re
     document: "LEGITEXT000049565770",
     texte: [/\bloi (?:n )?2024 449\b/, /\bloi sren\b/, /\bsren\b/],
   },
+  {
+    document: "LEGITEXT000006071154",
+    texte: [/\bcode de procedure penale\b/, /\bcpp\b/],
+  },
 ];
 /** Fin du titre du décret 2019-536 : la loi 78-17 qu'il applique n'est pas nommée pour elle-même. */
 const TITRE_DECRET_2019_536 =
@@ -798,6 +818,8 @@ const NOMS_DOCUMENTS: Record<string, string> = {
   LEGITEXT000006068624: "LIL",
   "32002L0058": "ePrivacy",
   "32016L0680": "directive police-justice",
+  "32023R1543": "règlement e-evidence",
+  "32023L1544": "directive e-evidence (représentants légaux)",
   "32018R1725": "règlement 2018/1725",
   "32025R2518": "règlement procédural RGPD",
   "32021D0914": "clauses contractuelles types (transfert)",
@@ -839,6 +861,7 @@ const NOMS_DOCUMENTS: Record<string, string> = {
   LEGITEXT000006073189: "Code de la sécurité sociale",
   LEGITEXT000006073984: "Code des assurances",
   LEGITEXT000006070633: "CGCT",
+  LEGITEXT000006071154: "Code de procédure pénale",
 };
 
 function libelleDocument(document: string): string {

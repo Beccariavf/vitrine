@@ -18,6 +18,7 @@ import { ENDPOINT_SPARQL, passeEurlex } from "./sources/eurlex.ts";
 import { passeConstit } from "./sources/constit.ts";
 import { passeDoctrine } from "./sources/cnil-doctrine.ts";
 import { passeDoctrineUe } from "./sources/doctrine-ue.ts";
+import { passeHal } from "./sources/hal.ts";
 import { passePreparation } from "./sources/preparation.ts";
 import { passeCada } from "./sources/cada.ts";
 import { SOURCES_CORPUS } from "../mcp/corpus/registre.ts";
@@ -278,6 +279,25 @@ export const SOURCES: AnySource[] = [
       };
     },
   },
+  {
+    kind: "api",
+    id: "hal",
+    fetchEntries: async (context) => {
+      // La source interroge l'API de recherche avec la requête du corpus, bornée
+      // aux dépôts récents, et compare au manifeste : aucun PDF n'est téléchargé.
+      const resultat = await passeHal({
+        rootDir: context.rootDir,
+        fetchHal: (url, init) => context.fetchImpl(url, init as FetchInit),
+        ...(context.now === undefined ? {} : { maintenant: context.now }),
+      });
+      return {
+        raw: resultat.raw,
+        entries: resultat.entries,
+        warnings: resultat.warnings,
+        notes: resultat.notes,
+      };
+    },
+  },
 ];
 
 /**
@@ -471,7 +491,17 @@ export async function run({
           } catch (error) {
             const reason = error instanceof Error ? error.message : String(error);
             warnings.push(`${source.id} page ${url}: ${reason}`);
-            if (page.required === false) kept.push(entry);
+            if (page.required === false) {
+              // Une page facultative en panne ne dégrade jamais une entrée déjà
+              // enrichie : l'entrée du disque est gardée telle quelle.
+              const previous = readEntryById(rootDir, entry.id);
+              if (previous !== null) {
+                warnings.push(`${source.id} entry ${entry.id}: page unavailable, existing entry kept`);
+                kept.push(previous);
+              } else {
+                kept.push(entry);
+              }
+            }
           }
         }
 
@@ -578,7 +608,7 @@ export function delaiPour(url: string): number {
 }
 
 /** Le vrai réseau, borné dans le temps et identifié auprès de la source. */
-const cliFetch: FetchLike = (url, init = {}) =>
+export const cliFetch: FetchLike = (url, init = {}) =>
   fetch(url, {
     ...init,
     signal: AbortSignal.timeout(delaiPour(url)),

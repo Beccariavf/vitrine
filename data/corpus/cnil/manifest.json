@@ -12,12 +12,12 @@
     "Recommandation/Lignes directrices"
   ],
   "natures_exclues": [],
-  "documents": 3260,
-  "unites": 29698,
+  "documents": 3263,
+  "unites": 29764,
   "par_nature": {
     "Avis": {
-      "documents": 2896,
-      "unites": 21914
+      "documents": 2899,
+      "unites": 21980
     },
     "Recommandation/Lignes directrices": {
       "documents": 100,
@@ -34,16 +34,16 @@
   },
   "origines": {
     "dinum": 29624,
-    "dila": 74
+    "dila": 140
   },
   "decoupage": "dinum + local 600-1200 caracteres",
-  "arrete_le": "2026-11-17",
+  "arrete_le": "2026-12-07",
   "couverture": {
     "source": "CNIL — historique DINUM et incréments DILA",
-    "date": "2026-11-17",
+    "date": "2026-12-07",
     "bornes": {
       "debut": null,
-      "fin": "2026-11-17"
+      "fin": "2026-12-07"
     },
     "natures": [
       "Sanction",
@@ -58,8 +58,8 @@
     "natures_exclues": [],
     "par_nature": {
       "Avis": {
-        "documents": 2896,
-        "unites": 21914
+        "documents": 2899,
+        "unites": 21980
       },
       "Recommandation/Lignes directrices": {
         "documents": 100,
@@ -76,7 +76,7 @@
     },
     "origines": {
       "dinum": 29624,
-      "dila": 74
+      "dila": 140
     },
     "exclusions": [
       {
@@ -126,8 +126,8 @@
     ],
     "lignes_lues": 64466,
     "comptes": {
-      "documents": 3260,
-      "unites": 29698
+      "documents": 3263,
+      "unites": 29764
     },
     "deliberations_supplementaires": {
       "numeros": [
@@ -219,8 +219,8 @@
       "nom": "Délibérations CNIL (DILA, OPENDATA)",
       "url": "https://echanges.dila.gouv.fr/OPENDATA/CNIL/",
       "decoupage": "local 600-1200 caracteres",
-      "derniere_archive": "CNIL_20261117-212708.tar.gz",
-      "archive_sha256": "cc88ec6f67e96677c89f4f5eb470460eb6749f6de54a138858c180153b56cb3f"
+      "derniere_archive": "CNIL_20261207-212957.tar.gz",
+      "archive_sha256": "063d2ae3f6df0a04543df3f38f16c78cb784eed75963825599f857276343dcb7"
     }
   ]
 }

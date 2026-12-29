@@ -16,6 +16,7 @@ import { numeroSupplementaire, numerosSupplementaires, statutRemplacement } from
 import { natureDemandee } from "./nature.ts";
 import { parseTexteCnil, unitesDila } from "./parse.ts";
 import type { DecisionDila } from "./parse.ts";
+import { DELAI_GROS_FICHIER_MS, fetchReseau } from "../reseau.ts";
 
 /** Un `fetch` texte minimal, injectable en test. */
 export type FetchTexte = (url: string) => Promise<{
@@ -51,7 +52,10 @@ export function lireEtat(chemin: string): EtatCnil {
 }
 
 /** Noms d'archives publiés par la DILA, triés, sans doublon. */
-export async function listerArchives(url: string, fetchImpl: FetchTexte = fetch): Promise<string[]> {
+export async function listerArchives(
+  url: string,
+  fetchImpl: FetchTexte = fetchReseau() as unknown as FetchTexte,
+): Promise<string[]> {
   const reponse = await fetchImpl(url);
   if (!reponse.ok) {
     throw new Error(`Liste DILA refusée : ${url} (HTTP ${reponse.status}).`);
@@ -114,7 +118,7 @@ export type ArchiveLue = {
 export async function lireArchiveDepuis(
   nom: string,
   descripteur: DescripteurCnil,
-  fetchImpl: FetchBinaire = fetch,
+  fetchImpl: FetchBinaire = fetchReseau(DELAI_GROS_FICHIER_MS) as unknown as FetchBinaire,
   natures: readonly string[] = descripteur.natures,
 ): Promise<ArchiveLue> {
   const url = new URL(nom, descripteur.dila.url).href;

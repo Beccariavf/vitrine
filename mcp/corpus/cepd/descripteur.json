@@ -7,7 +7,12 @@
   "url_endossement": "https://www.edpb.europa.eu/endorsed-wp29-guidelines_en",
   "pages_sitemap": 5,
   "langue": "fr",
-  "types": ["lignes_directrices", "avis_art64", "decision_art65", "recommandation"],
+  "types": [
+    "lignes_directrices",
+    "avis_art64",
+    "decision_art65",
+    "recommandation"
+  ],
   "documents_supplementaires": [
     {
       "url": "https://www.edpb.europa.eu/documents/legislative-opinion/opinion-32019-concerning-the-questions-and-answers-on-the-interplay_en",
@@ -15,6 +20,10 @@
     },
     {
       "url": "https://www.edpb.europa.eu/documents/legislative-opinion/edpb-edps-joint-opinion-032022-on-the-proposal-for-a-regulation-on_en",
+      "type": "avis_legislatif"
+    },
+    {
+      "url": "https://www.edpb.europa.eu/documents/legislative-opinion/opinion-232018-on-commission-proposals-on-european-production-and_fr",
       "type": "avis_legislatif"
     }
   ],

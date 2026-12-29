@@ -21,7 +21,7 @@ export type Entry = {
   themes: string[];
   /** Identifiant de la source : `cnil`, `cjeu`, etc. */
   source: string;
-  /** Document du corpus visé, quand la source en désigne un (`legi` : `LEGITEXT…`, `constit` : `CONSTEXT…`, `cepd` : slug, `doctrine_ue` : nom de page). */
+  /** Document du corpus visé, quand la source en désigne un (`legi` : `LEGITEXT…`, `constit` : `CONSTEXT…`, `cepd` : slug, `doctrine_ue` : nom de page, `hal` : `halId`). */
   document?: string;
   /**
    * Version publiée (`LEGIARTI…`, `LEGITEXT…_JJ-MM-AAAA`, consolidation CELEX) ou
@@ -42,16 +42,16 @@ export type Entry = {
   nature?: string;
   /**
    * Type du document quand la source le distingue : CEPD (`lignes_directrices`,
-   * `avis_art64`, `decision_art65`, `recommandation`, `g29_repris`) ou doctrine
-   * CNIL (`guide`, `referentiel`, `liste_aipd`, `fiche_ia`, `doctrine_ia`) ;
-   * `cepd` et `cnil_doctrine`.
+   * `avis_art64`, `decision_art65`, `recommandation`, `g29_repris`), doctrine
+   * CNIL (`guide`, `referentiel`, `liste_aipd`, `fiche_ia`, `doctrine_ia`) ou
+   * HAL (`ART`, `COUV`, `OUV`).
    */
   type?: string;
   /** Vrai quand la version listée est soumise à consultation publique ; `cepd` seulement. */
   consultation?: boolean;
   /** CELEX de la décision abrogée par celle que porte l'entrée ; `eurlex` seulement. */
   abroge?: string;
-  /** Nature de la nouveauté détectée (`nouveau`, `modifie`) ; `cnil_doctrine` et `doctrine_ue`. */
+  /** Nature de la nouveauté détectée (`nouveau`, `modifie`) ; `cnil_doctrine`, `doctrine_ue` et `hal`. */
   motif?: "nouveau" | "modifie";
   /** Libellé CELLAR du dossier avant le changement (`PROP_PENDING`) ; `preparation` seulement. */
   statut_avant?: string;

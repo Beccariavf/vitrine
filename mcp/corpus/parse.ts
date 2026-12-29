@@ -110,6 +110,11 @@ export type Unite = {
   derniere_etape?: string;
   /** Renseigné pour la préparation seulement : décision attaquée, `<numéro> (<CELEX>)`. */
   decision_attaquee?: string;
+  /**
+   * Renseigné pour une proposition législative de la Commission seulement :
+   * CELEX de l'acte adopté qui en est issu.
+   */
+  adoptee_par?: string;
   /** Renseigné pour la préparation seulement : affaire durant depuis plus que la présomption. */
   pendant_presume?: boolean;
   /** Autorité qui a rendu le document ; renseigné pour le corpus `metadonnees`. */

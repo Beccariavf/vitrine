@@ -27,7 +27,7 @@ after(() => {
 });
 
 describe("sourcesCorpus", () => {
-  it("rend les vingt-quatre collections committées dans l'ordre textes, autorités, juridictions", () => {
+  it("rend les vingt-cinq collections committées dans l'ordre textes, autorités, juridictions", () => {
     const sources = sourcesCorpus(ROOT);
     assert.deepEqual(
       sources.map((source) => source.libelle),
@@ -35,7 +35,7 @@ describe("sourcesCorpus", () => {
         "RGPD",
         "AI Act",
         "Directive ePrivacy",
-        "Directive police-justice",
+        "Directive police-justice et paquet e-evidence",
         "Règlement 2018/1725",
         "Règlement procédural RGPD",
         "Textes UE de l'économie des données",
@@ -56,6 +56,7 @@ describe("sourcesCorpus", () => {
         "Cour de cassation",
         "Guichet unique (métadonnées)",
         "Doctrine de la Commission",
+        "Doctrine universitaire (HAL)",
       ],
     );
     assert.ok(sources.every((source) => source.documents > 0));
@@ -97,7 +98,10 @@ describe("unités et étages de la façade", () => {
     const unites = new Map(sourcesCorpus(ROOT).map((source) => [source.corpus, source.unites]));
     assert.equal(unites.get("rgpd"), 272);
     assert.equal(unites.get("aiact"), 377);
-    assert.equal(unites.get("cnil"), 29698);
+    assert.ok(
+      (unites.get("cnil") ?? 0) >= 29764,
+      `CNIL : ${unites.get("cnil") ?? 0} unités, moins que les 29 764 du 09/12`,
+    );
     assert.ok([...unites.values()].every((nombre) => nombre > 0));
   });
 

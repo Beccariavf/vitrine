@@ -9,6 +9,9 @@ import { PisteSession, readPisteConfig } from "../piste.ts";
 /** Identifiant stable de la source, écrit dans chaque entrée. */
 export const SOURCE_ID = "judilibre";
 
+/** Hôte canonique des entrées, lu par le test du contrat des entrées. */
+export const HOTE_ENTREES = "www.courdecassation.fr";
+
 /** Les décisions sont publiées avec du retard : une semaine raterait des arrêts. */
 export const WINDOW_DAYS = 30;
 
@@ -77,7 +80,7 @@ function toEntry(result: JudilibreResult): Entry | null {
     id,
     title,
     officialTitle: title,
-    url: `https://www.courdecassation.fr/decision/${id}`,
+    url: `https://${HOTE_ENTREES}/decision/${id}`,
     publishedAt: `${decisionDate}T12:00:00.000Z`,
     summary,
     references: [],

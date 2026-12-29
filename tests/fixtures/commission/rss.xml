@@ -1,29 +1,281 @@
 <?xml version="1.0" encoding="utf-8"?>
-<rss version="2.0">
+<rss xmlns:dc="http://purl.org/dc/elements/1.1/" version="2.0" xml:base="https://digital-strategy.ec.europa.eu/fr">
   <channel>
     <title>Bâtir l’avenir numérique de l’Europe</title>
     <link>https://digital-strategy.ec.europa.eu/fr</link>
-    <description>Actualités de la stratégie numérique</description>
+    <description/>
+    <language>fr</language>
+    
     <item>
-      <title>Commission launches the AI Act application support platform</title>
-      <link>https://digital-strategy.ec.europa.eu/en/news/commission-launches-ai-act-support-platform</link>
-      <description><![CDATA[<p>The Commission presents new tools to support the application of the AI Act and the Data Act.</p>]]></description>
-      <pubDate>Mon, 26 Oct 2026 09:28:00 +0000</pubDate>
-      <guid>17650 at https://digital-strategy.ec.europa.eu</guid>
+  <title>Commission designates Amazon's and Microsoft's cloud services under the Digital Markets Act</title>
+  <link>https://digital-strategy.ec.europa.eu/en/news/commission-designates-amazons-and-microsofts-cloud-services-under-digital-markets-act</link>
+  <description>&lt;span&gt;La Commission désigne les services d’informatique en nuage d’Amazon et de Microsoft au titre du règlement sur les marchés numériques&lt;/span&gt;
+&lt;span&gt;&lt;span&gt;baertal&lt;/span&gt;&lt;/span&gt;
+&lt;span&gt;&lt;time datetime="2026-12-08T09:16:28+01:00" title="Tuesday, décembre 8, 2026 - 09:16"&gt;Tue, 12/08/2026 - 09:16&lt;/time&gt;
+&lt;/span&gt;
+
+&lt;div&gt;
+  &lt;div class="cnt-thumbnail-media ecl-u-type-m cnt-content-wrapper"&gt;
+        
+              &lt;div class="cnt-teaser ecl-u-type-m ecl-u-mb-xl"&gt;
+                                &lt;p class="ecl-page-header-standardised__description"&gt;La Commission européenne a désigné aujourd’hui les premiers contrôleurs d’accès pour les services d’informatique en nuage au titre de la législation sur les marchés numériques: Amazon, en ce qui concerne Amazon Web Services (AWS), et Microsoft, en ce qui concerne Microsoft Azure (Azure).&lt;/p&gt;
+
+  
+              &lt;/div&gt;
+      &lt;div class="cnt-image cnt-media"&gt;
+                     
+            &lt;div&gt;
+
+
+
+
+
+          
+    
+    
+      &lt;div class="ecl-media-container"&gt;&lt;figure class="ecl-media-container__figure"&gt;&lt;picture class="ecl-picture ecl-media-container__picture"&gt;&lt;source&gt;&lt;img class="ecl-media-container__media" src="https://digital-strategy.ec.europa.eu/sites/default/files/styles/newsroom_large/public/newsroom/items/DMAslide_Kw8PvFmfbtT1IfSuVA0QKN96VA_134425jpeg_VKpaSVMaWJWg84HahFmGCfMfLQ_2180761_cRL8PkWI8vLkHrBY5Nxnh3bl4CM_255205.png?itok=LOZs9X3I" alt="Commission designates Amazon's and Microsoft's cloud services under the Digital Markets Act"&gt;&lt;/picture&gt;&lt;/figure&gt;&lt;/div&gt;  &lt;/div&gt;
+      
+  
+      &lt;/div&gt;
+    
+    &lt;div class="cnt-main-body ecl-u-type-m"&gt;
+                          &lt;div class="ecl"&gt;&lt;p&gt;Les entreprises disposent à présent d’un délai de six mois pour garantir la pleine conformité de leurs services d’informatique en nuage avec les obligations applicables du règlement sur les marchés numériques.&lt;/p&gt;
+&lt;h2&gt;L’enquête&lt;/h2&gt;
+&lt;p&gt;Les décisions d’aujourd’hui font suite à deux enquêtes distinctes lancées le 18 novembre 2025.&lt;/p&gt;
+&lt;p&gt;Au cours de ces enquêtes, la Commission a eu d’intenses échanges avec les entreprises concernées ainsi qu’avec l’industrie de l’informatique en nuage dans son ensemble: clients de l’informatique en nuage, fournisseurs de services en nuage alternatifs, éditeurs de logiciels indépendants et autres acteurs du marché.&lt;/p&gt;
+&lt;p&gt;À la suite de ces échanges, le 25 juin 2026, la Commission a informé Amazon et Microsoft de son avis préliminaire selon lequel elles satisfaisaient aux exigences pour être désignées comme contrôleurs d’accès, en ce qui concerne leurs services d’informatique en nuage. Les décisions adoptées aujourd’hui confirment ces conclusions, en particulier que:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Les deux entreprises sont les plus grands fournisseurs d'informatique en nuage de l'UE.&lt;/li&gt;
+&lt;li&gt;AWS et Azure sont des passerelles importantes pour d'innombrables entreprises qui doivent déployer, exploiter et mettre à l'échelle des services numériques pour les consommateurs, dans un large éventail d'industries telles que les voyages, les soins de santé, la finance et le commerce de détail.&lt;/li&gt;
+&lt;li&gt;Ils occupent une position de leader durable sur le marché depuis près de deux décennies.&lt;/li&gt;
+&lt;li&gt;La taille des opérations d'AWS et d'Azure, ainsi que l'étendue de leurs offres cloud, créent une forte dépendance à l'égard des deux écosystèmes, où les caractéristiques techniques exclusives en particulier rendent difficile pour les entreprises de passer à des fournisseurs alternatifs.&lt;/li&gt;
+&lt;li&gt;Ces caractéristiques structurelles sont renforcées par des investissements à grande échelle dans les services d’intelligence artificielle (IA), qui sont de plus en plus pertinents pour permettre aux entreprises de fournir leurs services.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;Prochaines étapes pour AWS et Azure&lt;/h2&gt;
+&lt;p&gt;Amazon et Microsoft disposent de six mois pour s’assurer qu’AWS et Azure respectent les obligations pertinentes prévues par le règlement sur les marchés numériques, offrant ainsi davantage de choix et de possibilités d’innovation aux utilisateurs des services des contrôleurs d’accès. La Commission poursuivra le dialogue en cours avec les entreprises afin de garantir la mise en œuvre et le respect effectifs de ces obligations.&lt;/p&gt;
+&lt;p&gt;&lt;a href="https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2704" class="ecl-link ecl-link--primary-highlight ecl-link--icon ecl-link--icon-after"&gt;&lt;span class="text"&gt;Lire le communiqué de presse complet&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;/p&gt;&lt;/div&gt;
+
+  
+          &lt;/div&gt;
+    &lt;div class="cnt-aside ecl-u-type-m"&gt;
+      &lt;aside class="ecl-u-height-100"&gt;
+                              &lt;h3&gt;Thèmes associés&lt;/h3&gt;
+  &lt;a href="https://digital-strategy.ec.europa.eu/fr/related-content?topic=150" class="ecl-tag ecl-u-mb-xs"&gt;Plateformes en ligne et commerce électronique&lt;/a&gt;
+  &lt;a href="https://digital-strategy.ec.europa.eu/fr/related-content?topic=240" class="ecl-tag ecl-u-mb-xs"&gt;DMA - Loi sur les marchés numériques&lt;/a&gt;
+
+  
+              &lt;/aside&gt;
+    &lt;/div&gt;
+
+        &lt;div class="cnt-bottom ecl-u-pv-xl"&gt;
+      &lt;div class="ecl-u-mb-3xl"&gt;
+                              &lt;h2&gt;Related content&lt;/h2&gt;
+
+      
+  &lt;article class="ecl-content-item ecl-content-item--divider ecl-u-mb-xl"&gt;&lt;div class="ecl-content-block ecl-content-item__content-block" data-ecl-auto-init="ContentBlock" data-ecl-content-block&gt;&lt;ul class="ecl-content-block__primary-meta-container"&gt;&lt;li class="ecl-content-block__primary-meta-item"&gt;Press release&lt;/li&gt;&lt;li class="ecl-content-block__primary-meta-item"&gt;18 novembre 2025&lt;/li&gt;&lt;/ul&gt;&lt;div class="ecl-content-block__title"&gt;&lt;a href="https://digital-strategy.ec.europa.eu/fr/news/commission-launches-market-investigations-cloud-computing-services-under-digital-markets-act" class="ecl-link ecl-link--standalone" data-ecl-title-link&gt;La Commission lance des enquêtes de marché sur les services d’informatique en nuage dans le cadre de la législation sur les marchés numériques&lt;/a&gt;&lt;/div&gt;&lt;div class="ecl-content-block__description"&gt;La Commission européenne a ouvert trois enquêtes de marché sur les services d’informatique en nuage dans le cadre de la législation sur les marchés numériques (DMA).&lt;/div&gt;&lt;/div&gt;&lt;/article&gt;  
+
+      
+  &lt;article class="ecl-content-item ecl-content-item--divider ecl-u-mb-xl"&gt;&lt;div class="ecl-content-block ecl-content-item__content-block" data-ecl-auto-init="ContentBlock" data-ecl-content-block&gt;&lt;ul class="ecl-content-block__primary-meta-container"&gt;&lt;li class="ecl-content-block__primary-meta-item"&gt;Press release&lt;/li&gt;&lt;li class="ecl-content-block__primary-meta-item"&gt;25 juin 2026&lt;/li&gt;&lt;/ul&gt;&lt;div class="ecl-content-block__title"&gt;&lt;a href="https://digital-strategy.ec.europa.eu/en/news/commission-reaches-preliminary-position-amazons-and-microsofts-market-leading-cloud-services-should" class="ecl-link ecl-link--standalone" data-ecl-title-link&gt;Commission reaches preliminary position that Amazon's and Microsoft's market leading cloud services should be designated under the DMA&lt;/a&gt;&lt;/div&gt;&lt;div class="ecl-content-block__description"&gt;The Commission has informed Amazon and Microsoft of its preliminary view that they should be designated as gatekeepers under the Digital Markets Act (DMA), for their cloud computing services, Amazon Web Services (AWS) and Microsoft Azure (Azure) respectively.&lt;/div&gt;&lt;/div&gt;&lt;/article&gt;  
+
+  
+                      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+  &lt;div class="layout layout--onecol"&gt;
+    &lt;div class="layout__region layout__region--content"&gt;
+      &lt;div class="cnt-last-update-block"&gt;
+  
+    
+      
+
+  &lt;/div&gt;
+&lt;div class="cnt-print-pdf-block"&gt;
+  
+    
+      
+  
+  &lt;/div&gt;
+
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;div class="node_view"&gt;&lt;/div&gt;</description>
+  <pubDate>Tue, 08 Dec 2026 08:16:28 +0000</pubDate>
+    <dc:creator>baertal</dc:creator>
+    <guid isPermaLink="false">17848 at https://digital-strategy.ec.europa.eu</guid>
     </item>
-    <item>
-      <title>Local Digital Twins CiTiVERSE EDIC joins Smart City Expo World Congress 2026</title>
-      <link>https://digital-strategy.ec.europa.eu/en/events/local-digital-twins-citiverse-edic-joins-smart-city-expo-world-congress-2026</link>
-      <description><![CDATA[<p>An event.</p>]]></description>
-      <pubDate>Thu, 29 Oct 2026 08:12:20 +0000</pubDate>
-      <guid>17649 at https://digital-strategy.ec.europa.eu</guid>
+<item>
+  <title>Commission preliminarily finds Temu in breach of the Digital Services Act for failure to tackle the sale of illegal products</title>
+  <link>https://digital-strategy.ec.europa.eu/en/news/commission-preliminarily-finds-temu-breach-digital-services-act-failure-tackle-sale-illegal</link>
+  <description>&lt;span&gt;la Commission conclut à titre préliminaire que Temu a enfreint la législation sur les services numériques pour n’avoir pas combattu la vente de produits illégaux&lt;/span&gt;
+&lt;span&gt;&lt;span&gt;Anonymous (not verified)&lt;/span&gt;&lt;/span&gt;
+&lt;span&gt;&lt;time datetime="2026-11-17T11:11:00+01:00" title="Tuesday, novembre 17, 2026 - 11:11"&gt;Tue, 11/17/2026 - 11:11&lt;/time&gt;
+&lt;/span&gt;
+
+&lt;div&gt;
+  &lt;div class="cnt-thumbnail-media ecl-u-type-m cnt-content-wrapper"&gt;
+        
+              &lt;div class="cnt-teaser ecl-u-type-m ecl-u-mb-xl"&gt;
+                                &lt;p class="ecl-page-header-standardised__description"&gt;La Commission européenne a conclu à titre préliminaire que Temu avait enfreint l’obligation du règlement sur les services numériques (DSA) de mettre en place des mesures raisonnables, proportionnées et efficaces pour atténuer le risque que des produits illégaux soient proposés sur sa plateforme.&lt;/p&gt;
+
+  
+              &lt;/div&gt;
+      &lt;div class="cnt-image cnt-media"&gt;
+                     
+            &lt;div&gt;
+
+
+
+
+
+          
+    
+    
+      &lt;div class="ecl-media-container"&gt;&lt;figure class="ecl-media-container__figure"&gt;&lt;picture class="ecl-picture ecl-media-container__picture"&gt;&lt;source&gt;&lt;img class="ecl-media-container__media" src="https://digital-strategy.ec.europa.eu/sites/default/files/styles/newsroom_large/public/newsroom/items/DSA_variation_v1_1q6hxYpGxMWhFL4m0OaWdetBwY_252410.png?itok=KY-U3uf1" alt="Text &amp;quot;Digital Services Act&amp;quot; against blue background."&gt;&lt;/picture&gt;&lt;/figure&gt;&lt;/div&gt;  &lt;/div&gt;
+      
+  
+      &lt;/div&gt;
+    
+    &lt;div class="cnt-main-body ecl-u-type-m"&gt;
+                          &lt;div class="ecl"&gt;&lt;p&gt;La Commission a conclu à titre préliminaire que les mesures d’atténuation de Temu comprennent des contrôles inefficaces pour vérifier la conformité des produits; un système de modération des contenus faible; et un système de sanctions inefficace.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Henna Virkkunen,&lt;/strong&gt; vice-présidente exécutive chargée de la souveraineté technologique, de la sécurité et de la démocratie, s’est exprimée en ces termes:&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;Acheter en ligne ne devrait pas signifier risquer l'achat de produits illégaux et dangereux. En vertu de la législation sur les services numériques, les plateformes sont chargées de protéger les utilisateurs contre le risque de contenus et de biens illicites. Les conclusions préliminaires contre Temu marquent une nouvelle étape vers la sécurité du monde en ligne.&amp;nbsp;&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;&lt;a href="https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2463" class="ecl-link ecl-link--primary-highlight ecl-link--icon ecl-link--icon-after"&gt;Lire tous les détails dans le communiqué de presse&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Vous trouverez de plus amples informations sur:&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://digital-strategy.ec.europa.eu/en/policies/list-designated-vlops-and-vloses"&gt;Surveillance des très grandes plateformes en ligne et des très grands moteurs de recherche désignés au titre du règlement sur les services numériques&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://digital-strategy.ec.europa.eu/en/policies/digital-services-act"&gt;Législation sur les services numériques&lt;/a&gt; – principaux aspects du règlement&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://digital-strategy.ec.europa.eu/en/factpages/user-rights-under-digital-services-act"&gt;Droits des utilisateurs au titre de la législation sur les services numériques&lt;/a&gt; – vue d’ensemble&lt;/li&gt;
+&lt;/ul&gt;&lt;/div&gt;
+
+  
+          &lt;/div&gt;
+    &lt;div class="cnt-aside ecl-u-type-m"&gt;
+      &lt;aside class="ecl-u-height-100"&gt;
+                              &lt;h3&gt;Thèmes associés&lt;/h3&gt;
+  &lt;a href="https://digital-strategy.ec.europa.eu/fr/related-content?topic=150" class="ecl-tag ecl-u-mb-xs"&gt;Plateformes en ligne et commerce électronique&lt;/a&gt;
+  &lt;a href="https://digital-strategy.ec.europa.eu/fr/related-content?topic=193" class="ecl-tag ecl-u-mb-xs"&gt;Loi sur les services numériques&lt;/a&gt;
+
+  
+              &lt;/aside&gt;
+    &lt;/div&gt;
+
+        &lt;div class="cnt-bottom ecl-u-pv-xl"&gt;
+      &lt;div class="ecl-u-mb-3xl"&gt;
+                  
+                      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+  &lt;div class="layout layout--onecol"&gt;
+    &lt;div class="layout__region layout__region--content"&gt;
+      &lt;div class="cnt-last-update-block"&gt;
+  
+    
+      
+
+  &lt;/div&gt;
+&lt;div class="cnt-print-pdf-block"&gt;
+  
+    
+      
+  
+  &lt;/div&gt;
+
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;div class="node_view"&gt;&lt;/div&gt;</description>
+  <pubDate>Tue, 17 Nov 2026 10:11:00 +0000</pubDate>
+    <dc:creator>Anonymous</dc:creator>
+    <guid isPermaLink="false">17745 at https://digital-strategy.ec.europa.eu</guid>
     </item>
-    <item>
-      <title>Targeted consultation on the Data Act</title>
-      <link>https://digital-strategy.ec.europa.eu/en/consultations/targeted-consultation-data-act</link>
-      <description><![CDATA[<p>A consultation.</p>]]></description>
-      <pubDate>Tue, 29 Sep 2026 08:15:00 +0000</pubDate>
-      <guid>17648 at https://digital-strategy.ec.europa.eu</guid>
+<item>
+  <title>EU ban on AI ‘nudification' apps starts to apply</title>
+  <link>https://digital-strategy.ec.europa.eu/en/news/eu-ban-ai-nudification-apps-starts-apply</link>
+  <description>&lt;span&gt;L’interdiction par l’UE des applications de «nudification» de l’IA commence à s’appliquer&lt;/span&gt;
+&lt;span&gt;&lt;span&gt;Anonymous (not verified)&lt;/span&gt;&lt;/span&gt;
+&lt;span&gt;&lt;time datetime="2026-12-02T09:58:00+01:00" title="Wednesday, décembre 2, 2026 - 09:58"&gt;Wed, 12/02/2026 - 09:58&lt;/time&gt;
+&lt;/span&gt;
+
+&lt;div&gt;
+  &lt;div class="cnt-thumbnail-media ecl-u-type-m cnt-content-wrapper"&gt;
+        
+              &lt;div class="cnt-teaser ecl-u-type-m ecl-u-mb-xl"&gt;
+                                &lt;p class="ecl-page-header-standardised__description"&gt;À partir du 2 décembre 2026, le règlement de l’UE sur l’intelligence artificielle (IA) s’applique aux systèmes d’IA qui génèrent des contenus sexuellement explicites et intimes non consentis, y compris des applications de «nudification», et du matériel relatif à des abus sexuels sur enfants.&lt;/p&gt;
+
+  
+              &lt;/div&gt;
+      &lt;div class="cnt-image cnt-media"&gt;
+                     
+            &lt;div&gt;
+
+
+
+
+
+          
+    
+    
+      &lt;div class="ecl-media-container"&gt;&lt;figure class="ecl-media-container__figure"&gt;&lt;picture class="ecl-picture ecl-media-container__picture"&gt;&lt;source&gt;&lt;img class="ecl-media-container__media" src="https://digital-strategy.ec.europa.eu/sites/default/files/styles/newsroom_large/public/newsroom/items/AI_cards_4Sandboxes_y7XIHwNaFc3gDdj658cJAT28_2336281_ENB6VDWjHBTHRBXrJI3HBZ6FMJo_254293.jpg?itok=a_j5pgON" alt="Une personne à côté d'un smartphone avec un robot émergeant de celui-ci, pointant vers des bulles de chat. Balances et livres engrenages sur un fond violet."&gt;&lt;/picture&gt;&lt;/figure&gt;&lt;/div&gt;  &lt;/div&gt;
+      
+  
+      &lt;/div&gt;
+    
+    &lt;div class="cnt-main-body ecl-u-type-m"&gt;
+                          &lt;div class="ecl"&gt;&lt;p&gt;Ces systèmes d’IA ne peuvent être mis sur le marché de l’Union européenne, mis en service ou utilisés dans l’UE.&lt;/p&gt;
+&lt;p&gt;Dès le premier jour, la Commission européenne agit également dans le cadre de la &lt;a href="https://digital-strategy.ec.europa.eu/en/policies/digital-services-act"&gt;législation sur les services numériques.&lt;/a&gt; Elle a envoyé des demandes d’informations à Google Play, à l’Apple App Store, à Google Search et à Meta concernant la disponibilité et la diffusion potentielles d’applications de «nudification» sur leurs services et la manière dont elles ont veillé à ce que des mesures d’atténuation efficaces aient été prises pour empêcher une telle diffusion.&lt;/p&gt;
+&lt;p&gt;Les boutiques d'applications sont souvent la principale façon dont les utilisateurs accèdent à ces applications, tandis que les moteurs de recherche sont une autre voie. La Commission a demandé si ces services avaient correctement évalué les risques d’alimenter potentiellement la violence fondée sur le genre, ce qu’ils font pour empêcher les utilisateurs, y compris les mineurs, de télécharger des applications illégales et comment ils traitent les risques connexes sur leurs services.&lt;/p&gt;
+&lt;p&gt;En vertu du règlement sur l’IA, ces interdictions seront &lt;a href="https://digital-strategy.ec.europa.eu/en/policies/enforcement-ai-act"&gt;appliquées&lt;/a&gt; par les autorités nationales des États membres et le Bureau de l’IA. Les particuliers et les organisations peuvent déposer une plainte auprès des autorités compétentes ou les faire appliquer directement devant les tribunaux. Un &lt;a href="https://ai-act-complaints.integrityline.app/"&gt;outil de réclamation&lt;/a&gt; spécifique est disponible pour les systèmes d’IA qui relèvent de la compétence du Bureau de l’IA. Les infractions peuvent être sanctionnées par des amendes allant jusqu’à 35 millions d’euros ou, pour une entreprise, jusqu’à 7 % de son chiffre d’affaires annuel mondial total.&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;Henna &lt;strong&gt;Virkkunen,&lt;/strong&gt; vice-présidente exécutive chargée de la souveraineté technologique, de la sécurité et de la démocratie, s’est exprimée en ces termes:&lt;/p&gt;
+&lt;p&gt;«Les nus profonds non consensuels sont une forme de violence fondée sur le genre, ciblant principalement les femmes et les filles. Supprimer du contenu après que le mal a été fait, ou être transparent à ce sujet, n'est pas suffisant. Le règlement sur l’IA interdit les outils à l’origine de ces abus et renforce la protection des femmes et des enfants. Si les fournisseurs n’en font pas assez, la Commission n’hésitera pas à leur demander des comptes.»&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;Afin de soutenir la mise en œuvre, la Commission a également publié un &lt;a href="https://digital-strategy.ec.europa.eu/en/consultations/consultation-draft-guidelines-prohibited-practices-ai-systems-generating-non-consensual-intimate"&gt;projet de lignes directrices pour le retour d’information des parties prenantes&lt;/a&gt; jusqu’au 8 janvier 2027. Les lignes directrices expliquent comment les interdictions s’appliquent et complètent les &lt;a href="https://digital-strategy.ec.europa.eu/en/library/commission-publishes-guidelines-prohibited-artificial-intelligence-ai-practices-defined-ai-act"&gt;lignes directrices existantes de la Commission sur les pratiques interdites en matière d’IA.&lt;/a&gt;&lt;/p&gt;&lt;/div&gt;
+
+  
+          &lt;/div&gt;
+    &lt;div class="cnt-aside ecl-u-type-m"&gt;
+      &lt;aside class="ecl-u-height-100"&gt;
+                              &lt;h3&gt;Thèmes associés&lt;/h3&gt;
+  &lt;a href="https://digital-strategy.ec.europa.eu/fr/related-content?topic=154" class="ecl-tag ecl-u-mb-xs"&gt;Un Internet mieux adapté aux enfants&lt;/a&gt;
+  &lt;a href="https://digital-strategy.ec.europa.eu/fr/related-content?topic=153" class="ecl-tag ecl-u-mb-xs"&gt;Renforcer la confiance et la sécurité&lt;/a&gt;
+  &lt;a href="https://digital-strategy.ec.europa.eu/fr/related-content?topic=119" class="ecl-tag ecl-u-mb-xs"&gt;Intelligence artificielle&lt;/a&gt;
+
+  
+              &lt;/aside&gt;
+    &lt;/div&gt;
+
+        &lt;div class="cnt-bottom ecl-u-pv-xl"&gt;
+      &lt;div class="ecl-u-mb-3xl"&gt;
+                  
+                      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+  &lt;div class="layout layout--onecol"&gt;
+    &lt;div class="layout__region layout__region--content"&gt;
+      &lt;div class="cnt-last-update-block"&gt;
+  
+    
+      
+
+  &lt;/div&gt;
+&lt;div class="cnt-print-pdf-block"&gt;
+  
+    
+      
+  
+  &lt;/div&gt;
+
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;div class="node_view"&gt;&lt;/div&gt;</description>
+  <pubDate>Wed, 02 Dec 2026 08:58:00 +0000</pubDate>
+    <dc:creator>Anonymous</dc:creator>
+    <guid isPermaLink="false">17829 at https://digital-strategy.ec.europa.eu</guid>
     </item>
   </channel>
 </rss>

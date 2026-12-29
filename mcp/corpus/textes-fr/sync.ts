@@ -15,6 +15,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import type { FetchLike } from "../../../veille/fetch.ts";
+import { fetchReseau } from "../reseau.ts";
 import { PisteSession, flushUsage } from "../../../veille/piste.ts";
 import type { PisteConfig } from "../../../veille/piste.ts";
 import { configPiste, dateDuJour, ecrireSiChange, sansTempsExecution } from "../lil/sync.ts";
@@ -231,7 +232,7 @@ export async function syncTextesFr(options: SyncTextesFrOptions = {}): Promise<R
         }
         session = new PisteSession(config, budgetPasse(descripteur.textes));
       }
-      const reponse = await appeler(session, options.fetchImpl ?? (fetch as unknown as FetchLike), texteFr, date);
+      const reponse = await appeler(session, options.fetchImpl ?? fetchReseau(), texteFr, date);
       appeles.push(texteFr.cle);
       corps = corpsSnapshot(reponse);
       if (options.dryRun !== true) ecrireSiChange(chemin, corps);

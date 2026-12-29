@@ -22,6 +22,8 @@ export type MentionDoctrine = {
   date_extraction: string;
   licence: string;
   licence_url: string;
+  /** Auteurs du document, quand le manifeste les déclare (doctrine universitaire). */
+  auteurs?: string[];
 };
 
 type DocumentManifeste = {
@@ -29,6 +31,10 @@ type DocumentManifeste = {
   titre: string;
   url: string;
   date_extraction: string;
+  /** Mention propre au document ; à défaut, celle du manifeste. */
+  mention?: unknown;
+  /** Auteurs du document, quand la source les porte. */
+  auteurs?: unknown;
   licence?: unknown;
   licence_url?: unknown;
   source?: unknown;
@@ -99,13 +105,25 @@ export function mentionsDoctrine(
       const licenceUrlDocument =
         typeof document.licence_url === "string" ? document.licence_url : licenceUrl;
       const sourceDocument = typeof document.source === "string" ? document.source : source;
+      // La mention du document prime sur celle du manifeste : un texte intégral
+      // et une notice ne se présentent pas de la même façon.
+      const mentionDocument =
+        typeof document.mention === "string" && document.mention.trim() !== ""
+          ? document.mention
+          : mention;
+      const auteurs = Array.isArray(document.auteurs)
+        ? document.auteurs
+            .filter((auteur): auteur is string => typeof auteur === "string" && auteur.trim() !== "")
+            .map((auteur) => auteur.trim())
+        : [];
       mentions.set(document.slug, {
-        mention: `${mention} · ${licenceDocument} · ${document.url}`,
+        mention: `${mentionDocument} · ${licenceDocument} · ${document.url}`,
         titre: document.titre,
         source: sourceDocument,
         date_extraction: dateFr(document.date_extraction),
         licence: licenceDocument,
         licence_url: licenceUrlDocument,
+        ...(auteurs.length === 0 ? {} : { auteurs }),
       });
     }
   }

@@ -15,6 +15,7 @@ import { compressors } from "hyparquet-compressors";
 import type { Unite } from "../parse.ts";
 import { extraireMetaSanction } from "./meta.ts";
 import { estSanction, libelleNature, natureDemandee } from "./nature.ts";
+import { DELAI_GROS_FICHIER_MS, fetchReseau } from "../reseau.ts";
 
 /** Une ligne du parquet, réduite aux colonnes lues. */
 export type LigneDinum = {
@@ -122,7 +123,7 @@ export function sha256Fichier(chemin: string): string {
 export async function telechargerHistorique(
   descripteur: DescripteurCnil,
   dossier: string,
-  fetchImpl: FetchBinaire = fetch,
+  fetchImpl: FetchBinaire = fetchReseau(DELAI_GROS_FICHIER_MS) as unknown as FetchBinaire,
 ): Promise<FichierDinum[]> {
   mkdirSync(dossier, { recursive: true });
   const fichiers: FichierDinum[] = [];

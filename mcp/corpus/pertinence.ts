@@ -34,6 +34,12 @@ export type CritereElargi = {
   /** Vrai quand toutes les expressions doivent apparaître, au lieu d'une seule. */
   toutes?: boolean;
   /**
+   * Vrai quand le visa de la décision compte comme texte du critère : un
+   * arrêt qui vise l'article sans le reprendre dans ses motifs reste retenu.
+   * Seuls les critères qui le déclarent lisent le visa.
+   */
+  visa?: boolean;
+  /**
    * Nombre minimal d'occurrences des expressions dans le texte entier. Avec
    * `toutes`, chaque expression doit atteindre ce nombre ; sinon le total des
    * occurrences rencontrées le doit. Défaut : 1.

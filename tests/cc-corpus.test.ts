@@ -147,6 +147,50 @@ describe("le filtre de pertinence de la Cour de cassation", () => {
     });
   });
 
+  it("retient un arrêt dont le visa cite l'article 77-1-1 du code de procédure pénale", () => {
+    const requisitions = {
+      id: "abcdef0123456789",
+      decision_date: "2023-01-10",
+      chamber: "cr",
+      number: "21-83.820",
+      solution: "cassation",
+      publication: ["b"],
+      visa: [{ title: "Article 77-1-1 du code de procédure pénale" }],
+      text:
+        "Les réquisitions litigieuses ont été délivrées par le procureur de la République " +
+        "dans le cadre d'une enquête préliminaire.",
+    };
+    const verdict = classerDecisionCc(requisitions, DESCRIPTEUR);
+    assert.equal(verdict.retenue, true);
+    if (!verdict.retenue) return;
+    assert.equal(verdict.historique, false, "le filtre historique ne suffit pas");
+    assert.deepEqual(
+      verdict.criteres.map((critere) => critere.cle),
+      ["cpp-requisitions"],
+    );
+
+    const sansLien = {
+      ...requisitions,
+      visa: [{ title: "Article 311-1 du code pénal" }],
+      text: "La cour d'appel a condamné le prévenu pour vol simple.",
+    };
+    assert.deepEqual(classerDecisionCc(sansLien, DESCRIPTEUR), {
+      retenue: false,
+      motif: "hors_sujet",
+    });
+
+    const visaAncien = {
+      ...requisitions,
+      visa: [{ title: "Article L. 151-1 du code de commerce" }],
+      text: "La cour d'appel a condamné le prévenu pour vol simple.",
+    };
+    assert.deepEqual(
+      classerDecisionCc(visaAncien, DESCRIPTEUR),
+      { retenue: false, motif: "hors_sujet" },
+      "seuls les critères qui le déclarent lisent le visa",
+    );
+  });
+
   it("rend le visa puis les fragments du texte, tous citables", () => {
     const verdict = classerDecisionCc(PERTINENT, DESCRIPTEUR);
     assert.equal(verdict.retenue, true);
@@ -410,7 +454,7 @@ describe("la synchronisation du corpus Cour de cassation", () => {
             date: "2026-11-11",
             config: CONFIG,
             fetchImpl,
-            maxAppels: 34,
+            maxAppels: 35,
           }),
         /Budget PISTE épuisé avec 1 décision/,
       );
@@ -443,7 +487,7 @@ describe("la synchronisation du corpus Cour de cassation", () => {
         date: "2026-11-11",
         config: CONFIG,
         fetchImpl,
-        maxAppels: 34,
+        maxAppels: 35,
       });
       assert.equal(interrompue.enAttente, 1, "le budget s'épuise après la première décision");
       assert.equal(interrompue.appels.decision, 1);
@@ -454,7 +498,7 @@ describe("la synchronisation du corpus Cour de cassation", () => {
         date: "2026-11-11",
         config: CONFIG,
         fetchImpl,
-        maxAppels: 36,
+        maxAppels: 37,
       });
       assert.equal(reprise.enAttente, 0);
       assert.equal(reprise.documents, 1);

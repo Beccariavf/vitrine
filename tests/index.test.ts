@@ -934,6 +934,59 @@ describe("buildIndex", () => {
     }
   });
 
+  it("refuse de reconstruire un index verrouillé, sans embarquer ni remplacer le fichier", async () => {
+    const root = tempRoot();
+    try {
+      ecrireCorpus(root, "rgpd", SIX);
+      const { chemin } = await buildIndex(root, embedderFactice());
+      const avant = readFileSync(chemin);
+      const verrou = new DatabaseSync(chemin, { allowExtension: true });
+      const { embedder, compteur } = embedderCompteur();
+      try {
+        verrou.exec("BEGIN EXCLUSIVE");
+        await assert.rejects(
+          buildIndex(root, embedder, { delaiEcritureMs: 100 }),
+          /Index verrouillé/,
+        );
+        assert.equal(compteur.passages, 0, "aucun passage embarqué sous verrou");
+        assert.deepEqual(readFileSync(chemin), avant, "le fichier de l'autre passe reste intact");
+        assert.ok(!existsSync(`${chemin}.tmp`));
+      } finally {
+        try {
+          verrou.exec("ROLLBACK");
+        } catch {
+          // La connexion peut déjà être fermée par le test en échec.
+        }
+        verrou.close();
+      }
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  it("reconstruit un index corrompu, contrairement à un verrou", async () => {
+    const root = tempRoot();
+    try {
+      ecrireCorpus(root, "rgpd", SIX);
+      const { chemin } = await buildIndex(root, embedderFactice());
+      writeFileSync(chemin, "ceci n'est pas une base SQLite", "utf8");
+
+      const { embedder, compteur } = embedderCompteur();
+      const resultat = await buildIndex(root, embedder);
+
+      assert.equal(resultat.mode, "complet");
+      assert.equal(compteur.passages, 6);
+      const index = openIndex(chemin);
+      try {
+        assert.equal(index.unites, 6);
+      } finally {
+        index.db.close();
+      }
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
   it("refuse un index sans colonne corpus en nommant la commande", async () => {
     const root = tempRoot();
     try {
