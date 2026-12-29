@@ -1800,6 +1800,7 @@ describe("synchronisation du corpus", () => {
           "sante_ue",
           "frontieres",
           "cada",
+          "hal",
         ],
       );
       assert.equal(rapport.sources[0]?.statut, "panne");
@@ -1918,6 +1919,7 @@ describe("synchronisation du corpus", () => {
       "eprivacy",
       "eudpr",
       "frontieres",
+      "hal",
       "lil",
       "police",
       "preparation",

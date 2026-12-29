@@ -12,6 +12,7 @@ import { createReadStream, existsSync, mkdirSync, renameSync, rmSync, statSync, 
 import { basename, join } from "node:path";
 import type { FetchLike } from "../../../veille/fetch.ts";
 import type { DescripteurCada } from "./parse.ts";
+import { DELAI_GROS_FICHIER_MS, fetchReseau } from "../reseau.ts";
 
 /** Ce qu'un téléchargement binaire attend d'un `fetch`. */
 export type ReponseBinaire = {
@@ -62,7 +63,7 @@ function dateApi(valeur: unknown): string | null {
  */
 export async function resoudreRessource(
   descripteur: DescripteurCada,
-  fetchImpl: FetchLike = fetch as unknown as FetchLike,
+  fetchImpl: FetchLike = fetchReseau() as unknown as FetchLike,
 ): Promise<ResolutionRessource> {
   const reponse = await fetchImpl(descripteur.jeu.api, { headers: { Accept: "application/json" } });
   if (!reponse.ok) {
@@ -143,7 +144,7 @@ export function nomFichier(ressource: Pick<RessourceCada, "url">): string {
 export async function telechargerRessource(
   ressource: RessourceCada,
   dossier: string,
-  fetchImpl: FetchBinaire = fetch as unknown as FetchBinaire,
+  fetchImpl: FetchBinaire = fetchReseau(DELAI_GROS_FICHIER_MS) as unknown as FetchBinaire,
 ): Promise<{ chemin: string; sha256: string; telecharge: boolean }> {
   mkdirSync(dossier, { recursive: true });
   const chemin = join(dossier, nomFichier(ressource));

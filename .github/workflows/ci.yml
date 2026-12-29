@@ -22,7 +22,7 @@ jobs:
             echo "::error::.env est suivi par git."
             exit 1
           fi
-          if git grep -qE 'PISTE_(CLIENT_SECRET|KEY_ID)=[^[:space:]]' -- ':!.env.example'; then
+          if git grep -qE '(PISTE_(CLIENT_SECRET|KEY_ID)=[^[:space:]]|PISTE_(CLIENT_SECRET|KEY_ID):[[:space:]]+[^[:space:]"]|"PISTE_(CLIENT_SECRET|KEY_ID)"[[:space:]]*:[[:space:]]*"[^"]+")' -- ':!.env.example'; then
             echo "::error::Un secret PISTE est versionné."
             exit 1
           fi
@@ -31,6 +31,7 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - run: npm audit --omit=dev --audit-level=high
       - run: npm run typecheck
       - run: npm test
       - run: npm run build

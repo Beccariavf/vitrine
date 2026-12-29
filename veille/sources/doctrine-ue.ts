@@ -1,6 +1,7 @@
 /**
  * Veille de la doctrine de la Commission : lignes directrices, codes de bonne
- * pratique, modèles et questions-réponses sur l'IA et les données.
+ * pratique, modèles, questions-réponses et propositions législatives sur l'IA
+ * et les données.
  *
  * Aucun flux de documents n'existe : les seuls fils de la Commission
  * (`digital-strategy.ec.europa.eu/en/rss.xml` et ses équivalents) ne portent que
@@ -58,6 +59,9 @@ import type { Entry } from "../types.ts";
 
 /** Identifiant stable de la source, écrit dans chaque entrée. */
 export const SOURCE_ID = "doctrine_ue";
+
+/** Hôte canonique des entrées, lu par le test du contrat des entrées. */
+export const HOTE_ENTREES = "digital-strategy.ec.europa.eu";
 
 /** Matières de la doctrine de la Commission : IA et données non personnelles. */
 export const THEMES = ["ia", "donnees-non-personnelles"] as const;

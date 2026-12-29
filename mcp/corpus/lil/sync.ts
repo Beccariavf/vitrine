@@ -12,6 +12,7 @@ import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync 
 import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import type { FetchLike } from "../../../veille/fetch.ts";
+import { fetchReseau } from "../reseau.ts";
 import { PisteSession, flushUsage, readPisteConfig } from "../../../veille/piste.ts";
 import type { PisteConfig } from "../../../veille/piste.ts";
 import { lireLegiPart, unitesLil, validerCapture } from "./parse.ts";
@@ -204,7 +205,7 @@ export async function syncLil(options: SyncLilOptions = {}): Promise<ResultatLil
     }
     const session = new PisteSession(config);
     reponse = await session.consultLegiPart(
-      options.fetchImpl ?? (fetch as unknown as FetchLike),
+      options.fetchImpl ?? fetchReseau(),
       descripteur.textId,
       date,
     );

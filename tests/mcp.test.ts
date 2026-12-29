@@ -1846,7 +1846,7 @@ describe("les documents cités absents du corpus", () => {
   const EPRIVACY = "32002L0058";
   const MESSAGE_EPRIVACY =
     "ePrivacy (32002L0058) est absent de mon corpus (périmètre : RGPD, AI Act, ePrivacy, " +
-    "directive 2016/680, règlement 2018/1725, règlement procédural RGPD, clauses contractuelles " +
+    "directive 2016/680 et paquet e-evidence, règlement 2018/1725, règlement procédural RGPD, clauses contractuelles " +
     "types, décisions d'adéquation, textes UE de l'économie des données, espace européen des " +
     "données de santé (EHDS), textes UE de frontière, LIL, textes français d'application, textes " +
     "en préparation et affaires pendantes, CNIL, CADA, doctrine CNIL, CEPD, Conseil d'État, " +

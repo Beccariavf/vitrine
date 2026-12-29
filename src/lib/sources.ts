@@ -17,6 +17,7 @@ const SOURCE_LABELS: Record<string, string> = {
   eurlex: "EUR-Lex",
   preparation: "Textes en préparation",
   doctrine_ue: "Commission européenne — doctrine",
+  hal: "Doctrine (HAL)",
 };
 
 export function sourceLabel(source: string): string {

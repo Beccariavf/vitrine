@@ -121,8 +121,13 @@ export function verifierVersion(document: DocumentDoctrineUe, texte: string): vo
   }
 }
 
-/** Statut porté par l'unité : un projet remplacé est marqué comme tel. */
+/** Statut porté par l'unité : projet remplacé, ou proposition adoptée nommant l'acte adopté. */
 export function statutUnite(document: DocumentDoctrineUe): string {
+  if (document.statut === "proposition_adoptee") {
+    return document.adoptee_par === undefined
+      ? document.statut
+      : `Proposition adoptée : ${document.adoptee_par}`;
+  }
   return document.remplace_par === undefined
     ? document.statut
     : `Projet remplacé par ${document.remplace_par}`;
@@ -167,6 +172,9 @@ export function unitesDoctrineUe(
     date_debut: dateActe,
     date_fin: null,
     statut,
+    ...(document.statut === "proposition_adoptee" && document.adoptee_par !== undefined
+      ? { adoptee_par: document.adoptee_par }
+      : {}),
     url: document.url,
   }));
 }

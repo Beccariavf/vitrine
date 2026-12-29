@@ -10,6 +10,9 @@ export const SOURCE_ID = "anssi";
 /** Flux « actualité » du CERT-FR, choisi pour rester proche du juridique. */
 export const FEED_URL = "https://www.cert.ssi.gouv.fr/actualite/feed/";
 
+/** Hôte canonique des entrées, distinct de celui du flux. */
+export const HOTE_ENTREES = "www.cert.cyber.gouv.fr";
+
 /** Fenêtre de veille : au-delà, une actualité n'est plus une nouveauté. */
 const WINDOW_DAYS = 90;
 
@@ -33,8 +36,8 @@ function textOf(value: unknown): string | null {
 }
 
 const TRUSTED_HOSTS = new Set([
-  "www.cert.cyber.gouv.fr",
-  "cert.cyber.gouv.fr",
+  HOTE_ENTREES,
+  HOTE_ENTREES.replace(/^www\./, ""),
   "www.cert.ssi.gouv.fr",
   "cert.ssi.gouv.fr",
 ]);

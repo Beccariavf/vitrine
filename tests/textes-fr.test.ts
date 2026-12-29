@@ -66,6 +66,7 @@ const CPI = "LEGITEXT000006069414";
 const LOI_51_711 = "LEGITEXT000006068104";
 const LOI_68_678 = "LEGITEXT000006068321";
 const SREN = "LEGITEXT000049565770";
+const CPP = "LEGITEXT000006071154";
 
 /** Nombre d'articles d'une réponse réduite : 2 pour une section, toute la liste sinon. */
 function compteReduit(texte: TexteFr): number {
@@ -678,6 +679,7 @@ describe("les outils sur les textes français d'application", () => {
       [CSI, "L251-2"],
       [CIVIL, "9"],
       [CPCE, "L34-1"],
+      [CPP, "60-1-2"],
     ];
     for (const [document, numero] of attendus) {
       const article = getArticle(racine, { document, numero });
@@ -790,6 +792,7 @@ describe("les outils sur les textes français d'application", () => {
     assert.deepEqual(documentsNommes("la loi SREN"), [SREN]);
     assert.deepEqual(documentsNommes("la loi n° 2024-449"), [SREN]);
     assert.deepEqual(documentsNommes("l'article 9 du code civil"), [CIVIL]);
+    assert.deepEqual(documentsNommes("l'article 60-1-2 du code de procédure pénale"), [CPP]);
     assert.deepEqual(documentsNommes("l'article L. 161-28-1 CSS"), [SECURITE_SOCIALE]);
     assert.equal(statutApplication("textes_fr", "VIGUEUR"), "en_vigueur");
     assert.equal(statutApplication("textes_fr", "ABROGE"), "abroge");
@@ -874,6 +877,30 @@ describe("les articles de santé ajoutés et les articles existants", () => {
         `${attendu.numero} : texte`,
       );
     }
+  });
+
+  it("porte les sept articles du CPP sur les réquisitions de données", () => {
+    const texte = DESCRIPTEUR_REEL.textes.find((candidat) => candidat.cle === "cpp-requisitions");
+    assert.ok(texte !== undefined);
+    assert.equal(texte.nom, "Code de procédure pénale");
+    assert.equal(texte.titre, "Code de procédure pénale, articles 60-1, 60-1-2, 60-2, 77-1-1, 77-1-2, 99-3 et 99-4 (réquisitions de données)");
+    assert.equal(texte.textId, CPP);
+    // PISTE getArticleWithIdAndNum rend `article: null` pour tout le CPP :
+    // les articles sont lus dans leurs sections datées par `/consult/code`.
+    assert.deepEqual(texte.route, {
+      type: "codeArticles",
+      sections: [
+        { sctCid: "LEGISCTA000006151876", nums: ["60-1", "60-1-2", "60-2"] },
+        { sctCid: "LEGISCTA000006151877", nums: ["77-1-1", "77-1-2"] },
+        { sctCid: "LEGISCTA000006182886", nums: ["99-3", "99-4"] },
+      ],
+    });
+    assert.equal(texte.attendus.articles, 7);
+    const article = getArticle(RACINE, { document: CPP, numero: "60-1-2" });
+    assert.equal(article.trouve, true);
+    assert.equal(article.trouve && article.numero, "60-1-2");
+    assert.equal(article.trouve && article.statut_application, "en_vigueur");
+    assert.match(article.trouve ? String(article.url) : "", /^https:\/\/www\.legifrance\.gouv\.fr\/codes\/article_lc\/LEGIARTI\d+$/);
   });
 
   it("distingue un suffixe de lettre détaché de son homonyme", () => {

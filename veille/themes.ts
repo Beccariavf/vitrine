@@ -191,17 +191,29 @@ const SOURCE_DEFAULT_THEMES: Record<string, string[]> = {
 };
 
 /**
+ * Sources dont la veille fournit elle-même les matières, avec sa propre règle de
+ * rattachement : le catalogue générique de `themes.json` ne s'y ajoute pas.
+ * C'est le cas de HAL, dont `termes.json` a été resserré en #186 précisément
+ * pour écarter les mots génériques ; une correspondance de titre ou de résumé
+ * réintroduirait ce bruit.
+ */
+const SOURCES_MATIERES_PROPRES = new Set(["hal"]);
+
+/**
  * Matières d'une entrée : défauts de la source, indices de la requête, puis motifs.
  * Les matières inactives sont conservées : le site filtre, la collecte ne perd rien.
  */
 export function themesForEntry(entry: Entry, themes: Theme[], hints: string[] = []): string[] {
+  const known = new Set(themes.map((theme) => theme.id));
+  if (SOURCES_MATIERES_PROPRES.has(entry.source)) {
+    return [...new Set(entry.themes)].filter((id) => known.has(id));
+  }
   const ids = new Set<string>(entry.themes);
   for (const id of SOURCE_DEFAULT_THEMES[entry.source] ?? []) ids.add(id);
   for (const hint of hints) ids.add(hint);
   for (const theme of themes) {
     if (matchesTheme(entry, theme)) ids.add(theme.id);
   }
-  const known = new Set(themes.map((theme) => theme.id));
   return [...ids].filter((id) => known.has(id));
 }
 

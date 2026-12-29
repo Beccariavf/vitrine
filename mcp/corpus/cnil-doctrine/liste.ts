@@ -13,6 +13,7 @@
 import { readFileSync } from "node:fs";
 import { decoderEntites, texteVisible } from "../parse.ts";
 import { chevauchement, dateValide } from "./parse.ts";
+import { fetchReseau } from "../reseau.ts";
 
 /**
  * Texte d'un intitulé : balises retirées, entités décodées, blancs normalisés.
@@ -394,7 +395,7 @@ async function requete<T>(
 export async function chargerTexte(url: string, options: OptionsHttp = {}): Promise<string> {
   const pause = options.pauseEntreMs ?? 0;
   if (pause > 0) await (options.attendre ?? attendreMs)(pause);
-  const fetchImpl = options.fetchHtml ?? (fetch as unknown as FetchHtml);
+  const fetchImpl = options.fetchHtml ?? (fetchReseau() as unknown as FetchHtml);
   const reponse = await requete(
     url,
     options,
@@ -412,7 +413,7 @@ export async function chargerPdf(
 ): Promise<Uint8Array> {
   const pause = options.pauseEntreMs ?? 0;
   if (pause > 0) await (options.attendre ?? attendreMs)(pause);
-  const fetchImpl = options.fetchPdf ?? (fetch as unknown as FetchPdf);
+  const fetchImpl = options.fetchPdf ?? (fetchReseau() as unknown as FetchPdf);
   const reponse = await requete(
     url,
     options,

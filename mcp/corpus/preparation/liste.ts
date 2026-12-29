@@ -15,6 +15,7 @@
  */
 
 import type { FetchLike } from "../../../veille/fetch.ts";
+import { fetchReseau } from "../reseau.ts";
 
 /** Métadonnées du corpus, lues depuis `mcp/corpus/preparation/descripteur.json`. */
 export type DescripteurPreparation = {
@@ -545,7 +546,7 @@ export function anneesObservees(affaires: readonly AffaireListee[]): string[] {
 export async function posterSparql(
   descripteur: DescripteurPreparation,
   requete: string,
-  fetchImpl: FetchLike = fetch,
+  fetchImpl: FetchLike = fetchReseau(),
 ): Promise<unknown> {
   const reponse = await fetchImpl(descripteur.endpoint_sparql, {
     method: "POST",

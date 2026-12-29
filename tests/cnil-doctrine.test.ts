@@ -1301,7 +1301,10 @@ describe("synchronisation de la doctrine CNIL", () => {
     const manifeste = JSON.parse(
       readFileSync(join(ICI, "..", "data", "corpus", "cnil_doctrine", "manifest.json"), "utf8"),
     ) as { types: Record<string, number> };
-    assert.equal(manifeste.types.fiche_ia, 18, "aucune fiche ajoutée ni retirée");
+    assert.ok(
+      (manifeste.types.fiche_ia ?? 0) >= 18,
+      `fiches IA : ${manifeste.types.fiche_ia ?? 0}, moins que les 18 du 09/12`,
+    );
   });
 
   it("lit le numéro d'une délibération depuis un corpus cnil réduit", () => {

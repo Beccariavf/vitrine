@@ -24,6 +24,9 @@ export const SOURCE_ID = "cepd";
 /** Flux d'actualités du Comité européen de la protection des données. */
 export const FEED_URL = "https://www.edpb.europa.eu/feed/news_fr";
 
+/** Hôte canonique des entrées, lu par le test du contrat des entrées. */
+export const HOTE_ENTREES = "www.edpb.europa.eu";
+
 const parser = new XMLParser({
   ignoreAttributes: false,
   trimValues: true,
@@ -43,7 +46,7 @@ function textOf(value: unknown): string | null {
   return null;
 }
 
-const TRUSTED_HOSTS = new Set(["www.edpb.europa.eu", "edpb.europa.eu"]);
+const TRUSTED_HOSTS = new Set([HOTE_ENTREES, HOTE_ENTREES.replace(/^www\./, "")]);
 
 function assertTrustedLink(link: string, index: number): void {
   let parsed: URL;

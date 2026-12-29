@@ -1,0 +1,114 @@
+{
+  "response": {
+    "numFound": 5,
+    "docs": [
+      {
+        "halId_s": "hal-02068974",
+        "docid": 2068974,
+        "title_s": [
+          "La protection des données personnelles à l'ère du numérique"
+        ],
+        "authFullName_s": [
+          "Alice Durand",
+          "Bruno Martin"
+        ],
+        "journalTitle_s": "Revue de droit et de technologie",
+        "producedDate_s": "2018-10",
+        "docType_s": "ART",
+        "licence_s": "https://creativecommons.org/licenses/by/4.0/",
+        "submitType_s": "file",
+        "fileMain_s": "https://hal.science/hal-02068974/document",
+        "abstract_s": "Cet article étudie la protection des données personnelles et le RGPD.",
+        "keyword_s": [
+          "données personnelles",
+          "RGPD",
+          "protection des données"
+        ],
+        "doiId_s": "10.1000/hal.2068974",
+        "uri_s": "https://hal.science/hal-02068974v1"
+      },
+      {
+        "halId_s": "hal-03000001",
+        "docid": 3000001,
+        "title_s": [
+          "Vie privée et traceurs : une analyse"
+        ],
+        "authFullName_s": [
+          "Claire Petit"
+        ],
+        "journalTitle_s": "Revue du numérique",
+        "producedDate_s": "2022-01",
+        "docType_s": "ART",
+        "licence_s": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+        "submitType_s": "file",
+        "fileMain_s": "https://hal.science/hal-03000001/document",
+        "abstract_s": "Analyse des traceurs et de la vie privée des internautes.",
+        "keyword_s": [
+          "vie privée",
+          "traceurs"
+        ],
+        "halIdSameAs_s": [
+          "hal-03000009"
+        ]
+      },
+      {
+        "halId_s": "hal-03000009",
+        "docid": 3000009,
+        "title_s": [
+          "Vie privée et traceurs"
+        ],
+        "authFullName_s": [
+          "Claire Petit"
+        ],
+        "producedDate_s": "2020-06",
+        "docType_s": "UNDEFINED",
+        "submitType_s": "notice",
+        "abstract_s": "Version de travail sur la vie privée et les traceurs.",
+        "keyword_s": [
+          "vie privée"
+        ],
+        "halIdSameAs_s": [
+          "hal-03000001"
+        ]
+      },
+      {
+        "halId_s": "hal-03000002",
+        "docid": 3000002,
+        "title_s": [
+          "Le partage de données et le Data Act"
+        ],
+        "authFullName_s": [
+          "Denis Leroy"
+        ],
+        "bookTitle_s": "Mélanges en droit du numérique",
+        "producedDate_s": "2020",
+        "docType_s": "COUV",
+        "submitType_s": "notice",
+        "abstract_s": "Contribution sur le partage de données organisé par le Data Act.",
+        "keyword_s": [
+          "partage de données",
+          "Data Act"
+        ]
+      },
+      {
+        "halId_s": "hal-03000003",
+        "docid": 3000003,
+        "title_s": [
+          "Histoire du droit romain"
+        ],
+        "authFullName_s": [
+          "Émile Roux"
+        ],
+        "journalTitle_s": "Revue historique",
+        "producedDate_s": "2019",
+        "docType_s": "ART",
+        "submitType_s": "notice",
+        "abstract_s": "Une étude sur l'histoire du droit romain.",
+        "keyword_s": [
+          "droit romain"
+        ]
+      }
+    ]
+  },
+  "nextCursorMark": "*"
+}

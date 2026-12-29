@@ -1,0 +1,18 @@
+{
+  "id": "2ea6833ae1ff25a7",
+  "title": "Guide IA en contexte de soins - HAS-CNIL",
+  "officialTitle": "Guide IA en contexte de soins - HAS-CNIL",
+  "url": "https://www.cnil.fr/sites/default/files/2026-11/guide_ia_en_contexte_de_soin.pdf",
+  "publishedAt": "2026-12-09T12:00:00.000Z",
+  "summary": null,
+  "references": [],
+  "themes": [
+    "donnees-personnelles",
+    "ia"
+  ],
+  "source": "cnil_doctrine",
+  "document": "guide-ia-en-contexte-de-soin",
+  "version": "https://www.cnil.fr/sites/default/files/2026-11/guide_ia_en_contexte_de_soin.pdf",
+  "type": "guide",
+  "motif": "nouveau"
+}

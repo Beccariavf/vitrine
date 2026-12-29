@@ -56,7 +56,7 @@ const COMMISSION_FR_PAGE = readFileSync(
   "utf8",
 );
 const COMMISSION_FR_URL =
-  "https://digital-strategy.ec.europa.eu/fr/news/commission-launches-ai-act-support-platform";
+  "https://digital-strategy.ec.europa.eu/fr/news/commission-designates-amazons-and-microsofts-cloud-services-under-digital-markets-act";
 const ARCOM = SOURCES.find((source) => source.id === "arcom") as Source;
 const ARCOM_FEED = readFileSync(new URL("./fixtures/arcom/press.xml", import.meta.url), "utf8");
 const ARCOM_MYM_PAGE = readFileSync(
@@ -651,25 +651,25 @@ describe("la page française Commission dans la passe", () => {
         sources: [COMMISSION],
       });
       const entries = entrySources(root);
+      const entry = entries.find((current) => current.url === COMMISSION_FR_URL);
 
-      assert.equal(entries.length, 1);
-      assert.equal(result.entryPaths.length, 1);
+      assert.equal(entries.length, 3);
+      assert.equal(result.entryPaths.length, 3);
       assert.equal(
-        entries[0]?.title,
-        "La Commission lance une plateforme d’appui à l’application du règlement sur l’IA",
+        entry?.title,
+        "La Commission désigne les services d’informatique en nuage d’Amazon et de Microsoft au titre du règlement sur les marchés numériques",
       );
-      assert.equal(entries[0]?.url, COMMISSION_FR_URL);
-      assert.match(entries[0]?.summary ?? "", /règlement sur l’IA/);
+      assert.match(entry?.summary ?? "", /contrôleurs d’accès/);
       assert.equal(
-        entries[0]?.officialTitle,
-        "Commission launches the AI Act application support platform",
+        entry?.officialTitle,
+        "Commission designates Amazon's and Microsoft's cloud services under the Digital Markets Act",
       );
     } finally {
       rmSync(root, { recursive: true, force: true });
     }
   });
 
-  it("garde l'entrée anglaise quand la page française échoue", async () => {
+  it("garde l'entrée française du flux quand la page échoue", async () => {
     const root = tempRoot();
     try {
       const fetchPageFails: FetchLike = async (url) => {
@@ -685,15 +685,19 @@ describe("la page française Commission dans la passe", () => {
         sources: [COMMISSION],
       });
       const entries = entrySources(root);
-
-      assert.equal(entries.length, 1);
-      assert.equal(
-        entries[0]?.title,
-        "Commission launches the AI Act application support platform",
+      const entry = entries.find((current) =>
+        current.url.includes("commission-designates-amazons-and-microsofts-cloud-services"),
       );
+
+      assert.equal(entries.length, 3);
       assert.equal(
-        entries[0]?.url,
-        "https://digital-strategy.ec.europa.eu/en/news/commission-launches-ai-act-support-platform",
+        entry?.title,
+        "La Commission désigne les services d’informatique en nuage d’Amazon et de Microsoft au titre du règlement sur les marchés numériques",
+      );
+      assert.match(entry?.summary ?? "", /^La Commission européenne a désigné/);
+      assert.equal(
+        entry?.url,
+        "https://digital-strategy.ec.europa.eu/en/news/commission-designates-amazons-and-microsofts-cloud-services-under-digital-markets-act",
       );
       assert.ok(result.warnings.some((warning) => warning.includes("page down")));
     } finally {

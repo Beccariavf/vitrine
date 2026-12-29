@@ -55,6 +55,16 @@ import {
   INSTRUCTION_REQUETE,
 } from "../mcp/embed/embedder.ts";
 import { referenceExacte } from "../mcp/tools.ts";
+import type { Passage } from "../mcp/tools.ts";
+import {
+  dansLaFenetre,
+  formaterRapport,
+  lireQuestionsHal,
+  MATIERES,
+  mesurerQuestion,
+  validerJeuHal,
+} from "../mcp/eval/hal.ts";
+import type { MesureHal } from "../mcp/eval/hal.ts";
 
 const QUESTIONS = readFileSync(new URL("../mcp/eval/questions.csv", import.meta.url), "utf8");
 const QUESTIONS_V2 = readFileSync(new URL("../mcp/eval/questions-v2.csv", import.meta.url), "utf8");
@@ -1851,5 +1861,249 @@ describe("questions-sources-publiees.csv", () => {
       ),
       "l'arrêté du 17 novembre 2025 ne doit pas être au corpus",
     );
+  });
+});
+
+const QUESTIONS_HAL = readFileSync(
+  new URL("../mcp/eval/questions-hal.csv", import.meta.url),
+  "utf8",
+);
+
+/** Les corpus qui portent une norme du jeu HAL. */
+const CORPUS_NORMES_HAL = ["rgpd", "aiact", "frontieres", "donnees", "textes_fr"] as const;
+
+function lireCorpus(nom: string): { ref: string; document: string }[] {
+  return readFileSync(new URL(`../data/corpus/${nom}/unites.jsonl`, import.meta.url), "utf8")
+    .trimEnd()
+    .split("\n")
+    .map((ligne) => JSON.parse(ligne) as { ref: string; document: string });
+}
+
+/** Forme comparable d'un titre : minuscules, sans diacritiques ni ponctuation. */
+function normaliserTitre(texte: string): string {
+  return texte
+    .normalize("NFD")
+    .replace(/\p{M}+/gu, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+}
+
+/** Un passage minimal, marqué de doctrine quand `marque` est vrai. */
+function passageHal(
+  ref: string,
+  corpus: string,
+  options: { marque?: boolean } = {},
+): Passage {
+  return {
+    ref,
+    document: ref.split("#")[0] ?? ref,
+    corpus,
+    niveau: "fragment",
+    numero: ref,
+    texte: "texte",
+    chemin: "chemin",
+    url: "https://example.org",
+    date_acte: "2026-01-01",
+    date_debut: "2026-01-01",
+    date_fin: null,
+    statut: "VIGUEUR",
+    statut_application: "en_vigueur",
+    ...(options.marque === true
+      ? {
+          marquage: {
+            mention:
+              "extrait non modifié · doctrine — opinion d'auteur, pas une source officielle · " +
+              "CC BY 4.0 · https://hal.science/hal-1",
+            titre: "Titre",
+            source: "Source : HAL — https://hal.science",
+            date_extraction: "11/12/2026",
+            licence: "CC BY 4.0",
+            licence_url: "https://creativecommons.org/licenses/by/4.0/",
+          },
+        }
+      : {}),
+  };
+}
+
+describe("jeu HAL", () => {
+  const questions = lireQuestionsHal(QUESTIONS_HAL);
+
+  it("compte dix questions, deux par matière", () => {
+    assert.equal(questions.length, 10);
+    for (const matiere of MATIERES) {
+      assert.equal(
+        questions.filter((question) => question.matiere === matiere).length,
+        2,
+        matiere,
+      );
+    }
+  });
+
+  it("référence un passage HAL présent et une norme présente dans son corpus", () => {
+    const hal = lireCorpus("hal");
+    const normes = CORPUS_NORMES_HAL.flatMap((nom) => lireCorpus(nom));
+    validerJeuHal(
+      questions,
+      new Set(normes.map((unite) => unite.ref)),
+      new Set(normes.map((unite) => unite.document)),
+      new Set(hal.map((unite) => unite.ref)),
+      new Set(hal.map((unite) => unite.document)),
+    );
+    for (const question of questions) {
+      assert.ok(
+        hal.some((unite) =>
+          question.doctrine.includes("#")
+            ? unite.ref === question.doctrine
+            : unite.document === question.doctrine,
+        ),
+        question.doctrine,
+      );
+    }
+  });
+
+  it("refuse un passage HAL absent et une norme absente", () => {
+    const question = questions[0];
+    assert.ok(question !== undefined);
+    assert.throws(
+      () =>
+        validerJeuHal(
+          [{ ...question, doctrine: "hal-00000000#f1" }],
+          new Set(),
+          new Set(),
+          new Set(),
+          new Set(),
+        ),
+      /Passage HAL absent/,
+    );
+    assert.throws(
+      () =>
+        validerJeuHal(
+          [{ ...question, norme: "32016R0679#art_999" }],
+          new Set(),
+          new Set(),
+          new Set([question.doctrine]),
+          new Set(),
+        ),
+      /Norme absente/,
+    );
+  });
+
+  it("ne recopie pas le titre du document HAL visé et ne le nomme pas", () => {
+    const manifeste = JSON.parse(
+      readFileSync(new URL("../data/corpus/hal/manifest.json", import.meta.url), "utf8"),
+    ) as { documents_par_type: Record<string, { slug: string; titre: string }[]> };
+    const titres = new Map<string, string>();
+    for (const liste of Object.values(manifeste.documents_par_type)) {
+      for (const document of liste) titres.set(document.slug, document.titre);
+    }
+    for (const question of questions) {
+      const document = question.doctrine.split("#")[0] ?? question.doctrine;
+      const titre = titres.get(document);
+      assert.ok(titre !== undefined, document);
+      assert.ok(!question.question.includes(document), question.question);
+      assert.ok(
+        !normaliserTitre(question.question).includes(normaliserTitre(titre)),
+        question.question,
+      );
+    }
+  });
+
+  it("lit un jeu à quatre colonnes et refuse un en-tête ou une matière inconnus", () => {
+    assert.equal(questions[0]?.matiere, "donnees-personnelles");
+    assert.throws(
+      () => lireQuestionsHal("question,matiere,doctrine\nx,ia,hal-1"),
+      /En-tête inattendu/,
+    );
+    assert.throws(
+      () => lireQuestionsHal("question,matiere,doctrine,norme\nx,inconnue,hal-1,32016R0679"),
+      /matière inconnue/,
+    );
+    assert.throws(
+      () => lireQuestionsHal("question,matiere,doctrine,norme\n,ia,hal-1,32016R0679"),
+      /question vide/,
+    );
+  });
+
+  it("mesure le rang de la doctrine, son marquage et le rang de la norme sans HAL", () => {
+    const question = {
+      question: "q",
+      matiere: "ia" as const,
+      doctrine: "hal-1#f2",
+      norme: "32016R0679#art_6",
+    };
+    const mesure = mesurerQuestion(question, [
+      passageHal("hal-9#f1", "hal", { marque: true }),
+      passageHal("hal-1#f1", "hal", { marque: true }),
+      passageHal("hal-1#f2", "hal", { marque: true }),
+      passageHal("32016R0679#rct_1", "rgpd"),
+      passageHal("32016R0679#art_6", "rgpd"),
+    ]);
+    assert.equal(mesure.rangDoctrine, 3);
+    assert.equal(mesure.refDoctrine, "hal-1#f2");
+    assert.equal(mesure.marquage, true);
+    assert.equal(mesure.rangNorme, 5);
+    assert.equal(mesure.rangNormeSansHal, 2);
+  });
+
+  it("dit l'absence de doctrine ou de norme et le défaut de marquage", () => {
+    const question = {
+      question: "q",
+      matiere: "ia" as const,
+      doctrine: "hal-1#f2",
+      norme: "32016R0679#art_6",
+    };
+    const sansDoctrine = mesurerQuestion(question, [passageHal("32016R0679#art_6", "rgpd")]);
+    assert.equal(sansDoctrine.rangDoctrine, 0);
+    assert.equal(sansDoctrine.refDoctrine, "");
+    assert.equal(sansDoctrine.marquage, false);
+    assert.equal(sansDoctrine.rangNorme, 1);
+
+    const sansMarquage = mesurerQuestion(question, [passageHal("hal-1#f1", "hal")]);
+    assert.equal(sansMarquage.rangDoctrine, 0);
+    assert.equal(sansMarquage.marquage, false);
+    assert.equal(sansMarquage.rangNorme, 0);
+    assert.equal(sansMarquage.rangNormeSansHal, 0);
+  });
+
+  it("rend les totaux du rapport, y compris la profondeur par défaut", () => {
+    const question = {
+      question: "q",
+      matiere: "ia" as const,
+      doctrine: "hal-1#f1",
+      norme: "32016R0679#art_6",
+    };
+    const mesure = (
+      rangDoctrine: number,
+      marquage: boolean,
+      rangNorme: number,
+    ): MesureHal => ({
+      question,
+      rangDoctrine,
+      refDoctrine: rangDoctrine === 0 ? "" : "hal-1#f1",
+      marquage,
+      rangNorme,
+      rangNormeSansHal: rangNorme,
+    });
+    const rapport = formaterRapport(
+      [mesure(3, true, 2), mesure(0, false, 1), mesure(9, true, 0)],
+      "2026-12-11",
+    );
+    assert.match(rapport, /passage HAL dans les 10 premiers 2\/3/);
+    assert.match(rapport, /marquage « doctrine[^»]*» 2\/3/);
+    assert.match(rapport, /norme dans les 5 premiers 2\/3/);
+    assert.match(rapport, /norme dans les 5 premiers sans HAL 2\/3/);
+    assert.match(rapport, /Profondeur par défaut du connecteur \(5 passages\) : passage HAL dans les 5 premiers 1\/3/);
+    assert.match(rapport, /\| absent \|/);
+    assert.match(rapport, /mesure du 2026-12-11/);
+  });
+
+  it("borne un rang à la fenêtre demandée", () => {
+    assert.equal(dansLaFenetre(0, 10), false);
+    assert.equal(dansLaFenetre(1, 10), true);
+    assert.equal(dansLaFenetre(10, 10), true);
+    assert.equal(dansLaFenetre(11, 10), false);
+    assert.equal(dansLaFenetre(5, 5), true);
+    assert.equal(dansLaFenetre(6, 5), false);
   });
 });

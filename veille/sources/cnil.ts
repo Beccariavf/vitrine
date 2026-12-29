@@ -10,6 +10,9 @@ export const SOURCE_ID = "cnil";
 /** URL du flux officiel, en un seul endroit : la réparer ne touche qu'ici. */
 export const FEED_URL = "https://www.cnil.fr/fr/rss.xml";
 
+/** Hôte canonique des entrées, lu par le test du contrat des entrées. */
+export const HOTE_ENTREES = "www.cnil.fr";
+
 const parser = new XMLParser({
   ignoreAttributes: false,
   trimValues: true,
@@ -48,7 +51,7 @@ export function toIsoUtc(test: string | null): string | null {
   return new Date(ms).toISOString();
 }
 
-const TRUSTED_HOSTS = new Set(["www.cnil.fr", "cnil.fr"]);
+const TRUSTED_HOSTS = new Set([HOTE_ENTREES, HOTE_ENTREES.replace(/^www\./, "")]);
 
 /** Un lien qui sort du domaine officiel n'est pas une actualité CNIL. */
 function assertTrustedLink(link: string, index: number): void {

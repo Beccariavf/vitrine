@@ -7,15 +7,15 @@
       "type": "guide",
       "url": "https://www.cnil.fr/fr/mediatheque?field_scald_collection_tid=29",
       "origine": "page",
-      "consulte_le": "2026-11-26",
-      "listes": 26,
-      "documents": 26
+      "consulte_le": "2026-12-09",
+      "listes": 27,
+      "documents": 27
     },
     {
       "type": "guide",
       "url": "https://www.cnil.fr/fr/guides-aipd",
       "origine": "page",
-      "consulte_le": "2026-11-26",
+      "consulte_le": "2026-12-09",
       "listes": 4,
       "documents": 4
     },
@@ -23,7 +23,7 @@
       "type": "referentiel",
       "url": "https://www.cnil.fr/fr/autres-referentiels",
       "origine": "page",
-      "consulte_le": "2026-11-26",
+      "consulte_le": "2026-12-09",
       "listes": 26,
       "documents": 26
     },
@@ -31,7 +31,7 @@
       "type": "referentiel",
       "url": "https://www.cnil.fr/fr/methodologie-de-reference-mr-001-recherches-sante-avec-recueil-du-consentement",
       "origine": "liste",
-      "consulte_le": "2026-11-26",
+      "consulte_le": "2026-12-09",
       "listes": 1,
       "documents": 1
     },
@@ -39,7 +39,7 @@
       "type": "referentiel",
       "url": "https://www.cnil.fr/fr/methodologie-de-reference-mr-003-recherches-dans-le-domaine-de-la-sante-sans-recueil-du-consentement",
       "origine": "liste",
-      "consulte_le": "2026-11-26",
+      "consulte_le": "2026-12-09",
       "listes": 1,
       "documents": 1
     },
@@ -47,7 +47,7 @@
       "type": "referentiel",
       "url": "https://www.cnil.fr/fr/methodologies-de-reference-pour-les-recherches-en-sante-verifier-sa-conformite-aux-mr-001-et-mr-003",
       "origine": "liste",
-      "consulte_le": "2026-11-26",
+      "consulte_le": "2026-12-09",
       "listes": 2,
       "documents": 2
     },
@@ -55,7 +55,7 @@
       "type": "liste_aipd",
       "url": "https://www.cnil.fr/fr/listes-des-traitements-pour-lesquels-une-aipd-est-requise-ou-non",
       "origine": "page",
-      "consulte_le": "2026-11-26",
+      "consulte_le": "2026-12-09",
       "listes": 2,
       "documents": 2
     },
@@ -63,7 +63,7 @@
       "type": "fiche_ia",
       "url": "https://www.cnil.fr/fr/les-fiches-pratiques-ia",
       "origine": "page",
-      "consulte_le": "2026-11-26",
+      "consulte_le": "2026-12-09",
       "listes": 18,
       "documents": 18
     },
@@ -71,18 +71,18 @@
       "type": "doctrine_ia",
       "url": "https://www.cnil.fr/fr/intelligence-artificielle",
       "origine": "liste",
-      "consulte_le": "2026-11-26",
+      "consulte_le": "2026-12-09",
       "listes": 27,
       "documents": 25
     }
   ],
-  "consulte_le": "2026-11-26",
-  "date_extraction": "2026-11-26",
-  "documents_listes": 107,
-  "documents": 103,
-  "fragments": 5846,
+  "consulte_le": "2026-12-09",
+  "date_extraction": "2026-12-09",
+  "documents_listes": 108,
+  "documents": 104,
+  "fragments": 6186,
   "types": {
-    "guide": 30,
+    "guide": 31,
     "referentiel": 30,
     "liste_aipd": 0,
     "fiche_ia": 18,
@@ -97,6 +97,22 @@
   },
   "documents_par_type": {
     "guide": [
+      {
+        "slug": "guide-ia-en-contexte-de-soin",
+        "type": "guide",
+        "titre": "Guide IA en contexte de soins - HAS-CNIL",
+        "url": "https://www.cnil.fr/sites/default/files/2026-11/guide_ia_en_contexte_de_soin.pdf",
+        "snapshot": "8e6f8a33359620f13d61e787b40c0bb978103f1cdd7781675dc135e7a0f39f35",
+        "date_acte": "2026-11-18",
+        "date_source": "document",
+        "date_extraction": "2026-12-09",
+        "representation": "pdf",
+        "pdf": "https://www.cnil.fr/sites/default/files/2026-11/guide_ia_en_contexte_de_soin.pdf",
+        "licence": "CC BY-ND 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by-nd/4.0/deed.fr",
+        "source": "Source : CNIL – https://www.cnil.fr",
+        "fragments": 340
+      },
       {
         "slug": "guide-pratique-rgpd-collectivites-territoriales",
         "type": "guide",
@@ -1918,8 +1934,8 @@
   "source": "Source : CNIL – https://www.cnil.fr",
   "couverture": {
     "source": "CNIL — guides, référentiels, fiches IA, doctrine IA et listes AIPD (cnil.fr)",
-    "date_liste": "2026-11-26",
-    "date_extraction": "2026-11-26",
+    "date_liste": "2026-12-09",
+    "date_extraction": "2026-12-09",
     "pages_reference": [
       "https://www.cnil.fr/fr/mediatheque?field_scald_collection_tid=29",
       "https://www.cnil.fr/fr/guides-aipd",
@@ -1931,9 +1947,9 @@
       "https://www.cnil.fr/fr/les-fiches-pratiques-ia",
       "https://www.cnil.fr/fr/intelligence-artificielle"
     ],
-    "documents_listes": 107,
+    "documents_listes": 108,
     "types": {
-      "guide": 30,
+      "guide": 31,
       "referentiel": 30,
       "liste_aipd": 0,
       "fiche_ia": 18,
