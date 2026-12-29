@@ -326,6 +326,36 @@ describe("une entrée illisible", () => {
     }
   });
 
+  it("accepte une URL https", () => {
+    const root = tempRoot();
+    try {
+      writeEntry(root, "https", entry({ url: "https://www.cnil.fr/fr/titre" }));
+
+      assert.equal(getEntries(root)[0]?.url, "https://www.cnil.fr/fr/titre");
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  it("refuse une URL qui n'est ni http ni https", () => {
+    const root = tempRoot();
+    try {
+      const path = writeEntry(root, "javascript", entry({ url: "javascript:alert(1)" }));
+
+      assert.throws(
+        () => getEntries(root),
+        (error: unknown) => {
+          assert.ok(error instanceof Error);
+          assert.ok(error.message.includes(path), "le message doit nommer le fichier");
+          assert.match(error.message, /"url"/);
+          return true;
+        },
+      );
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
   it("accepte un résumé nul et le rend tel quel", () => {
     const root = tempRoot();
     try {

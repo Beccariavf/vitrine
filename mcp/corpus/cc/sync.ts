@@ -20,6 +20,7 @@ import {
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import type { FetchLike } from "../../../veille/fetch.ts";
+import { fetchReseau } from "../reseau.ts";
 import { PisteBudgetError, PisteSession, flushUsage, readPisteConfig } from "../../../veille/piste.ts";
 import type { PisteConfig } from "../../../veille/piste.ts";
 import { validerUnitesCorpus } from "../parse.ts";
@@ -365,7 +366,7 @@ export async function syncCc(options: SyncCcOptions = {}): Promise<ResultatCc> {
     }
     session = new PisteSession(config, budget);
   }
-  const fetchImpl = options.fetchImpl ?? (fetch as unknown as FetchLike);
+  const fetchImpl = options.fetchImpl ?? fetchReseau();
   const appels = { recherche: 0, decision: 0 };
 
   const selection = new Map<string, string | null>();

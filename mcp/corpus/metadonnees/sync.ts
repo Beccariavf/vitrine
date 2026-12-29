@@ -19,6 +19,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { resolve } from "node:path";
 import { setTimeout as attendre } from "node:timers/promises";
 import type { FetchLike } from "../../../veille/fetch.ts";
+import { fetchReseau } from "../reseau.ts";
 import { validerUnitesCorpus } from "../parse.ts";
 import type { Unite } from "../parse.ts";
 import {
@@ -335,7 +336,7 @@ export async function syncMetadonnees(
     rootDir,
     descripteur,
     options,
-    fetchImpl: options.fetchImpl ?? fetch,
+    fetchImpl: options.fetchImpl ?? fetchReseau(),
     appels: 0,
   };
 

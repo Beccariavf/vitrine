@@ -14,6 +14,7 @@ import { dirname } from "node:path";
 import { Readable } from "node:stream";
 import { pipeline } from "node:stream/promises";
 import type { FetchFlux } from "./tar.ts";
+import { DELAI_GROS_FICHIER_MS, fetchReseau } from "./reseau.ts";
 
 /** Réponse texte minimale d'un `fetch`, injectable en test. */
 export type FetchTexte = (url: string) => Promise<{
@@ -64,7 +65,7 @@ export function motifVersExpression(motif: string): RegExp {
 export async function listerArchives(
   url: string,
   motif: string,
-  fetchImpl: FetchTexte = fetch as unknown as FetchTexte,
+  fetchImpl: FetchTexte = fetchReseau() as unknown as FetchTexte,
   fonds = "JADE",
 ): Promise<string[]> {
   const reponse = await fetchImpl(url);
@@ -79,7 +80,7 @@ export async function listerArchives(
 export async function telechargerArchive(
   url: string,
   chemin: string,
-  fetchImpl: FetchFlux = fetch as unknown as FetchFlux,
+  fetchImpl: FetchFlux = fetchReseau(DELAI_GROS_FICHIER_MS) as unknown as FetchFlux,
   fonds = "JADE",
 ): Promise<void> {
   mkdirSync(dirname(chemin), { recursive: true });

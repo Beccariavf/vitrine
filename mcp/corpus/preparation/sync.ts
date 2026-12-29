@@ -17,6 +17,7 @@ import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync 
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import type { FetchLike } from "../../../veille/fetch.ts";
+import { fetchReseau } from "../reseau.ts";
 import { validerUnitesCorpus } from "../parse.ts";
 import type { Unite } from "../parse.ts";
 import {
@@ -220,7 +221,7 @@ export function cheminCache(rootDir: string, celex: string): string {
 export async function telechargerCommunication(
   celex: string,
   descripteur: DescripteurPreparation,
-  fetchImpl: FetchLike = fetch,
+  fetchImpl: FetchLike = fetchReseau(),
 ): Promise<{ texte: string } | { motif: "capture_absente" }> {
   const langue = descripteur.langues[0] ?? "fra";
   const tentatives = 3;
@@ -412,7 +413,7 @@ export async function syncPreparation(
     throw new Error(`Date de passe attendue AAAA-MM-JJ ; reçue « ${datePasse} »`);
   }
   const reponses = options.reponses ?? {};
-  const fetchImpl = options.fetchImpl ?? fetch;
+  const fetchImpl = options.fetchImpl ?? fetchReseau();
 
   const documentsEcartes: DocumentEcartPreparation[] = [];
   const ecarter = (document: string, motif: MotifEcartPreparation): void => {

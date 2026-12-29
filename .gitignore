@@ -26,6 +26,9 @@ data/corpus/index/
 # Rapport de synchronisation : état d'une machine, réécrit par npm run corpus:sync
 data/corpus/sync.json
 
+# Verrou de passe : empêche deux corpus:sync / corpus:index simultanés
+data/corpus/.verrou
+
 # Dernière lecture réussie par source : état d'une machine, écrit par npm run veille
 data/veille/etat.json
 

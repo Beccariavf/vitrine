@@ -12,6 +12,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import type { FetchLike } from "../../../veille/fetch.ts";
+import { fetchReseau } from "../reseau.ts";
 import { PisteBudgetError, PisteSession, flushUsage } from "../../../veille/piste.ts";
 import type { PisteConfig } from "../../../veille/piste.ts";
 import { normaliserNumero } from "../articles.ts";
@@ -294,7 +295,7 @@ export async function collecterHistorique(
   }
 
   const config = options.config === undefined ? configPiste(rootDir) : options.config;
-  const fetchImpl = options.fetchImpl ?? (fetch as unknown as FetchLike);
+  const fetchImpl = options.fetchImpl ?? fetchReseau();
   let appels = 0;
   const compter: FetchLike = async (url, init) => {
     appels += 1;
