@@ -33,7 +33,6 @@ import {
 import type { RapportSync } from "../mcp/corpus/sync-rapport.ts";
 import {
   ETIQUETTE,
-  INTERVALLE_TROIS_JOURS,
   commandesLaunchctl,
   installerPlanificateur,
   plistCorpusSync,
@@ -505,6 +504,33 @@ describe("correspondance veille → corpus", () => {
         ],
       );
       assert.equal(ecartes.get("version-obsolete"), "version obsolète");
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  it("nomme les écarts de la doctrine de la Commission comme la veille", () => {
+    const root = racine();
+    try {
+      mkdirSync(join(root, "data", "corpus", "doctrine_ue"), { recursive: true });
+      writeFileSync(
+        join(root, "data", "corpus", "doctrine_ue", "manifest.json"),
+        JSON.stringify({
+          documents_ecartes: [
+            {
+              url: "https://digital-strategy.ec.europa.eu/en/policies/guidelines-ai-high-risk-systems",
+              raison: "page de présentation",
+            },
+            { url: "https://digital-strategy.ec.europa.eu/en/policies/sans-raison" },
+            { url: "pas une url", raison: "illisible" },
+          ],
+        }),
+        "utf8",
+      );
+
+      const ecartes = documentsEcartes(root, "doctrine_ue");
+      assert.deepEqual([...ecartes.keys()], ["guidelines-ai-high-risk-systems"]);
+      assert.equal(ecartes.get("guidelines-ai-high-risk-systems"), "page de présentation");
     } finally {
       rmSync(root, { recursive: true, force: true });
     }
@@ -1662,6 +1688,11 @@ describe("synchronisation du corpus", () => {
       assert.equal(seconde.entrees_lues, 0);
       assert.equal(seconde.comptes.manquants, 1);
       assert.equal(etatCorpus(root).manquants.length, 1);
+      assert.equal(
+        seconde.sources.find((source) => source.source === "cnil")?.statut,
+        "ok",
+        "un manquant sorti de la fenêtre relance encore sa source",
+      );
 
       ajouterUnite(root, "cnil", uniteCnil("CNILTEXT000000000002"));
       const troisieme = await syncCorpus({
@@ -2190,14 +2221,23 @@ describe("classement des documents hors corpus", () => {
 });
 
 describe("ordonnanceur launchd", () => {
-  it("génère un agent de trois jours, chemins échappés", () => {
+  it("génère un agent du lundi et du jeudi à 9 h, chemins échappés", () => {
     const plist = plistCorpusSync({
       rootDir: "/tmp/a&b",
       nodePath: "/usr/local/bin/node",
       homeDir: "/Users/test",
     });
     assert.match(plist, new RegExp(`<string>${ETIQUETTE}</string>`));
-    assert.match(plist, new RegExp(`<integer>${INTERVALLE_TROIS_JOURS}</integer>`));
+    const creneaux = [
+      ...plist.matchAll(
+        /<key>Weekday<\/key>\s*<integer>(\d+)<\/integer>\s*<key>Hour<\/key>\s*<integer>(\d+)<\/integer>\s*<key>Minute<\/key>\s*<integer>(\d+)<\/integer>/g,
+      ),
+    ].map((creneau) => creneau.slice(1).map(Number));
+    assert.deepEqual(creneaux, [
+      [1, 9, 0],
+      [4, 9, 0],
+    ]);
+    assert.doesNotMatch(plist, /StartInterval/);
     assert.match(plist, /<string>\/tmp\/a&amp;b<\/string>/);
     assert.match(plist, /mcp\/corpus\/sync\.ts/);
     assert.match(plist, /vitrine-corpus-sync\.log/);
@@ -2216,7 +2256,7 @@ describe("ordonnanceur launchd", () => {
       });
       assert.equal(chemin, join(dossier, `${ETIQUETTE}.plist`));
       assert.equal(existsSync(chemin), true);
-      assert.match(readFileSync(chemin, "utf8"), /StartInterval/);
+      assert.match(readFileSync(chemin, "utf8"), /StartCalendarInterval/);
     } finally {
       rmSync(root, { recursive: true, force: true });
     }

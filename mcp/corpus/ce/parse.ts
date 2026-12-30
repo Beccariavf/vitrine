@@ -25,6 +25,8 @@ export type DescripteurCe = {
   titre: string;
   url_liste: string;
   motif_archive: string;
+  /** Incréments quotidiens rejoués après l'archive globale, par exemple `JADE_*.tar.gz`. */
+  motif_increments?: string;
   url_texte: string;
   juridiction: string;
   juridictions_exclues: string[];

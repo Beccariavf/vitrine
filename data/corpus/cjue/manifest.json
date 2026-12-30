@@ -3,16 +3,16 @@
   "nom": "CJUE",
   "titre": "Décisions de la Cour de justice de l'Union européenne sur les données personnelles",
   "source": "CELLAR / EUR-Lex — SPARQL, rendu XHTML puis HTML patrimonial, français puis anglais",
-  "date_extraction": "2026-12-14",
+  "date_extraction": "2026-12-17",
   "licence": "Réutilisation autorisée par la décision 2011/833/UE (CC BY 4.0)",
   "langue": "fra",
   "documents": 308,
   "fragments": 29223,
-  "documents_lus": 545,
+  "documents_lus": 548,
   "exclusions": {
     "date_invalide": 0,
     "avis_avocat_general": 146,
-    "autre_type": 66,
+    "autre_type": 69,
     "xhtml_absent": 16,
     "echec_telechargement": 0,
     "texte_vide": 0,
@@ -108,7 +108,7 @@
     "exclusions": {
       "date_invalide": 0,
       "avis_avocat_general": 146,
-      "autre_type": 66,
+      "autre_type": 69,
       "xhtml_absent": 16,
       "echec_telechargement": 0,
       "texte_vide": 0,
@@ -856,6 +856,10 @@
         "motif": "autre_type"
       },
       {
+        "celex": "62024TA0134",
+        "motif": "autre_type"
+      },
+      {
         "celex": "62024TB0138",
         "motif": "autre_type"
       },
@@ -965,6 +969,14 @@
       },
       {
         "celex": "62026TN0536",
+        "motif": "autre_type"
+      },
+      {
+        "celex": "62026TN0644",
+        "motif": "autre_type"
+      },
+      {
+        "celex": "62026TN0650",
         "motif": "autre_type"
       },
       {

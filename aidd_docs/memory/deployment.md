@@ -6,7 +6,7 @@ Où le projet tourne et comment il est livré.
 
 - GitHub Actions (`.github/workflows/ci.yml`) à chaque `push` et `pull_request` : contrôle des secrets PISTE, `npm ci`, typecheck, tests, build. Lecture seule (`contents: read`), 10 minutes.
 - Aucune étape de déploiement : la CI vérifie, elle ne publie pas. La passe hebdomadaire des actualités est lancée à la main, `npm run veille`.
-- Le corpus a un agent `launchd` de trois jours, généré par `npm run corpus:sync -- --planifier` : `~/Library/LaunchAgents/fr.vitrine.corpus-sync.plist`, `StartInterval` 259 200 s. La commande ne charge pas l'agent ; elle imprime `launchctl bootstrap gui/$(id -u) <plist>` et `launchctl bootout gui/$(id -u) <plist>`. Logs : `~/Library/Logs/vitrine-corpus-sync.log` et `.err` ; `--dossier <dir>` écrit ailleurs.
+- Le corpus a un agent `launchd` du lundi et du jeudi à 9 h, généré par `npm run corpus:sync -- --planifier` : `~/Library/LaunchAgents/fr.vitrine.corpus-sync.plist`, `StartCalendarInterval`, qui rattrape au réveil un créneau manqué en veille (pas `StartInterval`). La commande ne charge pas l'agent ; elle imprime `launchctl bootstrap gui/$(id -u) <plist>` et `launchctl bootout gui/$(id -u) <plist>`. Logs : `~/Library/Logs/vitrine-corpus-sync.log` et `.err` ; `--dossier <dir>` écrit ailleurs.
 - GitHub Actions ne collecte pas le corpus : 1,32 Go de JADE et Ollama ne tiennent pas dans un runner.
 
 ## Environments

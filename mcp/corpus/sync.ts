@@ -621,7 +621,12 @@ export async function syncCorpus(options: SyncCorpusOptions = {}): Promise<Rappo
   let versionsCorpus = indexerVersionsCorpus(rootDir);
   let documents = classer(entrees, snapshots, documentsCorpus, ecartes, versionsCorpus);
 
-  const aLancer = sourcesALancer(documents);
+  // Un document encore manquant ou périmé d'une passe antérieure relance sa
+  // source comme s'il venait d'être signalé : sinon il resterait listé sans
+  // jamais être recherché une fois sorti de la fenêtre.
+  const aLancer = sourcesALancer(
+    fusionnerManquants(documents, precedent, documentsCorpus, versionsCorpus, ecartes),
+  );
   const supplementaires = corpusSupplementaires(entrees);
   for (const corpus of supplementaires.keys()) aLancer.add(corpus);
   // Un arrêt suivi encore à verser relance la CJUE, même si aucune entrée de la

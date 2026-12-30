@@ -15,6 +15,7 @@ import {
 } from "../mcp/corpus/ce/parse.ts";
 import type { DescripteurCe } from "../mcp/corpus/ce/parse.ts";
 import {
+  incrementsApres,
   listerArchives,
   motifVersExpression,
   syncCe,
@@ -24,6 +25,10 @@ import type { ManifesteCe } from "../mcp/corpus/ce/sync.ts";
 import type { Unite } from "../mcp/corpus/parse.ts";
 
 const FIXTURE = fileURLToPath(new URL("./fixtures/ce/jade.tar.gz", import.meta.url));
+/** Incrément : ajoute CETATEXT000000000008 et supprime CETATEXT000000000004. */
+const INCREMENT = fileURLToPath(
+  new URL("./fixtures/ce/JADE_20990101-120000.tar.gz", import.meta.url),
+);
 const DESCRIPTEUR = JSON.parse(
   readFileSync(new URL("../mcp/corpus/ce/descripteur.json", import.meta.url), "utf8"),
 ) as DescripteurCe;
@@ -384,6 +389,55 @@ describe("la synchronisation du corpus CE", () => {
     }
   });
 
+  it("rejoue un incrément : ajoute ses décisions et applique ses suppressions", async () => {
+    const racine = racineTemporaire();
+    try {
+      const resultat = await syncCe({
+        rootDir: racine,
+        archive: FIXTURE,
+        increments: [INCREMENT],
+        date: DATE,
+      });
+
+      assert.deepEqual(resultat.increments, ["JADE_20990101-120000.tar.gz"]);
+      assert.equal(resultat.supprimees, 1);
+      assert.equal(resultat.documentsLus, 8);
+      assert.equal(resultat.parFonds.publie.supprimees, 1, "comptée dans le fonds de la décision retirée");
+      assert.equal(resultat.documents, 3);
+      assert.equal(resultat.parFonds.inedit.documents, 2);
+      assert.equal(resultat.parFonds.publie.documents, 1);
+
+      const documents = new Set(
+        readFileSync(join(racine, "data", "corpus", "ce", "unites.jsonl"), "utf8")
+          .split("\n")
+          .filter((ligne) => ligne !== "")
+          .map((ligne) => (JSON.parse(ligne) as Unite).document),
+      );
+      assert.equal(documents.has("CETATEXT000000000008"), true, "décision de l'incrément ajoutée");
+      assert.equal(documents.has("CETATEXT000000000004"), false, "décision supprimée retirée");
+
+      const manifeste = JSON.parse(
+        readFileSync(join(racine, "data", "corpus", "ce", "manifest.json"), "utf8"),
+      ) as ManifesteCe;
+      assert.deepEqual(manifeste.couverture.increments, ["JADE_20990101-120000.tar.gz"]);
+      assert.equal(manifeste.supprimees, 1);
+      assert.equal(manifeste.couverture.periode.date_max, "2099-01-02");
+
+      const second = await syncCe({
+        rootDir: racine,
+        archive: FIXTURE,
+        increments: [INCREMENT],
+        date: DATE,
+      });
+      assert.equal(second.ignore, true, "mêmes archive et incréments : rien relu");
+
+      const sansIncrement = await syncCe({ rootDir: racine, archive: FIXTURE, date: DATE });
+      assert.equal(sansIncrement.ignore, false, "une liste d'incréments changée force la relecture");
+    } finally {
+      rmSync(racine, { recursive: true, force: true });
+    }
+  });
+
   it("ne crée aucun fichier en dry-run", async () => {
     const racine = racineTemporaire();
     try {
@@ -417,14 +471,18 @@ describe("la synchronisation du corpus CE", () => {
     assert.equal(
       Object.values(manifeste.ecartes).reduce((total, compte) => total + compte, 0) +
         manifeste.documents +
-        manifeste.doublons,
+        manifeste.doublons +
+        (manifeste.remplacees ?? 0) +
+        (manifeste.supprimees ?? 0),
       manifeste.documents_lus,
     );
     for (const [fonds, compte] of Object.entries(manifeste.couverture.fonds)) {
       assert.equal(
         Object.values(compte.ecartes).reduce((total, nombre) => total + nombre, 0) +
           compte.documents +
-          compte.doublons,
+          compte.doublons +
+          (compte.remplacees ?? 0) +
+          (compte.supprimees ?? 0),
         compte.documents_lus,
         fonds,
       );
@@ -478,6 +536,26 @@ describe("la liste et le téléchargement JADE", () => {
         "Freemium_jade_global_20261108-140000.tar.gz",
       ),
       true,
+    );
+  });
+
+  it("ne garde que les incréments publiés après l'archive globale, dans l'ordre", () => {
+    assert.deepEqual(
+      incrementsApres(
+        [
+          "JADE_20261216-221227.tar.gz",
+          "JADE_20261107-220000.tar.gz",
+          "JADE_20261108-140000.tar.gz",
+          "JADE_20261113-215108.tar.gz",
+        ],
+        "Freemium_jade_global_20261108-140000.tar.gz",
+      ),
+      ["JADE_20261113-215108.tar.gz", "JADE_20261216-221227.tar.gz"],
+    );
+    assert.equal(
+      motifVersExpression("JADE_*.tar.gz").test("Freemium_jade_global_20261108-140000.tar.gz"),
+      false,
+      "le motif des incréments ne prend pas l'archive globale",
     );
   });
 

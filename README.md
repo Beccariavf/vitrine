@@ -39,7 +39,7 @@ npm run preparation:sync                   # CELLAR → data/corpus/preparation/
 npm run corpus:index   # index incrémental Ollama + sqlite-vec → data/corpus/index/index.db
 npm run corpus:sync    # entrées récentes → sources → index → data/corpus/sync.json
 npm run corpus:sync -- --dry-run --depuis 2026-10-01   # la passe sans écrire
-npm run corpus:sync -- --planifier                     # agent launchd de trois jours, sans le charger
+npm run corpus:sync -- --planifier                     # agent launchd du lundi et du jeudi, sans le charger
 npm run veille:delais  # délai publication → veille → corpus, data/corpus/delais.json + coverage.md (hors CI)
 npm run mcp:smoke      # vérifie Ollama et leoipulsar/harrier-0.6b
 npm run mcp            # serveur MCP sur stdio
@@ -360,7 +360,7 @@ resynchronisé à la main. `npm run veille:delais` mesure le délai publication 
 au corpus sur les cas du dépôt et publie `data/corpus/delais.json` et le résumé de `coverage.md`.
 
 `npm run corpus:sync -- --planifier` écrit `~/Library/LaunchAgents/fr.vitrine.corpus-sync.plist`
-(`StartInterval` 259 200 s, soit trois jours) et imprime les commandes `launchctl` `bootstrap` et
+(`StartCalendarInterval`, lundi et jeudi à 9 h, rattrapé au réveil du Mac) et imprime les commandes `launchctl` `bootstrap` et
 `bootout` ; elle ne charge pas l'agent. Les logs vont dans `~/Library/Logs/vitrine-corpus-sync.log`
 et `.err`. Autres options : `--depuis AAAA-MM-JJ`, `--root <racine>`, `--dossier <dir>`,
 `--planifier --dry-run` pour voir le chemin sans écrire.
