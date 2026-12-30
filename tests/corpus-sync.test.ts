@@ -33,7 +33,6 @@ import {
 import type { RapportSync } from "../mcp/corpus/sync-rapport.ts";
 import {
   ETIQUETTE,
-  INTERVALLE_TROIS_JOURS,
   commandesLaunchctl,
   installerPlanificateur,
   plistCorpusSync,
@@ -2222,14 +2221,23 @@ describe("classement des documents hors corpus", () => {
 });
 
 describe("ordonnanceur launchd", () => {
-  it("génère un agent de trois jours, chemins échappés", () => {
+  it("génère un agent du lundi et du jeudi à 9 h, chemins échappés", () => {
     const plist = plistCorpusSync({
       rootDir: "/tmp/a&b",
       nodePath: "/usr/local/bin/node",
       homeDir: "/Users/test",
     });
     assert.match(plist, new RegExp(`<string>${ETIQUETTE}</string>`));
-    assert.match(plist, new RegExp(`<integer>${INTERVALLE_TROIS_JOURS}</integer>`));
+    const creneaux = [
+      ...plist.matchAll(
+        /<key>Weekday<\/key>\s*<integer>(\d+)<\/integer>\s*<key>Hour<\/key>\s*<integer>(\d+)<\/integer>\s*<key>Minute<\/key>\s*<integer>(\d+)<\/integer>/g,
+      ),
+    ].map((creneau) => creneau.slice(1).map(Number));
+    assert.deepEqual(creneaux, [
+      [1, 9, 0],
+      [4, 9, 0],
+    ]);
+    assert.doesNotMatch(plist, /StartInterval/);
     assert.match(plist, /<string>\/tmp\/a&amp;b<\/string>/);
     assert.match(plist, /mcp\/corpus\/sync\.ts/);
     assert.match(plist, /vitrine-corpus-sync\.log/);
@@ -2248,7 +2256,7 @@ describe("ordonnanceur launchd", () => {
       });
       assert.equal(chemin, join(dossier, `${ETIQUETTE}.plist`));
       assert.equal(existsSync(chemin), true);
-      assert.match(readFileSync(chemin, "utf8"), /StartInterval/);
+      assert.match(readFileSync(chemin, "utf8"), /StartCalendarInterval/);
     } finally {
       rmSync(root, { recursive: true, force: true });
     }

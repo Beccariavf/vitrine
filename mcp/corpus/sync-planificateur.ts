@@ -9,8 +9,17 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { dirname, join } from "node:path";
-/** Trois jours, en secondes : la cadence fixée par le ticket. */
-export const INTERVALLE_TROIS_JOURS = 3 * 24 * 60 * 60;
+
+/**
+ * Passages hebdomadaires, heure locale (`jour` : 1 = lundi, 4 = jeudi).
+ *
+ * Des créneaux de calendrier plutôt qu'un `StartInterval` : launchd rattrape au
+ * réveil un créneau tombé pendant la veille du Mac, pas un intervalle.
+ */
+export const CRENEAUX = [
+  { jour: 1, heure: 9 },
+  { jour: 4, heure: 9 },
+] as const;
 
 /** Étiquette de l'agent dans launchd. */
 export const ETIQUETTE = "fr.vitrine.corpus-sync";
@@ -22,7 +31,6 @@ export type PlanificateurOptions = {
   nodePath?: string;
   /** Dossier personnel ; par défaut `os.homedir()`. */
   homeDir?: string;
-  intervalle?: number;
 };
 
 export type InstallerOptions = PlanificateurOptions & {
@@ -47,10 +55,16 @@ export function plistCorpusSync(options: PlanificateurOptions): string {
   const rootDir = options.rootDir;
   const nodePath = options.nodePath ?? process.execPath;
   const home = options.homeDir ?? homedir();
-  const intervalle = options.intervalle ?? INTERVALLE_TROIS_JOURS;
-  if (!Number.isInteger(intervalle) || intervalle <= 0) {
-    throw new Error(`Intervalle launchd attendu entier positif ; reçu « ${String(intervalle)} »`);
-  }
+  const creneaux = CRENEAUX.map(
+    ({ jour, heure }) => `    <dict>
+      <key>Weekday</key>
+      <integer>${jour}</integer>
+      <key>Hour</key>
+      <integer>${heure}</integer>
+      <key>Minute</key>
+      <integer>0</integer>
+    </dict>`,
+  ).join("\n");
   const script = join(rootDir, "mcp", "corpus", "sync.ts");
   const logs = join(home, "Library", "Logs");
   const cheminPath = [
@@ -76,8 +90,10 @@ export function plistCorpusSync(options: PlanificateurOptions): string {
   </array>
   <key>WorkingDirectory</key>
   <string>${echapperXml(rootDir)}</string>
-  <key>StartInterval</key>
-  <integer>${intervalle}</integer>
+  <key>StartCalendarInterval</key>
+  <array>
+${creneaux}
+  </array>
   <key>RunAtLoad</key>
   <false/>
   <key>StandardOutPath</key>
