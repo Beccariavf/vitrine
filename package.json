@@ -51,7 +51,7 @@
     "@fontsource/instrument-serif": "5.3.1",
     "@fontsource/open-sans": "5.3.1",
     "@modelcontextprotocol/sdk": "1.32.3",
-    "fast-xml-parser": "5.12.1",
+    "fast-xml-parser": "5.12.2",
     "hyparquet": "1.35.3",
     "hyparquet-compressors": "1.1.5",
     "sqlite-vec": "0.1.9",
@@ -61,7 +61,7 @@
   "devDependencies": {
     "@tailwindcss/vite": "4.3.5",
     "@types/node": "24.19.2",
-    "astro": "7.5.3",
+    "astro": "7.5.4",
     "tailwindcss": "4.3.5",
     "typescript": "7.1.2"
   }
